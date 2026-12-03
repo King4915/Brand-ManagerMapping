@@ -101,7 +101,8 @@ main{padding:18px 0 24px}
 .chip.on{background:var(--surface);font-weight:650}
 .company-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-width:0;padding-inline-end:var(--panel-inset)}
 .company-chips{flex:1;min-width:0;flex-wrap:nowrap;overflow:auto;margin:0;padding:1px 0;scrollbar-width:thin}
-.company-toolbar>.btn{flex:none;min-height:35px;padding-inline:14px;white-space:nowrap;background:var(--card);color:var(--brand)}
+.company-actions{display:flex;flex:none;gap:6px}
+.company-actions>.btn{min-height:35px;padding-inline:14px;white-space:nowrap;background:var(--card);color:var(--brand)}
 .company-chips .chip{flex:none;min-height:35px;padding-inline:14px}
 .company-chips .chip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .company-chips .chip.on:hover{background:var(--brand-hover)}
@@ -296,7 +297,7 @@ input[type=checkbox]{accent-color:var(--brand)}
   .brand-banner{gap:7px 10px;margin-bottom:11px;padding:10px var(--panel-inset)}
   .brand-banner h2{font-size:16px}
   .brand-banner .brand-org{margin-left:0}
-  .company-chips .chip,.company-toolbar>.btn,.org-actions .btn{padding-inline:9px}
+  .company-chips .chip,.company-actions>.btn,.org-actions .btn{padding-inline:9px}
   .brand-org{font-size:11px}
   .brand-banner .stats{flex-basis:100%}
   .stats{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:5px 0}
@@ -362,7 +363,10 @@ input[type=checkbox]{accent-color:var(--brand)}
   <section class="view on" id="view-org">
     <div class="company-toolbar">
       <div class="chips company-chips" id="companyChips" aria-label="按公司查看架构"></div>
-      <button class="btn ghost small" id="addCoBtn" type="button">＋ 新增公司</button>
+      <div class="company-actions">
+        <button class="btn ghost small" id="editCoBtn" type="button">管理公司</button>
+        <button class="btn ghost small" id="addCoBtn" type="button">＋ 新增公司</button>
+      </div>
     </div>
     <div class="panel">
       <div class="panel-hd org-panel-hd">
@@ -630,10 +634,12 @@ input[type=checkbox]{accent-color:var(--brand)}
 <!-- SECTION: company modal -->
 <div class="modal-wrap" id="companyModal">
   <div class="modal">
-    <h3>新增公司</h3>
-    <div class="f-row"><label>公司名称 *</label><input id="cmName" placeholder="如：雅诗兰黛"></div>
-    <div class="f-row"><label>英文名 / 简称</label><input id="cmEn" placeholder="如：Estée Lauder"></div>
+    <h3 id="cmHeading">新增公司</h3>
+    <div class="f-row"><label for="cmName">公司名称 *</label><input id="cmName" placeholder="如：雅诗兰黛"></div>
+    <div class="f-row"><label for="cmEn">英文名 / 简称</label><input id="cmEn" placeholder="如：Estée Lauder"></div>
+    <p class="hint" id="cmRemoveNote" hidden></p>
     <div class="acts">
+      <button class="btn danger left" id="cmDelete" type="button" hidden>删除公司</button>
       <button class="btn ghost" id="cmCancel">取消</button>
       <button class="btn primary" id="cmSave">创建</button>
     </div>
@@ -1012,7 +1018,9 @@ function buildNode(p){
 function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(s==='owner_unknown'?'负责人未知':'组织信息待补充');}
 function renderOrg(){
   var co=null;DB.companies.forEach(function(c){if(c.id===state.company)co=c;});
-  if(!co&&DB.companies.length){state.company=DB.companies[0].id;co=DB.companies[0];}
+  if(!co){co=DB.companies[0]||null;state.company=co?.id||'';}
+  document.getElementById('editCoBtn').hidden=!co;
+  document.getElementById('addTopBtn').disabled=!co;
   renderCompanyChips();
   document.getElementById('orgTitle').textContent=co?(co.name+(co.en?' '+co.en:'')):'组织架构';
   var em=document.getElementById('editModeBtn');
@@ -1729,16 +1737,92 @@ function saveNodeModal(){
   save();renderAll();
 }
 /* SECTION: company edit */
+var companyEditId=null;
+var companyMutation=false;
+
+function openCompanyModal(company){
+  if(companyMutation)return;
+  companyEditId=company?.id||null;
+  var inUse=company&&DB.people.some(function(p){return p.company===company.id;});
+  document.getElementById('cmHeading').textContent=company?'管理公司':'新增公司';
+  document.getElementById('cmName').value=company?.name||'';
+  document.getElementById('cmEn').value=company?.en||'';
+  document.getElementById('cmSave').textContent=company?'保存':'创建';
+  document.getElementById('cmDelete').hidden=!company;
+  document.getElementById('cmDelete').disabled=Boolean(inUse);
+  var note=document.getElementById('cmRemoveNote');
+  note.hidden=!inUse;
+  note.textContent=inUse?'该公司还有人选或架构节点，移除这些关联后即可删除。':'';
+  document.getElementById('companyModal').classList.add('on');
+  document.getElementById('cmName').focus();
+}
+
 function saveCompany(){
   var name=document.getElementById('cmName').value.trim();
   if(!name){toast('请填写公司名称');return;}
   var en=document.getElementById('cmEn').value.trim();
-  var id='c'+Date.now();
+  if(companyEditId){manageCompany('rename',name,en);return;}
+  var id='c'+uid();
   DB.companies.push({id:id,name:name,en:en});
   state.company=id;
   document.getElementById('companyModal').classList.remove('on');
   save();renderAll();
   toast('已新增公司「'+name+'」，点击「＋顶层节点」开始绘制架构');
+}
+
+async function manageCompany(action,name,en){
+  var id=companyEditId;
+  var company=DB.companies.find(function(c){return c.id===id;});
+  if(!company||companyMutation)return;
+  if(action==='delete'&&!confirm('确认删除公司「'+company.name+'」？'))return;
+  var saveButton=document.getElementById('cmSave');
+  var deleteButton=document.getElementById('cmDelete');
+  var cancelButton=document.getElementById('cmCancel');
+  companyMutation=true;
+  saveButton.disabled=deleteButton.disabled=cancelButton.disabled=true;
+  try{
+    clearTimeout(remoteSaveTimer);
+    if(!await syncChangedRecords())return;
+    var result=await supabaseClient.rpc('hdl_mapping_manage_company',{
+      company_id:id,action:action,company_name:name||null,company_en:en||null
+    });
+    if(result.error)throw result.error;
+    var data=result.data;
+    if(data.status==='company_in_use'){
+      await refreshFromRemote(false);
+      toast('该公司还有人选或架构节点，移除关联后即可删除。');
+      return;
+    }
+    if(data.status==='missing_company'){
+      document.getElementById('companyModal').classList.remove('on');
+      await refreshFromRemote(false);
+      toast('未能修改公司，可能已被移除或当前账号无维护权限。');
+      return;
+    }
+    if(data.status==='invalid_name'){toast('请填写公司名称');return;}
+    if(!mappingReady||companyEditId!==id)return;
+    if(data.status==='renamed'){
+      DB.companies=DB.companies.map(function(c){return c.id===id?data.company:c;});
+      remoteCache['company:'+id]=JSON.stringify(data.company);
+      toast('公司名称已保存');
+    }else if(data.status==='deleted'){
+      DB.companies=DB.companies.filter(function(c){return c.id!==id;});
+      delete remoteCache['company:'+id];
+      if(state.fCompany===id)state.fCompany='';
+      toast('已删除公司「'+company.name+'」');
+    }else{
+      toast('公司修改暂未生效，请重试。');return;
+    }
+    document.getElementById('companyModal').classList.remove('on');
+    renderAll();showSyncTime();refreshSharedBoard();
+  }catch(error){
+    console.error('公司维护失败',error);
+    toast(error.code==='PGRST202'?'请先在 Supabase 运行公司管理 SQL。':'公司修改未完成，请检查维护权限后重试。');
+  }finally{
+    companyMutation=false;
+    saveButton.disabled=cancelButton.disabled=false;
+    deleteButton.disabled=Boolean(DB?.people.some(function(p){return p.company===id;}));
+  }
 }
 /* SECTION: CV upload */
 async function handleCvFile(file){
@@ -2033,12 +2117,14 @@ function bind(){
     toast(state.editMode?'编辑模式已开启：点节点可编辑/删除，点「＋下属」添加下级':'已退出编辑模式');
   });
   document.getElementById('addTopBtn').addEventListener('click',function(){openNodeModal(null,{company:state.company,reportsTo:''});});
-  document.getElementById('addCoBtn').addEventListener('click',function(){
-    document.getElementById('cmName').value='';document.getElementById('cmEn').value='';
-    document.getElementById('companyModal').classList.add('on');
+  document.getElementById('addCoBtn').addEventListener('click',function(){openCompanyModal(null);});
+  document.getElementById('editCoBtn').addEventListener('click',function(){
+    var company=DB.companies.find(function(c){return c.id===state.company;});
+    if(company)openCompanyModal(company);
   });
   document.getElementById('cmCancel').addEventListener('click',function(){document.getElementById('companyModal').classList.remove('on');});
   document.getElementById('cmSave').addEventListener('click',saveCompany);
+  document.getElementById('cmDelete').addEventListener('click',function(){manageCompany('delete');});
   document.getElementById('addPersonBtn').addEventListener('click',function(){openPersonModal(null);});
   document.getElementById('aiRunBtn').addEventListener('click',runAiDiscovery);
   document.getElementById('aiRefreshBtn').addEventListener('click',renderAiQueue);
@@ -2086,6 +2172,7 @@ function bind(){
   document.getElementById('dndBtn').addEventListener('click',setDnd);
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){
+      if(companyMutation&&document.getElementById('companyModal').classList.contains('on'))return;
       var modals=['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'];
       for(var i=0;i<modals.length;i++){
         var m=document.getElementById(modals[i]);

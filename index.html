@@ -108,9 +108,11 @@ main{padding:18px 0 24px}
 .company-chips .chip.on:hover{background:var(--brand-hover)}
 
 /* Architecture */
-.org-panel-hd{justify-content:space-between;gap:7px 12px;padding:13px var(--panel-inset)}
-.org-panel-hd h2{min-width:0;font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.org-panel-hd{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2fr) minmax(190px,1fr);gap:7px 12px;padding:13px var(--panel-inset)}
+.org-panel-hd h2{grid-column:2;min-width:0;text-align:center;text-wrap:balance;font-size:18px;font-weight:650;overflow-wrap:anywhere}
+.org-company-en{padding-inline-start:3px;color:var(--sub);font-size:.89em;font-weight:550}
 .org-actions,.org-review-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.org-actions{grid-column:3;justify-content:flex-end}
 .org-actions .btn{white-space:nowrap;padding-inline:14px;min-height:35px}
 .org-actions .btn.ghost{background:var(--card)}
 .org-note{color:var(--sub);font-size:12px;margin:0;padding:10px var(--panel-inset);border-top:1px solid var(--line)}
@@ -306,7 +308,10 @@ input[type=checkbox]{accent-color:var(--brand)}
   .stats .stat b{font-size:16px}
   .panel-hd{padding:9px 10px}
   .panel-hd h2{font-size:15px}
+  .org-panel-hd{grid-template-columns:minmax(0,1fr)}
+  .org-panel-hd h2,.org-actions{grid-column:1}
   .org-panel-hd h2{font-size:17px}
+  .org-actions{justify-content:center}
   .org-note,.ai-list,.ai-form,.sched-grid,.upd,.todo{padding-left:10px;padding-right:10px}
   .tree-scroll{--branch-gap:20px;padding:16px 6px}
   .tree li{padding-inline:6px}
@@ -370,7 +375,7 @@ input[type=checkbox]{accent-color:var(--brand)}
     </div>
     <div class="panel">
       <div class="panel-hd org-panel-hd">
-        <h2 id="orgTitle">组织架构</h2>
+        <h2 id="orgTitle"><span id="orgCompanyName">组织架构</span><span id="orgCompanyEn" class="org-company-en" hidden></span></h2>
         <div class="org-actions">
           <button class="btn primary small" id="editModeBtn" type="button">编辑架构</button>
           <button class="btn ghost small" id="addTopBtn" type="button">＋ 顶层节点</button>
@@ -1022,7 +1027,10 @@ function renderOrg(){
   document.getElementById('editCoBtn').hidden=!co;
   document.getElementById('addTopBtn').disabled=!co;
   renderCompanyChips();
-  document.getElementById('orgTitle').textContent=co?(co.name+(co.en?' '+co.en:'')):'组织架构';
+  document.getElementById('orgCompanyName').textContent=co?.name||'组织架构';
+  var companyEn=document.getElementById('orgCompanyEn');
+  companyEn.hidden=!co?.en;
+  companyEn.textContent=co?.en?' '+co.en:'';
   var em=document.getElementById('editModeBtn');
   em.textContent=state.editMode?'退出编辑':'编辑架构';
   em.classList.toggle('editmode-on',state.editMode);

@@ -1,433 +1,968 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>营销人才 Mapping · 海底捞</title>
+<title>外企消费品营销人才Mapping看板｜HR协作版</title>
 <style>
-:root{color-scheme:light;--bg:#f7f5f2;--paper:#fff;--ink:#251e21;--muted:#665e62;--line:#e9e0de;--accent:#8d233c;--light:#f7edf0;--deep:#2e2128}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--accent);text-underline-offset:3px}.wrap{width:min(1260px,calc(100% - 64px));margin:auto}h1,h2,h3,p{margin:0}h2{font-size:21px}h3{font-size:16px}.button{border:1px solid var(--line);border-radius:9px;padding:9px 15px;background:white;font-weight:650;color:var(--accent)}.button:hover{background:var(--light)}.button:disabled{cursor:wait;opacity:.7}.notice{margin-top:14px;padding:11px 15px;background:#f4e8ec;border:1px solid #ead7de;border-radius:9px;color:#6f2a3d;display:flex;align-items:center;justify-content:space-between;gap:12px}.notice button{color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0 13px}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;border-radius:8px;padding:8px 13px;background:none;color:var(--muted);white-space:nowrap}.tabs .active{background:var(--light);color:var(--accent);font-weight:700;box-shadow:inset 0 0 0 1px #ecdae0}.badge{font-size:11px;margin-left:6px;display:inline-block;border-radius:10px;color:#fff;background:var(--accent);padding:0 5px}.search{min-width:200px;width:min(100%,340px);background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.chip{padding:6px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);white-space:nowrap}.chip.active{background:var(--deep);color:white;border-color:var(--deep)}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:30px;box-shadow:0 4px 14px #3e293307}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}.panel-head p,.muted,.board-note{color:var(--muted);font-size:13px}.board-note{margin:0 0 18px}.content{padding:18px 20px}.empty{text-align:center;padding:44px 14px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px;overflow-wrap:anywhere}.card p{margin:4px 0 10px}.card .source{margin-top:10px;display:inline-block;font-size:13px}.role{font-size:14px;font-weight:650}.label{display:inline-block;font-size:11px;padding:2px 7px;border-radius:5px;background:var(--light);color:var(--accent);margin-bottom:4px}.timeline{display:grid;gap:10px}.event{display:flex;justify-content:space-between;align-items:start;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px}.event a{flex:none;font-size:13px}.event .label{margin-right:8px}.footer{padding:0 0 30px;color:var(--muted);font-size:12px}.failure{color:#94283d}[hidden]{display:none!important}:focus-visible{outline:2px solid #a63d61;outline-offset:3px}
-@media(max-width:850px){.wrap{width:calc(100% - 36px)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.search{width:240px}}
-@media(max-width:620px){.wrap{width:calc(100% - 24px)}.toolbar{display:grid;gap:10px}.search{width:100%}.cards{grid-template-columns:1fr}.content{padding:12px}.panel-head{padding:14px}}
+/* SECTION: base */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1e2433; --sub:#6b7280; --line:#e5e9f2;
+  --brand:#4f46e5; --brand-soft:#eef2ff; --amber:#d97706; --amber-soft:#fef3c7;
+  --red:#dc2626; --red-soft:#fee2e2; --green:#059669; --green-soft:#d1fae5;
+  --blue:#2563eb; --blue-soft:#dbeafe; --purple:#7c3aed; --purple-soft:#ede9fe;
+  --gray:#9ca3af; --gray-soft:#f3f4f6; --radius:14px;
+  --shadow:0 1px 3px rgba(16,24,40,.07),0 4px 14px rgba(16,24,40,.05);
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+button{font-family:inherit;cursor:pointer;border:none;background:none;font-size:14px}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+/* SECTION: header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 8px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
+.logo h1{font-size:17px;font-weight:700;white-space:nowrap}
+.logo p{font-size:12px;color:var(--sub);white-space:nowrap}
+.demo-tag{font-size:11px;background:var(--green-soft);color:var(--green);border:1px solid #a7f3d0;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box input{width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:999px;background:#fff;outline:none;transition:border .15s}
+.search-box input:focus{border-color:var(--brand)}
+.search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--sub)}
+.search-count{font-size:12px;color:var(--sub);white-space:nowrap}
+.hd-reset{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;white-space:nowrap}
+.hd-reset:hover{color:var(--red);border-color:var(--red)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.stat b{font-size:15px;color:var(--ink)}
+.stat.warn b{color:var(--amber)}
+.stat.hot b{color:var(--brand)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.tabs button{padding:10px 16px;font-size:14px;color:var(--sub);border-bottom:2.5px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:6px;min-height:44px}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+.tab-badge{background:var(--amber);color:#fff;font-size:11px;border-radius:999px;padding:1px 7px;font-weight:600}
+/* SECTION: demo banner */
+.demo-banner{margin:14px 0 0;background:var(--blue-soft);border:1px solid #bfdbfe;border-radius:var(--radius);padding:10px 14px;font-size:13px;color:#1e40af;display:flex;gap:8px;align-items:flex-start}
+.demo-banner span{flex:1;min-width:0}
+/* SECTION: views */
+main{padding:16px 0 60px}
+.view{display:none}
+.view.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-hd{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-hd h2{font-size:15px;font-weight:700}
+.panel-hd .hint{font-size:12px;color:var(--sub);flex:1;min-width:160px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;color:var(--sub);min-height:38px;transition:all .15s}
+.chip.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:600}
+/* SECTION: org tree */
+.tree-scroll{overflow-x:auto;padding:24px 12px 28px;-webkit-overflow-scrolling:touch}
+.tree{display:inline-block;min-width:100%}
+.tree ul{display:flex;justify-content:center;position:relative;padding-top:22px}
+.tree>ul{padding-top:0}
+.tree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:22px 7px 0}
+.tree li::before,.tree li::after{content:'';position:absolute;top:0;right:50%;border-top:2px solid #cdd5e4;width:50%;height:22px}
+.tree li::after{right:auto;left:50%;border-left:2px solid #cdd5e4}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border-top:0 none}
+.tree li:last-child::before{border-right:2px solid #cdd5e4;border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:'';position:absolute;top:0;left:50%;border-left:2px solid #cdd5e4;width:0;height:22px}
+.node{width:164px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 9px;cursor:pointer;position:relative;transition:all .15s;box-shadow:var(--shadow);text-align:left}
+.node:hover{border-color:var(--brand);transform:translateY(-2px)}
+.node.root{border-color:var(--brand);background:linear-gradient(180deg,#f5f6ff,#fff)}
+.node.vacancy{border-style:dashed;background:#fafbfd}
+.node.dim{opacity:.28}
+.node .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.node .tt{font-size:11.5px;color:var(--sub);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.node .st{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:11px;color:var(--sub)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.node .flags{position:absolute;top:-8px;right:-6px;display:flex;gap:4px}
+.flag{width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.flag.fu{background:var(--amber)}
+.flag.cf{background:var(--red)}
+.flag.uv{background:#6b7280}
+.node-acts{display:flex;gap:5px;margin-top:8px}
+.node-acts button{flex:1;font-size:11px;padding:4px 0;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--sub);min-height:26px}
+.node-acts button:hover{border-color:var(--brand);color:var(--brand)}
+.org-note{font-size:12px;color:var(--sub);padding:0 16px 14px}
+.editmode-on{border-color:var(--amber)!important;background:var(--amber-soft)!important;color:var(--amber)!important;font-weight:600}
+/* SECTION: status pills */
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:999px;font-weight:600;white-space:nowrap}
+.pill.s0{background:var(--gray-soft);color:#4b5563}
+.pill.s1{background:var(--blue-soft);color:var(--blue)}
+.pill.s2{background:var(--brand-soft);color:var(--brand)}
+.pill.s3{background:var(--amber-soft);color:var(--amber)}
+.pill.s4{background:var(--purple-soft);color:var(--purple)}
+.pill.s5{background:var(--green-soft);color:var(--green)}
+.pill.s6{background:var(--red-soft);color:var(--red)}
+.uv-tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--gray-soft);color:#4b5563;border:1px dashed #9ca3af;white-space:nowrap}
+/* SECTION: list view */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;min-height:42px}
+.filters label{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px;min-height:42px}
+.filters input[type=checkbox]{width:17px;height:17px;accent-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);transition:all .15s;min-width:0}
+.pcard:hover{border-color:var(--brand);transform:translateY(-2px)}
+.pcard .r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcard .nm{font-weight:700;font-size:15px}
+.co-tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--gray-soft);color:var(--sub);white-space:nowrap}
+.pcard .tt{font-size:13px;color:var(--sub);margin-top:4px}
+.pcard .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11px;background:var(--brand-soft);color:var(--brand);padding:2px 8px;border-radius:6px}
+.pcard .tag.priority-tag{background:#fff2da;color:#9a6410;font-weight:700}
+.pcard .tag.target-tag{background:#eaf2ff;color:#315d9a}
+.pcard .tag.verify-tag{background:#fff1f0;color:#b5473c}
+.pcard .r2{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mini{font-size:11px;color:var(--sub)}
+.mini.fu{color:var(--amber);font-weight:600}
+.mini.fu.over{color:var(--red)}
+.empty{padding:48px 20px;text-align:center;color:var(--sub);font-size:14px}
+.empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+/* AI discovery and review */
+.ai-intro{padding:14px 16px;border:1px solid #c7d2fe;background:linear-gradient(135deg,#f5f6ff,#fbfaff);border-radius:14px;color:#4b5563;font-size:13px;margin-bottom:14px}
+.ai-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.ai-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ai-field.full{grid-column:1/-1}
+.ai-field label{font-size:12px;font-weight:700;color:#596274}
+.ai-field input,.ai-field select,.ai-field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;outline:none;font-size:14px}
+.ai-field textarea{min-height:78px;resize:vertical}
+.ai-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+.ai-status{font-size:12px;color:var(--sub);min-height:20px}
+.ai-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.ai-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:var(--shadow);min-width:0}
+.ai-card h3{font-size:15px;margin-bottom:4px}
+.ai-card .ai-role{font-size:13px;color:var(--sub)}
+.ai-card .ai-summary{font-size:13px;margin:10px 0;color:#3f4655;line-height:1.65}
+.ai-card .ai-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ai-source{border-top:1px solid var(--line);padding-top:9px;margin-top:10px;font-size:12px;color:var(--sub)}
+.ai-source a{display:block;color:var(--brand);overflow-wrap:anywhere;margin-top:4px}
+.ai-card .ai-actions{padding:12px 0 0}
+.ai-confidence{font-size:11px;border-radius:99px;padding:3px 8px;background:var(--amber-soft);color:#9a6410;font-weight:700}
+@media(max-width:650px){.ai-form{grid-template-columns:1fr}.ai-field.full{grid-column:auto}.ai-list{grid-template-columns:1fr}}
+/* SECTION: updates view */
+.upd-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.upd-meta .info{font-size:13px;color:var(--sub);flex:1;min-width:200px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;min-height:44px;transition:all .15s}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:#4338ca}
+.btn.ghost{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn.small{padding:6px 12px;font-size:12.5px;min-height:34px;border-radius:8px}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.green{background:var(--green-soft);color:var(--green)}
+.timeline{display:flex;flex-direction:column}
+.upd{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.upd:last-child{border-bottom:none}
+.upd .rail{display:flex;flex-direction:column;align-items:center;flex:none;width:14px;padding-top:5px}
+.upd .rail .dot{width:10px;height:10px}
+.upd .rail .ln{flex:1;width:2px;background:var(--line);margin-top:4px}
+.upd .bd{flex:1;min-width:0}
+.upd .r1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.upd .who{font-weight:700;font-size:14px;color:var(--brand);cursor:pointer;background:none;padding:0}
+.upd .who:hover{text-decoration:underline}
+.upd .dt{font-size:12px;color:var(--sub)}
+.type-badge{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600}
+.type-badge.ai{background:var(--blue-soft);color:var(--blue)}
+.type-badge.manual{background:var(--green-soft);color:var(--green)}
+.type-badge.conflict{background:var(--red-soft);color:var(--red)}
+.upd .diff{margin-top:6px;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.upd .diff .fld{color:var(--sub);font-size:12.5px}
+.upd .diff .old{color:var(--sub);text-decoration:line-through}
+.upd .diff .arr{color:var(--sub)}
+.upd .diff .new{font-weight:600}
+.upd .src{margin-top:5px;font-size:12px;color:var(--sub)}
+.upd .resolve{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.upd .resolved-note{margin-top:7px;font-size:12px;color:var(--green);font-weight:600}
+/* SECTION: todo view */
+.todo{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.todo:last-child{border-bottom:none}
+.todo .info{flex:1;min-width:180px}
+.todo .nm{font-weight:700;font-size:14.5px}
+.todo .tt{font-size:12.5px;color:var(--sub)}
+.todo .due{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--amber-soft);color:var(--amber);white-space:nowrap}
+.todo .due.over{background:var(--red-soft);color:var(--red)}
+.todo .acts{display:flex;gap:8px;flex-wrap:wrap}
+/* SECTION: drawer */
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:100;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(15,23,42,.15)}
+.drawer.on{transform:translateX(0)}
+.dw-hd{padding:16px 18px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#f8f9ff,#fff)}
+.dw-hd .r1{display:flex;align-items:flex-start;gap:10px}
+.dw-hd .nm{font-size:19px;font-weight:800;flex:1;min-width:0}
+.dw-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--sub);flex:none}
+.dw-hd .tt{font-size:13px;color:var(--sub);margin-top:2px}
+.dw-hd .r2{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dw-hd select{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;background:#fff;min-height:36px}
+.dw-banner{margin:10px 18px 0;border-radius:10px;padding:9px 12px;font-size:12.5px;display:none}
+.dw-banner.warn{display:block;background:var(--amber-soft);color:#92400e;border:1px solid #fde68a}
+.dw-banner.conflict{display:block;background:var(--red-soft);color:#991b1b;border:1px solid #fecaca}
+.dw-banner.verify{display:block;background:var(--gray-soft);color:#374151;border:1px dashed #9ca3af}
+.dw-tabs{display:flex;border-bottom:1px solid var(--line);padding:0 18px;overflow-x:auto}
+.dw-tabs button{padding:11px 13px;font-size:13.5px;color:var(--sub);border-bottom:2.5px solid transparent;white-space:nowrap;min-height:44px}
+.dw-tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+.dw-body{flex:1;overflow-y:auto;padding:16px 18px 30px;-webkit-overflow-scrolling:touch}
+.dw-sec{display:none}
+.dw-sec.on{display:block}
+.kv{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{width:82px;flex:none;color:var(--sub);font-size:12.5px;padding-top:1px}
+.kv .v{flex:1;min-width:0;word-break:break-all}
+.kv .lock{font-size:11px;color:var(--green);margin-left:6px;white-space:nowrap}
+.blk-title{font-size:13px;font-weight:700;color:var(--sub);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
+.blk-title:first-child{margin-top:0}
+.blk-title .edit-link{margin-left:auto;font-size:12.5px;color:var(--brand);font-weight:600;padding:4px 10px;border:1px solid var(--brand);border-radius:8px;background:#fff}
+.privacy-note{font-size:11.5px;color:var(--sub);background:var(--gray-soft);border-radius:8px;padding:7px 10px;margin-top:10px}
+.dw-danger{margin-top:18px;text-align:right}
+/* CV */
+.cv-file-box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px;background:#fff}
+.cv-file-box .fn{font-size:13px;font-weight:600;margin-bottom:8px;word-break:break-all}
+.cv-file-box iframe{width:100%;height:440px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cv-file-box .acts{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+.cv-upload{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.cv-upload .hint{font-size:12px;color:var(--sub)}
+.cv-doc{border:1px solid var(--line);border-radius:12px;padding:20px 18px;background:#fffdf8}
+.cv-doc .cv-nm{font-size:20px;font-weight:800}
+.cv-doc .cv-tt{font-size:13px;color:var(--sub);margin-top:2px}
+.cv-doc h4{font-size:13px;color:var(--brand);margin:16px 0 6px;padding-bottom:4px;border-bottom:1.5px solid var(--brand-soft)}
+.cv-doc p{font-size:13px}
+.cv-exp{padding:7px 0;border-bottom:1px dashed var(--line)}
+.cv-exp:last-child{border-bottom:none}
+.cv-exp .pd{font-size:11.5px;color:var(--sub)}
+.cv-exp .rl{font-size:13.5px;font-weight:700;margin-top:1px}
+.cv-exp .ds{font-size:12.5px;color:var(--sub);margin-top:2px}
+.cv-watermark{font-size:11px;color:var(--amber);text-align:center;margin-top:14px}
+/* contacts */
+.ct{padding:11px 0;border-bottom:1px dashed var(--line)}
+.ct:last-child{border-bottom:none}
+.ct .r1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
+.ct .r1 b{color:var(--ink);font-size:13px}
+.ct .note{font-size:13px;margin-top:4px}
+.ct-acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+/* SECTION: modal */
+.modal-wrap{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.5)}
+.modal-wrap.on{display:flex}
+.modal{background:#fff;border-radius:16px;width:min(480px,100%);max-height:88vh;overflow-y:auto;padding:20px}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:14px}
+.modal h4{font-size:13px;color:var(--sub);margin:14px 0 8px;padding-top:10px;border-top:1px solid var(--line)}
+.f-row{margin-bottom:12px}
+.f-row label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:5px}
+.f-row input,.f-row select,.f-row textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;outline:none;background:#fff}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--brand)}
+.f-row textarea{resize:vertical;min-height:64px}
+.f-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f-check{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:6px 0}
+.f-check input{width:18px;height:18px;accent-color:var(--brand)}
+.modal .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal .acts .left{margin-right:auto}
+/* SECTION: toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:11px 20px;border-radius:12px;font-size:13.5px;z-index:200;opacity:0;pointer-events:none;transition:all .25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* SECTION: responsive */
+@media (max-width:640px){
+  .logo p{display:none}
+  .hd-top{gap:8px}
+  .search-box{order:3;flex-basis:100%}
+  .grid{grid-template-columns:1fr}
+  .drawer{width:100%}
+  .node{width:146px}
+  .stat{padding:5px 9px}
+  .f-2col{grid-template-columns:1fr}
+}
+/* SECTION: visual refinement — 海底捞暖调米黄 × 中国红 × 琥珀金 */
+:root{
+  --bg:#faf6eb;--card:#fffdf7;--ink:#2b2118;--sub:#7a6f5f;--line:#eadfc8;
+  --brand:#b0232c;--brand-soft:#f9e9e7;--amber:#a86618;--amber-soft:#fdf3dd;
+  --red:#b0232c;--red-soft:#f9e9e7;--green:#2e7d5b;--green-soft:#e9f3ec;
+  --blue:#9a6410;--blue-soft:#f7ecd8;--purple:#7659a3;--purple-soft:#f1edf8;
+  --gray:#8c8272;--gray-soft:#f3eee1;--gold:#b8860b;--gold-soft:#f7ecd8;--radius:16px;
+  --shadow:0 2px 8px rgba(90,62,30,.05),0 12px 28px rgba(90,62,30,.04);
+}
+body{font-size:14px;line-height:1.6;letter-spacing:.005em}
+.wrap{max-width:1400px;padding-left:28px;padding-right:28px}
+header{background:rgba(255,253,247,.96);box-shadow:0 3px 18px rgba(90,62,30,.05);border-bottom:1px solid var(--line)}
+.hd-top{gap:18px;padding:18px 0 12px}
+.logo{gap:12px}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#b0232c,#8f1d24);box-shadow:0 5px 12px rgba(176,35,44,.20)}
+.logo h1{font-size:18px;letter-spacing:.01em}
+.logo p{font-size:12px;margin-top:1px}
+.demo-tag{background:var(--gold-soft);color:#8a5c0e;border-color:#e8d5a8;padding:5px 10px}
+.search-box input{padding:11px 16px 11px 40px;border-radius:12px;background:#fbf8ef;border-color:#e6dcc4;font-size:14px}
+.search-box input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,35,44,.09)}
+.hd-reset{border-radius:9px;padding:8px 12px}
+.stats{gap:10px;padding:3px 0 14px}
+.stat{min-width:124px;border:0;border-radius:12px;padding:9px 13px;box-shadow:0 1px 4px rgba(90,62,30,.05);background:#fbf8ef}
+.stat b{font-size:18px;letter-spacing:-.02em}
+nav.tabs{gap:8px}
+nav.tabs button{padding:10px 14px;color:#8c8272}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+.demo-banner{margin-top:20px;padding:12px 16px;background:#fbf3df;border-color:#ecdcb4;color:#7a5c1e;border-radius:12px;font-size:12.5px}
+main{padding-top:22px}
+.chips{gap:8px;margin-bottom:16px}
+.chip{border-radius:10px;padding:8px 14px;background:#fffdf7;border-color:#e6dcc4;color:#7a6f5f}
+.chip.on{background:var(--brand-soft);border-color:#e3bcb8;color:var(--brand)}
+.panel{border-color:#ece2cc;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.panel-hd{padding:17px 20px;gap:12px}
+.panel-hd h2{font-size:16px;letter-spacing:.01em}
+.panel-hd .hint{font-size:12px;color:#94886f}
+.tree-scroll{padding:34px 22px 38px}
+.tree li{padding-left:10px;padding-right:10px}
+.tree li::before,.tree li::after,.tree ul ul::before{border-color:#dccfae}
+.node{width:176px;border:1px solid #e6dcc4;border-radius:13px;padding:12px 13px 11px;box-shadow:0 3px 10px rgba(90,62,30,.06);background:#fffdf7}
+.node:hover{box-shadow:0 8px 20px rgba(176,35,44,.12)}
+.node.root{background:linear-gradient(150deg,#fdf1ec,#fffdf7 76%);border-color:#d9a49e}
+.node.vacancy{background:#fbf8ef}
+.node .nm{font-size:13.5px}
+.node .tt{font-size:11.5px;line-height:1.5}
+.org-note{padding:0 20px 18px;color:#94886f}
+.filters{gap:9px;margin-bottom:16px}
+.filters select{border-radius:10px;border-color:#e6dcc4;background:#fffdf7;font-size:13px}
+.grid{gap:16px}
+.pcard{padding:18px;border-radius:15px;border-color:#ece2cc;box-shadow:0 3px 12px rgba(90,62,30,.05);background:#fffdf7}
+.pcard:hover{box-shadow:0 10px 24px rgba(176,35,44,.10)}
+.pcard .nm{font-size:15px}
+.pcard .tt{line-height:1.55}
+.tag{background:var(--brand-soft);color:#a03a35;border-radius:7px;padding:3px 8px}
+.pcard .tag.target-tag{background:var(--gold-soft);color:#8a5c0e}
+.btn{border-radius:10px}
+.btn.primary{background:var(--brand);box-shadow:0 3px 8px rgba(176,35,44,.16)}
+.btn.primary:hover{background:#8f1d24}
+.upd{padding:17px 20px}
+.todo{padding:16px 20px}
+.drawer{box-shadow:-12px 0 40px rgba(60,40,15,.16);background:#fffdf7}
+.dw-hd{padding:22px 22px 16px;background:linear-gradient(150deg,#fdf1ec,#fffdf7 80%)}
+.dw-hd .nm{font-size:21px}
+.dw-body{padding:20px 22px 32px}
+.dw-tabs{padding:0 22px}
+.dw-tabs button{padding:12px 14px}
+.blk-title{color:#6b5d45;margin-top:20px}
+.kv{padding:10px 0;line-height:1.65}
+.modal{border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(60,40,15,.22);background:#fffdf7}
+.modal h3{font-size:18px}
+.f-row input,.f-row select,.f-row textarea{border-color:#e6dcc4;border-radius:10px;font-size:14px;background:#fffdf7}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,35,44,.08)}
+.empty{padding:56px 20px}
+.ai-intro{border-color:#e8d5a8;background:linear-gradient(135deg,#fdf6e3,#fffdf7);color:#6b5d45}
+.ai-field label{color:#6b5d45}
+.ai-field input,.ai-field select,.ai-field textarea{border-color:#e6dcc4;background:#fffdf7}
+.ai-card{background:#fffdf7;border-color:#ece2cc}
+.ai-card .ai-summary{color:#4a3f30}
+.toast{background:#2b2118}
+.cv-doc{background:#fffdf7}
+@media(max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .hd-top{padding-top:13px}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-width:0}
+  .tree-scroll{padding:24px 12px 28px}
+  .panel-hd{padding:14px 15px}
+  .pcard{padding:16px}
+}
 
-/* Compact dashboard header */
-.hero{margin-top:21px;padding:16px 20px;border:1px solid #e9d9de;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.hero-main,.hero-controls{display:flex;align-items:center;gap:15px}
-.hero-brand{flex:none;padding-right:15px;border-right:1px solid #eddee3}
-.hero-brand img{display:block;width:80px;height:auto}
-h1{font-size:clamp(20px,3vw,29px);line-height:1.23;letter-spacing:-.015em}
-.hero .cadence{font-size:12px;color:var(--muted);margin-top:4px}
-.hero-action{display:grid;gap:5px;justify-items:end}
-.hero .button{padding:7px 12px;background:var(--accent);border-color:var(--accent);color:white;white-space:nowrap}
-.hero .button:hover{background:#712037}
-.hero .management{white-space:nowrap;color:var(--muted);font-size:13px;text-decoration:none}
-.hero .management:hover{text-decoration:underline}
-.status{font-size:12px;color:var(--muted);text-align:right;max-width:290px}
-.metrics{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:8px;padding:13px 0 10px;border-bottom:1px solid var(--line)}
-.metric{display:flex;align-items:baseline;gap:7px;color:var(--muted);font-size:12px}
-.metric strong{font-size:17px;color:var(--ink);line-height:1}
-.toolbar{margin-top:12px}
-.board-note{margin:0 0 12px}
-.chip{border-radius:9px}
-.chip.active{background:var(--light);color:var(--accent);border-color:#e3c3ce;font-weight:700}
-@media(max-width:620px){.hero{margin-top:12px;padding:13px;display:grid;gap:12px}.hero-action{justify-items:start}.status{text-align:left}.hero-brand img{width:64px}.hero-main,.hero-controls{gap:10px}.hero-brand{padding-right:10px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toolbar{margin-top:10px}}
+/* SECTION: header layout refinement */
+.hd-top{display:grid;grid-template-columns:minmax(260px,1fr) minmax(320px,560px) auto;grid-template-areas:"logo search reset" "tag search reset";align-items:center;column-gap:24px;row-gap:5px;padding:16px 0 12px}
+.logo{grid-area:logo}
+.demo-tag{grid-area:tag;justify-self:start;margin-left:54px}
+.search-box{grid-area:search;width:100%;min-width:0;max-width:560px;justify-self:end}
+.search-box input{height:48px;padding-left:44px;font-size:14px}
+.search-box svg{left:16px;width:17px;height:17px}
+.search-count{display:none}
+.hd-reset{grid-area:reset;align-self:center}
+.stats{gap:0;padding:3px 0 12px}
+.stat{min-width:0;background:transparent;box-shadow:none;border:0;border-right:1px solid #e6dcc4;border-radius:0;padding:4px 20px 4px 0;margin-right:20px}
+.stat:last-child{border-right:0;margin-right:0}
+.stat b{font-size:16px}
+.demo-banner{margin-top:16px;padding:10px 14px;font-size:12px;line-height:1.5}
+.chips{margin-top:16px}
+@media(max-width:900px){
+  .hd-top{grid-template-columns:minmax(220px,1fr) auto;grid-template-areas:"logo reset" "search search" "tag tag";column-gap:12px}
+  .search-box{max-width:none}
+  .demo-tag{margin-left:0}
+}
+/* SECTION: 海底捞品牌页头与定时寻访 */
+.brand-banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fffdf7,#fdf3dd);border:1px solid #e8d5a8;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.brand-banner .brand-logo{flex:none}
+.brand-banner .brand-txt{flex:1;min-width:0}
+.brand-banner .brand-txt h2{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.brand-banner .brand-txt p{font-size:12.5px;color:#7a5c1e;margin-top:3px}
+.brand-banner .brand-org{font-size:12px;color:#94886f;text-align:right;white-space:nowrap}
+.brand-banner .brand-org b{display:block;color:#8a5c0e;font-size:12.5px}
+@media(max-width:640px){.brand-banner{flex-wrap:wrap}.brand-banner .brand-org{text-align:left}}
+.sched-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px}
+.sched-item{background:#fbf8ef;border:1px solid #ece2cc;border-radius:12px;padding:12px 14px}
+.sched-item .k{font-size:12px;color:#94886f}
+.sched-item .v{font-size:15px;font-weight:700;margin-top:3px;color:var(--ink)}
+.sched-item .v.red{color:var(--brand)}
+.sched-item .v.gold{color:#8a5c0e}
+.sched-note{padding:0 16px 14px;font-size:12.5px;color:#7a6f5f;line-height:1.7}
+.alert-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.alert-item:last-child{border-bottom:none}
+.alert-item .a-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none;margin-top:6px}
+.alert-item .a-dot.gold{background:var(--gold)}
+.alert-item .a-bd{flex:1;min-width:0;font-size:13px}
+.alert-item .a-bd b{font-size:14px}
+.alert-item .a-bd .a-chg{margin-top:3px;color:#4a3f30}
+.alert-item .a-bd .a-src{margin-top:4px;font-size:12px;color:#94886f}
+.alert-item .a-bd .a-src a{color:var(--brand);overflow-wrap:anywhere}
+.alert-item .a-act{flex:none}
+.src-link{font-size:11px;color:var(--brand);text-decoration:none;border:1px solid #e3bcb8;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.src-link:hover{background:var(--brand-soft)}
+.org-alert-banner{margin:0 0 14px;background:var(--brand-soft);border:1px solid #e3bcb8;border-radius:12px;padding:10px 14px;font-size:13px;color:#8f1d24;display:none;align-items:center;gap:8px}
+.org-alert-banner.on{display:flex}
+.org-alert-banner button{margin-left:auto;font-size:12px;color:#8f1d24;border:1px solid #d9a49e;border-radius:8px;padding:4px 10px;background:#fffdf7;white-space:nowrap}
 
-/* Organization chart */
-.org-content{padding:0}
-.org-viewport{overflow-x:auto;overscroll-behavior-inline:contain;border-radius:0 0 14px 14px;background:#fbf8f7;scrollbar-color:#cec0c5 #f4eeef}
-.org-tree,.org-tree ul{list-style:none;display:flex;justify-content:center;margin:0;padding:0}
-.org-tree{--connector:#ba979f;--link-depth:21px;width:max-content;min-width:100%;padding:34px 22px 42px;align-items:flex-start}
-.org-tree .org-children{position:relative;padding-top:var(--link-depth)}
-.org-children::before{content:"";position:absolute;top:0;left:50%;height:var(--link-depth);border-left:1px solid var(--connector)}
-.org-branch{position:relative;display:flex;flex:none;flex-direction:column;align-items:center;padding-inline:10px}
-.org-children>.org-branch{padding-top:var(--link-depth)}
-.org-children>.org-branch::before,.org-children>.org-branch::after{content:"";position:absolute;top:0;width:50%;height:var(--link-depth);border-top:1px solid var(--connector);pointer-events:none}
-.org-children>.org-branch::before{right:50%}
-.org-children>.org-branch::after{left:50%;border-left:1px solid var(--connector)}
-.org-children>.org-branch:first-child::before,.org-children>.org-branch:last-child::after{border-top:0}
-.org-children>.org-branch:only-child::before{content:none}
-.org-children>.org-branch:first-child:not(:only-child)::after{border-top-left-radius:7px}
-.org-children>.org-branch:last-child:not(:only-child)::before{border-top-right-radius:7px;border-right:1px solid var(--connector)}
-.org-children>.org-branch:last-child:not(:only-child)::after{content:none}
-.org-node{width:200px;min-height:113px;padding:13px 14px 11px;border:1px solid #e6dadd;border-radius:12px;background:#fff;box-shadow:0 3px 9px #4929360b;display:flex;flex-direction:column;position:relative;text-align:left;overflow-wrap:anywhere}
-.org-node.root{border-color:#ca9aa9;background:#fff9fa}
-.org-node.vacancy,.org-node.placeholder{border-style:dashed;background:#fbf7f5;border-color:#cbbcc2;box-shadow:none}
-.org-name{font-size:15px;font-weight:700;line-height:1.4}
-.org-person-button{background:none;border:0;padding:0;text-align:left;align-self:flex-start}
-.org-person-button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.org-role{font-size:13px;color:var(--muted);line-height:1.4;margin-top:4px}
-.org-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:11px;margin-top:auto;padding-top:9px}
-.org-status{color:var(--muted);display:inline-flex;align-items:center;gap:5px}
-.org-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#8e7b83;flex:none}
-.org-status.verified::before{background:#8d233c}
-.org-status.confirmed_vacant::before,.org-status.owner_unknown::before{background:#a67843}
-.org-meta .source{white-space:nowrap}
-.org-dialog{width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;color:var(--ink);padding:21px 23px;box-shadow:0 18px 36px #24182135}
-.org-dialog::backdrop{background:#21151cbc}
-.org-dialog form{float:right;margin-left:12px}
-.org-dialog p{margin-top:8px}
-.org-dialog button{padding:5px 9px}
-@media(max-width:620px){.org-tree{padding:23px 8px 27px;--link-depth:17px}.org-node{width:165px;min-height:100px;padding:10px}.org-branch{padding-inline:7px}}
+[hidden]{display:none!important}
+a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.source-link{color:var(--brand);text-underline-offset:3px}
+.tree-scroll:focus-visible,.node:focus-visible,.pcard:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 </style>
 </head>
 <body>
+<!-- SECTION: header -->
+<header>
+  <div class="wrap">
+    <div class="hd-top">
+      <div class="logo">
+        <div class="logo-mark" aria-label="海底捞">
+          <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><text x="24" y="34" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24" fill="#fffdf7">Hi</text><circle cx="34" cy="12" r="3.4" fill="#f7d774"/></svg>
+        </div>
+        <div>
+          <h1>营销人才 Mapping</h1>
+          <p>外企龙头消费品行业 · 组织与人选情报</p>
+        </div>
+      </div>
+      <span class="demo-tag">HR 协作版 · 公开线索 + 人工维护</span>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索人名 / 公司 / 职位…">
+      </div>
+      <span class="search-count" id="searchCount"></span>
+      <a class="hd-reset" href="management.html">HR 维护</a>
+    </div>
+    <div class="stats" id="statsBar"></div>
+    <nav class="tabs" id="navTabs">
+      <button data-view="org" class="on">组织架构</button>
+      <button data-view="list">人选列表</button>
+      <button data-view="updates">动态记录 <span class="tab-badge" id="orgAlertBadge" hidden></span></button>
+      <button data-view="todo">跟进待办 <span class="tab-badge" id="todoBadge" hidden></span></button>
+      <button data-view="ai">AI 寻访 <span class="tab-badge" id="aiBadge" hidden></span></button>
+    </nav>
+  </div>
+</header>
+
 <main class="wrap">
-  <section class="hero" aria-label="看板总览">
-    <div class="hero-main"><div class="hero-brand"><img src="data:image/png;base64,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" alt="海底捞" width="96" height="37"></div><div><h1>营销人才 Mapping</h1><p class="cadence">外企消费品 · 北京时间每日 09:00 自动寻访</p></div></div>
-    <div class="hero-action">
-      <div class="hero-controls"><button id="refresh" class="button" disabled>立即寻访与核查</button><a class="management" href="management.html">HR 维护</a></div>
-      <div id="jobStatus" class="status" role="status">正在连接看板…</div>
+  <div class="brand-banner">
+    <div class="brand-logo">
+      <svg viewBox="0 0 96 96" width="64" height="64" role="img" aria-label="海底捞 logo"><rect x="4" y="4" width="88" height="88" rx="24" fill="#b0232c"/><text x="48" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fffdf7">Hi</text><circle cx="67" cy="24" r="6.5" fill="#f7d774"/></svg>
+    </div>
+    <div class="brand-txt">
+      <h2>海底捞 · 外企消费品营销人才 Mapping 看板</h2>
+      <p>面向品牌营销负责人（CMO 级）岗位的外部人才情报 · 公开线索每日自动寻访 · 组织变动及时提醒</p>
+    </div>
+    <div class="brand-org"><b>人力资源管理中心 · 招聘管理组</b><span id="brandDate"></span></div>
+  </div>
+  <div class="org-alert-banner" id="orgAlertBanner"><span id="orgAlertText"></span><button id="orgAlertGo">查看变动提醒</button></div>
+  <div class="demo-banner" id="cloudOfflineNotice" hidden>云端数据暂时无法读取，页面会自动重试。</div>
+  <div class="demo-banner">
+    <span>公开线索每日核查并保留来源与变更记录。联系方式、薪酬和意向由 HR 维护。公开组织关系仅供参考，请在建联前核实。</span>
+  </div>
+
+  <!-- SECTION: org view -->
+  <section class="view on" id="view-org">
+    <div class="chips" id="companyChips"></div>
+    <div class="panel">
+      <div class="panel-hd">
+        <h2 id="orgTitle">组织架构</h2>
+        <span class="hint">点人名看卡片 · 虚线框区分负责人未知、确认空缺与待核实岗位 · 灰色角标为信息待核实</span>
+        <a class="btn ghost small" id="editModeBtn" href="management.html?action=edit-org">编辑架构</a>
+        <a class="btn ghost small" id="addTopBtn" href="management.html?action=new-root">＋ 顶层节点</a>
+        <a class="btn ghost small" id="addCoBtn" href="management.html?action=new-company">＋ 公司</a>
+      </div>
+      <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
+      <p class="org-note" id="orgNote">汇报线为基于公开报道的示意推断，非官方架构；岗位状态可区分“负责人未知”“已确认空缺”和“组织信息待核实”，请在节点中补充来源与最近核实日期。</p>
     </div>
   </section>
-  <section class="metrics" aria-label="看板数据">
-    <div class="metric"><strong id="companyCount">—</strong>覆盖企业</div>
-    <div class="metric"><strong id="peopleCount">—</strong>有来源人选</div>
-    <div class="metric"><strong id="leadCount">—</strong>AI 待确认线索</div>
-    <div class="metric"><strong id="alertCount">—</strong>近 7 天架构动态</div>
+
+  <!-- SECTION: list view -->
+  <section class="view" id="view-list">
+    <div class="filters">
+      <select id="fCompany"><option value="">全部公司</option></select>
+      <select id="fVerify"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option></select>
+      <a class="btn primary small" id="addPersonBtn" style="margin-left:auto" href="management.html?action=new-person">＋ 新增人选</a>
+    </div>
+    <div class="grid" id="peopleGrid"></div>
+    <div class="empty" id="listEmpty" hidden><b>没有匹配的人选</b>试试调整搜索词或筛选条件，或点击「新增人选」</div>
   </section>
-  <div id="notice" class="notice" hidden><span id="noticeText"></span><button type="button" id="showAlerts">查看动态</button></div>
-  <div class="toolbar">
-    <nav class="tabs" aria-label="看板视图">
-      <button type="button" data-tab="org" class="active">组织架构</button>
-      <button type="button" data-tab="people">人选列表</button>
-      <button type="button" data-tab="leads">AI 寻访</button>
-      <button type="button" data-tab="alerts">架构动态<span id="unread" class="badge" hidden></span></button>
-    </nav>
-    <input class="search" id="search" type="search" placeholder="搜索姓名、公司或职位" aria-label="搜索姓名、公司或职位">
-  </div>
-  <div id="companies" class="filters" aria-label="按公司筛选"></div>
-  <p id="sourceNote" class="board-note" hidden></p>
-  <section class="panel">
-    <div class="panel-head"><div><h2 id="viewTitle">组织架构</h2><p id="viewNote">点击节点右侧的来源可查阅原文。</p></div></div>
-    <div id="content" class="content" aria-live="polite"><p class="empty">正在加载组织架构…</p></div>
+
+  <!-- SECTION: updates view -->
+  <section class="view" id="view-updates">
+    <div class="upd-meta">
+      <span class="info" id="updMeta"></span>
+      <button class="btn primary" id="simBtn">一键核查在库变动</button>
+    </div>
+    <div class="chips" id="updFilter">
+      <button class="chip on" data-f="">全部</button>
+      <button class="chip" data-f="ai">公开动态</button>
+      <button class="chip" data-f="manual">人工编辑</button>
+      
+    </div>
+    <div class="panel"><div class="timeline" id="updList"></div>
+      <div class="empty" id="updEmpty" hidden><b>暂无该类记录</b>只有发生变化的字段才会生成记录</div>
+    </div>
+  </section>
+
+  <!-- SECTION: todo view -->
+  <section class="view" id="view-todo">
+    <div class="panel">
+      <div class="panel-hd"><h2>跟进待办</h2><span class="hint">授权 HR 可查看建联记录与跟进计划</span></div>
+      <div class="empty"><a class="btn primary" href="management.html?action=todo">进入 HR 维护查看跟进待办</a></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-ai">
+    <div class="ai-intro">AI 仅根据公开网页生成候选线索，并附上来源。建议不会自动进入正式人选或修改组织架构；你确认后才加入 Mapping。私人联系方式、薪酬、意向和简历仍由 HR 维护。</div>
+    <div class="panel">
+      <div class="panel-hd"><h2>定时寻访任务</h2><span class="hint">Supabase 云端调度 · 每 1 天自动运行一轮，不依赖任何人打开页面</span><button class="btn primary small" id="aiDailyRunBtn">立即执行一轮</button><button class="btn ghost small" id="aiSchedRefreshBtn">刷新状态</button></div>
+      <div class="sched-grid">
+        <div class="sched-item"><div class="k">运行频率</div><div class="v gold">每 1 天 · 09:00（北京时间）</div></div>
+        <div class="sched-item"><div class="k">上次自动运行</div><div class="v" id="schedLastRun">尚未运行</div></div>
+        <div class="sched-item"><div class="k">任务内容</div><div class="v">外部寻访 + 在库变动核查</div></div>
+        <div class="sched-item"><div class="k">待确认新线索</div><div class="v red" id="schedPending">—</div></div>
+      </div>
+      <p class="sched-note">每轮自动做两件事：① 按 Mapping 公司寻访外部新候选人，生成带来源链接的待确认线索；② 核查在库人选的公开任职动态，发现职位 / 汇报线 / 组织变动时生成「变动提醒」，不会自动覆盖人工维护的信息。也可随时点击下方按钮手动寻访。</p>
+      <div class="ai-actions"><span class="ai-status" id="aiDailyStatus"></span></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><h2>架构变动提醒</h2><span class="hint">在库人选的职位 / 部门 / 汇报线 / 组织公开变动，核实后处理</span><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
+      <div id="orgAlertList"></div>
+      <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>每日定时核查发现变动后会出现在这里，也可点击「一键核查在库变动」</div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><h2>手动寻访</h2><span class="hint">指定目标公司及职位后，可单独寻访</span>
+      <a class="btn ghost small" href="management.html?action=ai">进入 HR 维护</a></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><h2>待确认人选</h2><span class="hint">核实姓名、职位和来源后，再加入正式人才库</span><button class="btn ghost small" id="aiRefreshBtn">刷新列表</button></div>
+      <div id="aiQueue" class="ai-list" style="padding:14px"></div>
+      <div class="empty" id="aiQueueEmpty" hidden><b>目前没有待确认人选</b>点击上方“开始公开信息寻访”生成候选建议</div>
+    </div>
   </section>
 </main>
-<dialog class="org-dialog" id="orgPerson" aria-labelledby="orgPersonName">
-  <form method="dialog"><button class="button" type="submit" aria-label="关闭人选卡片">关闭</button></form>
-  <h2 id="orgPersonName"></h2>
-  <p id="orgPersonRole"></p>
-  <p id="orgPersonDate" class="muted"></p>
-  <p id="orgPersonSource"></p>
-</dialog>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-labelledby="dwName" inert>
+  <div class="dw-hd">
+    <div class="r1">
+      <div style="flex:1;min-width:0"><div class="nm" id="dwName"></div><div class="tt" id="dwTitle"></div></div>
+      <button class="dw-close" id="dwClose" aria-label="关闭人选卡片">✕</button>
+    </div>
+  </div>
+  <div class="dw-tabs"><button class="on">基本信息</button></div>
+  <div class="dw-body">
+    <div class="dw-sec on" id="sec-info">
+      <div class="blk-title">公开信息（AI 采集 + 人工核实）<a class="edit-link" href="management.html">编辑资料</a></div>
+      <div id="pubFields"></div>
+    </div>
+  </div>
+</aside>
+<template id="t-stat"><div class="stat"><span data-f="label"></span><b data-f="value"></b></div></template>
+<template id="t-node">
+  <div class="node">
+    <div class="flags"></div>
+    <div class="nm"><span data-f="name"></span></div>
+    <div class="tt" data-f="title"></div>
+    <div class="st"><span class="dot"></span><span data-f="status"></span></div>
+  </div>
+</template>
+<template id="t-pcard">
+  <div class="pcard">
+    <div class="r1"><span class="nm" data-f="name"></span><span class="co-tag" data-f="company"></span><span data-f="pill"></span></div>
+    <div class="tt" data-f="title"></div>
+    <div class="tags"></div>
+    <div class="r2"><span class="mini" data-f="upd"></span><span class="mini fu" data-f="follow"></span></div>
+  </div>
+</template>
+<template id="t-uvtag"><span class="uv-tag">待核实</span></template>
+<template id="t-upd">
+  <div class="upd">
+    <div class="rail"><span class="dot"></span><span class="ln"></span></div>
+    <div class="bd">
+      <div class="r1"><button class="who" data-f="who"></button><span class="type-badge" data-f="type"></span><span class="dt" data-f="date"></span></div>
+      <div class="diff"><span class="fld" data-f="field"></span><span class="old" data-f="before"></span><span class="arr">→</span><span class="new" data-f="after"></span></div>
+      <div class="src" data-f="src"></div>
+      <div class="resolve" style="display:none">
+        <button class="btn small green" data-act="keep">保留人工记录</button>
+        <button class="btn small ghost" data-act="adopt">采纳公开信息</button>
+      </div>
+      <div class="resolved-note" style="display:none" data-f="resolved"></div>
+    </div>
+  </div>
+</template>
+<template id="t-kv"><div class="kv"><span class="k" data-f="k"></span><span class="v"><span data-f="v"></span><span class="lock" data-f="lock" style="display:none">已人工核实锁定</span></span></div></template>
 <script>
 "use strict";
 const project = "https://dqqmfurqnvearnigikez.supabase.co";
-const publishableKey = "sb_publishable_E4UqnalDjXJLBhDynDKmgg_72PhM1UR";
-const apiHeaders = { apikey: publishableKey, "Content-Type": "application/json" };
-const $ = (id) => document.getElementById(id);
-let board;
-let tab = "org";
-let company = "";
-let activeJob = "";
-let loading = false;
-let starting = false;
-let displayedStatus = "";
-let seen = 0;
-try { seen = Number(localStorage.getItem("hdl_mapping_seen") || 0); } catch {}
-const labels = {
-  org: ["组织架构", "连线表示汇报关系，虚线卡片为待核实或空缺岗位。点击人名可查看来源，架构较宽时可左右滑动。"],
-  people: ["人选列表", "每张卡片均可打开对应的公开来源。"],
-  leads: ["AI 寻访", "基于公开职业信息发现的待确认线索，由 HR 核实后入库。"],
-  alerts: ["架构动态", "区分看板内已记录变动与公开报道待核实线索。"],
+const apiHeaders = {
+  apikey: "sb_publishable_E4UqnalDjXJLBhDynDKmgg_72PhM1UR",
+  "Content-Type": "application/json",
 };
+const $ = (id) => document.getElementById(id);
+const preferredCompanies = ["pg", "unilever", "loreal", "nestle", "coke"];
+const nodeStatuses = {
+  verified: "已核实",
+  unverified: "信息待核实",
+  missing_source: "待补公开来源",
+  confirmed_vacant: "已确认空缺",
+  owner_unknown: "负责人未知",
+  unknown: "组织信息待核实",
+};
+const runButtons = ["aiDailyRunBtn", "orgAlertRefreshBtn", "simBtn"];
+let board;
+let view = "org";
+let company = "pg";
+let updateFilter = "";
+let loadInProgress = false;
+let starting = false;
+let activeJob = "";
+let jobMessage = "";
+let drawerTrigger;
+let unreadThrough = 0;
+try { unreadThrough = Number(localStorage.getItem("hdl_mapping_seen") || 0); } catch {}
 
-function element(tag, value, className) {
-  const el = document.createElement(tag);
-  if (value) el.textContent = value;
-  if (className) el.className = className;
-  return el;
+function element(type, text, className) {
+  const node = document.createElement(type);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
-function source(url, text = "查看来源 ↗") {
+function template(id, fields = {}) {
+  const node = $(id).content.firstElementChild.cloneNode(true);
+  for (const [key, value] of Object.entries(fields)) {
+    node.querySelector('[data-f="' + key + '"]').textContent = value ?? "";
+  }
+  return node;
+}
+function source(url, label = "查看来源 ↗") {
   try {
     const link = new URL(url);
-    if (!["http:", "https:"].includes(link.protocol) || link.username || link.password) return null;
-    const anchor = element("a", text, "source");
+    if (!["https:", "http:"].includes(link.protocol) || link.username || link.password) return null;
+    const anchor = element("a", label, "source-link");
     anchor.href = link.href;
     anchor.target = "_blank";
     anchor.rel = "noopener noreferrer";
-    anchor.title = link.hostname;
     return anchor;
   } catch { return null; }
 }
-function addSource(el, url, text) {
-  const anchor = source(url, text);
-  if (anchor) el.append(anchor);
+function addSource(node, url, label) {
+  const anchor = source(url, label);
+  if (anchor) {
+    anchor.addEventListener("click", (event) => event.stopPropagation());
+    node.append(anchor);
+  }
 }
-function shanghaiTime(value) {
-  if (!value || !Number.isFinite(new Date(value).getTime())) return "—";
-  return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(value));
+function orderedCompanies() {
+  const rank = (id) => preferredCompanies.includes(id) ? preferredCompanies.indexOf(id) : preferredCompanies.length;
+  return [...board.companies].sort((a, b) => rank(a.id) - rank(b.id));
 }
-function companyName(id) {
-  return board.companies.find((item) => item.id === id)?.name || id || "";
+function companyName(id) { return board.companies.find((item) => item.id === id)?.name || id || ""; }
+function companyLabel(item) { return [item.name, item.en].filter(Boolean).join(" "); }
+function displayTime(date) {
+  return date ? new Date(date).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) : "";
 }
-function companyLabel(item) {
-  return [item.name, item.en === item.name ? "" : item.en].filter(Boolean).join(" ");
+function matches(...fields) {
+  const terms = $("searchInput").value.trim().toLowerCase().split(/\s+/);
+  const text = fields.filter(Boolean).join(" ").toLowerCase();
+  return terms.every((word) => text.includes(word));
 }
-function matches(...pieces) {
-  const words = $("search").value.trim().toLowerCase().split(/\s+/);
-  const text = pieces.filter(Boolean).join(" ").toLowerCase();
-  return words.every((word) => text.includes(word));
+function show(id, visible) { $(id).hidden = !visible; }
+function badge(id, count) {
+  $(id).textContent = count;
+  show(id, count > 0);
 }
-function empty(message) { return element("p", message, "empty"); }
+function renderHeader() {
+  const counts = [
+    ["有来源人选", board.people.length],
+    ["覆盖企业", board.companies.length],
+    ["AI 待确认", board.pendingLeads ?? board.leads.length, "warn"],
+    ["近7天动态", board.weeklyAlerts ?? board.alerts.length, "hot"],
+  ];
+  $("statsBar").replaceChildren(...counts.map(([label, value, style]) => {
+    const stat = template("t-stat", { label, value });
+    if (style) stat.classList.add(style);
+    return stat;
+  }));
+  const unread = board.alerts.filter((item) => Number(item.id) > unreadThrough);
+  $("orgAlertBanner").classList.toggle("on", unread.length > 0);
+  $("orgAlertText").textContent = unread.length ? "架构变动提醒：有 " + unread.length + " 条新动态" : "";
+  badge("orgAlertBadge", unread.length);
+  badge("aiBadge", board.pendingLeads ?? board.leads.length);
+}
 
-const nodeStatuses = {
-  verified: ["已核实", "person"],
-  unverified: ["信息待核实", "person"],
-  missing_source: ["待补公开来源", "placeholder"],
-  confirmed_vacant: ["已确认空缺", "vacancy"],
-  owner_unknown: ["负责人未知", "vacancy"],
-  unknown: ["组织信息待核实", "vacancy"],
-};
-
-function openOrgPerson(person) {
-  $("orgPersonName").textContent = person.name;
-  $("orgPersonRole").textContent = [companyName(person.company), person.title, person.department].filter(Boolean).join(" · ");
-  $("orgPersonDate").textContent = person.sourceDate ? "来源日期 " + person.sourceDate : "";
-  $("orgPersonSource").replaceChildren();
-  addSource($("orgPersonSource"), person.source, "打开来源原文 ↗");
-  $("orgPerson").showModal();
+function openPerson(node, trigger) {
+  drawerTrigger = trigger;
+  $("dwName").textContent = node.name;
+  $("dwTitle").textContent = [node.title, companyName(node.company)].filter(Boolean).join(" · ");
+  $("pubFields").replaceChildren();
+  for (const [key, value] of [["公司", companyName(node.company)], ["职位", node.title], ["部门", node.department], ["来源日期", node.sourceDate]]) {
+    if (value) $("pubFields").append(template("t-kv", { k: key, v: value }));
+  }
+  const evidence = template("t-kv", { k: "公开来源", v: "" });
+  addSource(evidence.querySelector('[data-f="v"]'), node.source, "打开来源原文 ↗");
+  $("pubFields").append(evidence);
+  $("overlay").classList.add("on");
+  $("drawer").classList.add("on");
+  $("drawer").inert = false;
+  $("dwClose").focus();
 }
-
-function organization(orgNodes, scrollPosition) {
-  const viewport = element("div", "", "org-viewport");
-  viewport.tabIndex = 0;
-  viewport.dataset.company = company;
-  viewport.setAttribute("role", "region");
-  viewport.setAttribute("aria-label", "组织架构树，可横向滚动");
-
-  const forest = element("ul", "", "org-tree");
-  const byId = new Map(orgNodes.map((node) => [node.id, node]));
+function closeDrawer() {
+  if (!$("drawer").classList.contains("on")) return;
+  $("overlay").classList.remove("on");
+  $("drawer").classList.remove("on");
+  $("drawer").inert = true;
+  drawerTrigger?.focus();
+}
+function bindPersonCard(card, node) {
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", "查看 " + node.name + " 的公开资料");
+  card.onclick = () => openPerson(node, card);
+  card.onkeydown = (event) => {
+    if (event.target === card && ["Enter", " "].includes(event.key)) {
+      event.preventDefault();
+      openPerson(node, card);
+    }
+  };
+}
+function renderOrg() {
+  const companies = orderedCompanies();
+  if (!companies.some((item) => item.id === company)) company = companies[0]?.id || "";
+  const selected = companies.find((item) => item.id === company);
+  $("orgTitle").textContent = selected ? companyLabel(selected) + " · 营销条线组织架构" : "组织架构";
+  $("companyChips").replaceChildren(...companies.map((item) => {
+    const chip = element("button", companyLabel(item), "chip" + (item.id === company ? " on" : ""));
+    chip.setAttribute("aria-pressed", String(item.id === company));
+    chip.onclick = () => { company = item.id; renderOrg(); };
+    return chip;
+  }));
+  for (const [id, action] of [["editModeBtn", "edit-org"], ["addTopBtn", "new-root"], ["addCoBtn", "new-company"]]) {
+    $(id).href = "management.html?" + new URLSearchParams({ action, company });
+  }
+  const members = (board.orgNodes ?? board.people).filter((item) => item.company === company);
+  const tree = $("orgTree");
+  if (!members.length) {
+    tree.replaceChildren(element("div", "该公司还没有架构节点", "empty"));
+    return;
+  }
+  const ids = new Set(members.map((item) => item.id));
   const children = new Map();
   const visited = new Set();
-  for (const node of orgNodes) {
-    if (!children.has(node.parent)) children.set(node.parent, []);
-    children.get(node.parent).push(node);
+  for (const item of members) {
+    if (!children.has(item.parent)) children.set(item.parent, []);
+    children.get(item.parent).push(item);
   }
-
-  function branch(node, root = false) {
-    visited.add(node.id);
-    const status = node.status || (node.unverified ? "unverified" : "verified");
-    const [label, style] = nodeStatuses[status] || nodeStatuses.unknown;
-    const item = element("li", "", "org-branch");
-    const card = element("article", "", "org-node " + style + (root ? " root" : ""));
-    const name = node.name || (status === "missing_source" ? "待核实岗位" : "待补全岗位");
-
-    if (style === "person" && node.source) {
-      const details = element("button", name, "org-name org-person-button");
-      details.type = "button";
-      details.onclick = () => openOrgPerson(node);
-      card.append(details);
-    } else {
-      card.append(element("div", name, "org-name"));
-    }
-    if (node.title && node.title !== name) card.append(element("p", node.title, "org-role"));
-    const meta = element("div", "", "org-meta");
-    meta.append(element("span", label, "org-status " + status));
-    addSource(meta, node.source, "来源 ↗");
-    card.append(meta);
-    item.append(card);
-
-    const group = element("ul", "", "org-children");
-    for (const child of children.get(node.id) || []) {
-      if (!visited.has(child.id)) group.append(branch(child));
-    }
-    if (group.childElementCount) item.append(group);
-    return item;
+  function branch(item, root) {
+    visited.add(item.id);
+    const missingSource = item.status === "missing_source";
+    const person = item.status ? ["verified", "unverified"].includes(item.status) : true;
+    const status = item.status || (item.unverified ? "unverified" : "verified");
+    const name = item.name || (missingSource ? "待核实岗位" : "待补全岗位");
+    const card = template("t-node", {
+      name,
+      title: item.title || (person ? "职位待核实" : "待补全"),
+      status: nodeStatuses[status] || nodeStatuses.unknown,
+    });
+    card.classList.toggle("root", root && person);
+    card.classList.toggle("vacancy", !person);
+    card.classList.toggle("dim", !matches(name, item.title, companyName(item.company), item.department));
+    card.querySelector(".dot").style.background = status === "verified" ? "#8f1d24"
+      : status === "owner_unknown" || status === "confirmed_vacant" ? "#a87625" : "#8d877b";
+    if (person && status === "unverified") card.querySelector(".flags").append(element("span", "核", "flag uv"));
+    if (item.source && item.name) bindPersonCard(card, item);
+    const row = element("li");
+    row.append(card);
+    const group = element("ul");
+    for (const child of children.get(item.id) || []) if (!visited.has(child.id)) group.append(branch(child, false));
+    if (group.childElementCount) row.append(group);
+    return row;
   }
+  const roots = element("ul");
+  for (const item of members) if (!ids.has(item.parent) && !visited.has(item.id)) roots.append(branch(item, true));
+  for (const item of members) if (!visited.has(item.id)) roots.append(branch(item, true));
+  const viewport = tree.parentElement;
+  const sameCompany = tree.dataset.company === company;
+  const left = sameCompany ? viewport.scrollLeft : 0;
+  tree.dataset.company = company;
+  tree.replaceChildren(roots);
+  viewport.scrollLeft = left;
+  $("orgNote").textContent = "汇报线为基于公开报道的示意推断，岗位状态以来源和核实结果为准。"
+    + (board.missingSources ? " 待补公开来源的档案在架构中以岗位占位。" : "");
+}
 
-  for (const node of orgNodes) {
-    if (!byId.has(node.parent) && !visited.has(node.id)) forest.append(branch(node, true));
-  }
-  for (const node of orgNodes) {
-    if (!visited.has(node.id)) forest.append(branch(node, true));
-  }
-  viewport.append(forest);
-  requestAnimationFrame(() => {
-    if (!viewport.isConnected) return;
-    if (scrollPosition !== null) viewport.scrollLeft = scrollPosition;
-    else if (viewport.scrollWidth > viewport.clientWidth) {
-      const firstRoot = forest.querySelector(".org-node.root");
-      if (firstRoot) {
-        const bounds = firstRoot.getBoundingClientRect();
-        const viewportBounds = viewport.getBoundingClientRect();
-        viewport.scrollLeft = bounds.left - viewportBounds.left + (bounds.width - viewport.clientWidth) / 2;
-      }
-    }
+function renderPeople() {
+  const filter = $("fCompany");
+  const previous = filter.value;
+  filter.replaceChildren(new Option("全部公司", ""), ...orderedCompanies().map((item) => new Option(companyLabel(item), item.id)));
+  filter.value = [...filter.options].some((option) => option.value === previous) ? previous : "";
+  const verification = $("fVerify").value;
+  const people = board.people.filter((item) => (!filter.value || filter.value === item.company)
+    && (!verification || (verification === "pending" ? item.unverified : !item.unverified))
+    && matches(item.name, item.title, item.department, companyName(item.company)));
+  $("peopleGrid").replaceChildren(...people.map((item) => {
+    const card = template("t-pcard", {
+      name: item.name, company: companyName(item.company), title: item.title,
+      upd: item.sourceDate ? "来源日期 " + item.sourceDate : "",
+    });
+    if (item.unverified) card.querySelector('[data-f="pill"]').append(template("t-uvtag"));
+    addSource(card.querySelector(".r2"), item.source);
+    bindPersonCard(card, item);
+    return card;
+  }));
+  show("listEmpty", !people.length);
+}
+function alertCard(item) {
+  const card = template("t-upd", {
+    who: item.person_name, type: item.kind === "record" ? "人工编辑" : "待核实冲突",
+    date: displayTime(item.created_at), after: item.detail,
   });
-  return viewport;
+  const person = board.people.find((entry) => entry.name === item.person_name && entry.company === item.company_id);
+  const who = card.querySelector('[data-f="who"]');
+  if (person) who.onclick = () => openPerson(person, who);
+  else who.disabled = true;
+  card.querySelector(".arr").hidden = true;
+  addSource(card.querySelector('[data-f="src"]'), item.source_url);
+  return card;
 }
-
-function cards(rows, isLead) {
-  const grid = element("div", "", "cards");
-  for (const item of rows) {
-    const card = element("article", "", "card");
-    if (isLead || item.unverified) card.append(element("span", "待核实", "label"));
-    card.append(element("h3", isLead ? item.candidate_name : item.name),
-      element("p", isLead ? item.current_title : item.title || "职位待核实", "role"),
-      element("div", isLead ? item.current_company : [companyName(item.company), item.department].filter(Boolean).join(" · "), "muted"));
-    if (!isLead && item.sourceDate) card.append(element("div", "来源日期 " + item.sourceDate, "muted"));
-    addSource(card, item.source);
-    grid.append(card);
-  }
-  return grid;
+function renderUpdates() {
+  const alerts = board.alerts.filter((item) => {
+    const matchingKind = !updateFilter || (updateFilter === "manual" ? item.kind === "record" : item.kind === "public");
+    return matchingKind && matches(item.person_name, item.detail, companyName(item.company_id));
+  });
+  $("updList").replaceChildren(...alerts.map(alertCard));
+  show("updEmpty", !alerts.length);
 }
-
-function timeline(alerts) {
-  const list = element("div", "", "timeline");
-  for (const alert of alerts) {
-    const row = element("article", "", "event");
-    const body = element("div");
-    body.append(element("span", alert.kind === "record" ? "架构已更新" : "公开异动 · 待核实", "label"),
-      element("strong", [alert.person_name, companyName(alert.company_id)].filter(Boolean).join(" · ")),
-      element("p", alert.detail), element("p", shanghaiTime(alert.created_at), "muted"));
-    row.append(body);
-    addSource(row, alert.source_url);
-    list.append(row);
-  }
-  return list;
-}
-
-function markSeen() {
-  if (!board || document.hidden) return;
-  seen = Math.max(seen, ...board.alerts.map((item) => Number(item.id)));
-  try { localStorage.setItem("hdl_mapping_seen", String(seen)); } catch {}
+function renderAI() {
+  const lastRun = board.jobs.find((job) => job.kind === "discovery");
+  $("schedLastRun").textContent = displayTime(lastRun?.started_at) || "尚未运行";
+  $("schedPending").textContent = (board.pendingLeads ?? board.leads.length) + " 条";
+  $("orgAlertList").replaceChildren(...board.alerts.slice(0, 12).map(alertCard));
+  show("orgAlertEmpty", !board.alerts.length);
+  const leads = board.leads.filter((item) => matches(item.candidate_name, item.current_company, item.current_title));
+  $("aiQueue").replaceChildren(...leads.map((item) => {
+    const card = element("div", "", "ai-card");
+    card.append(element("h3", item.candidate_name), element("div", [item.current_company, item.current_title].filter(Boolean).join(" · "), "ai-role"));
+    const evidence = element("div", "", "ai-source");
+    addSource(evidence, item.source, item.source_title || "查看来源 ↗");
+    card.append(evidence);
+    return card;
+  }));
+  show("aiQueueEmpty", !leads.length);
 }
 function render() {
   if (!board) return;
-  if (tab === "alerts") markSeen();
-  const alerts = board.alerts.filter((item) => Number(item.id) > seen);
-  $("notice").hidden = !alerts.length;
-  $("noticeText").textContent = alerts.length ? "有 " + alerts.length + " 条新架构动态 · " + alerts[0].person_name : "";
-  $("unread").hidden = !alerts.length;
-  $("unread").textContent = alerts.length;
-  $("companyCount").textContent = board.companies.length;
-  $("peopleCount").textContent = board.people.length;
-  $("leadCount").textContent = board.pendingLeads ?? board.leads.length;
-  $("alertCount").textContent = board.weeklyAlerts ?? board.alerts.length;
-  $("sourceNote").hidden = !board.missingSources;
-  $("sourceNote").textContent = board.missingSources + " 份档案待补公开来源，补齐后架构图才会显示姓名。";
-  $("viewNote").textContent = labels[tab][1];
-  document.querySelectorAll("[data-tab]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.tab === tab);
-    btn.setAttribute("aria-pressed", String(btn.dataset.tab === tab));
-  });
-
-  if (company && !board.companies.some((item) => item.id === company)) company = "";
-  if (tab === "org" && !company && board.companies.length && !$("search").value.trim()) company = board.companies[0].id;
-  const currentCompany = board.companies.find((item) => item.id === company);
-  $("viewTitle").textContent = tab === "org" && currentCompany
-    ? companyLabel(currentCompany) + " · 营销条线组织架构"
-    : labels[tab][0];
-  const options = tab === "org" ? board.companies : [{ id: "", name: "全部公司" }, ...board.companies];
-  $("companies").replaceChildren(...options.map((item) => {
-    const button = element("button", companyLabel(item), "chip" + (company === item.id ? " active" : ""));
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(company === item.id));
-    button.onclick = () => { company = item.id; render(); };
-    return button;
-  }));
-  const pick = (id) => !company || company === id;
-  const people = board.people.filter((item) => pick(item.company) && matches(item.name, item.title, item.department, companyName(item.company)));
-  const orgNodes = (board.orgNodes || board.people).filter((item) => pick(item.company));
-  const previousViewport = $("content").querySelector(".org-viewport");
-  const scrollPosition = previousViewport?.dataset.company === company ? previousViewport.scrollLeft : null;
-  $("content").classList.toggle("org-content", tab === "org");
-  const leads = board.leads.filter((item) => pick(item.target_company_id) && matches(item.candidate_name, item.current_title, item.current_company));
-  const records = board.alerts.filter((item) => pick(item.company_id) && matches(item.person_name, item.detail, companyName(item.company_id)));
-  const message = $("search").value.trim() ? "没有匹配的记录。" : "";
-  const content = {
-    org: () => orgNodes.length ? organization(orgNodes, scrollPosition) : empty("该公司暂时没有架构节点。"),
-    people: () => people.length ? cards(people, false) : empty(message || "暂无带公开来源的人选。"),
-    leads: () => leads.length ? cards(leads, true) : empty(message || "暂无待确认的寻访线索。"),
-    alerts: () => records.length ? timeline(records) : empty(message || "暂无架构异动。"),
-  };
-  $("content").replaceChildren(content[tab]());
+  if (view === "updates" && !document.hidden) {
+    unreadThrough = Math.max(unreadThrough, ...board.alerts.map((item) => Number(item.id)));
+    try { localStorage.setItem("hdl_mapping_seen", String(unreadThrough)); } catch {}
+  }
+  renderHeader();
+  if (view === "org") renderOrg();
+  if (view === "list") renderPeople();
+  if (view === "updates") renderUpdates();
+  if (view === "ai") renderAI();
 }
-function selectTab(next) {
-  if (tab !== next) company = "";
-  tab = next;
+function selectView(next) {
+  view = next;
+  document.querySelectorAll("#navTabs button").forEach((button) => {
+    const current = button.dataset.view === view;
+    button.classList.toggle("on", current);
+    button.setAttribute("aria-pressed", String(current));
+  });
+  document.querySelectorAll(".view").forEach((panel) => panel.classList.toggle("on", panel.id === "view-" + view));
   render();
 }
-function showStatus(text) { $("jobStatus").textContent = text; }
 
+function showJob(message, busy) {
+  for (const id of runButtons) $(id).disabled = busy;
+  $("aiDailyStatus").textContent = message;
+  $("updMeta").textContent = message;
+}
 async function loadBoard() {
-  if (loading) return;
-  loading = true;
+  if (loadInProgress) return;
+  loadInProgress = true;
   try {
-    const res = await fetch(project + "/rest/v1/rpc/hdl_mapping_public_board", {
+    const response = await fetch(project + "/rest/v1/rpc/hdl_mapping_public_board", {
       method: "POST", headers: apiHeaders, body: "{}", signal: AbortSignal.timeout(12000),
     });
-    if (!res.ok) throw new Error("board unavailable");
-    const data = await res.json();
-    if (!Array.isArray(data.people) || !Array.isArray(data.jobs)) throw new Error("invalid board data");
-    if (!board || JSON.stringify(board) !== JSON.stringify(data)) { board = data; render(); }
-    const running = board.jobs.find((job) => job.id === activeJob) || (!activeJob && board.jobs.find((job) => job.status === "running"));
-    if (running && running.status !== "running" && activeJob) {
-      const text = running.status === "failed" ? "后台核查失败，请查看函数日志" :
-        (running.status === "partial" ? "本轮部分完成" : "本轮已完成") + " · 新线索 " + running.leads + " · 新异动 " + running.alerts;
-      showStatus(text);
-      displayedStatus = text;
-      activeJob = "";
-    } else if (running?.status === "running" || activeJob) {
-      showStatus("后台正在寻访或核查…");
-    } else if (displayedStatus) {
-      showStatus(displayedStatus);
-    } else {
-      const last = board.jobs.find((job) => job.kind === "discovery");
-      showStatus(last ? "最近自动寻访 " + shanghaiTime(last.started_at) + ({ done: " · 已完成", failed: " · 失败", partial: " · 部分完成" }[last.status] || "") :
-        "已连接看板 · 等待首次寻访");
+    if (!response.ok) throw new Error("board unavailable");
+    const data = await response.json();
+    if (!["companies", "people", "leads", "alerts", "jobs"].every((key) => Array.isArray(data[key]))) throw new Error("invalid board");
+    show("cloudOfflineNotice", false);
+    if (!board || JSON.stringify(board) !== JSON.stringify(data)) {
+      board = data;
+      render();
     }
-    $("refresh").disabled = starting || Boolean(activeJob) || running?.status === "running";
-    $("refresh").classList.remove("failure");
+    const current = board.jobs.find((job) => job.id === activeJob);
+    if (current && current.status !== "running") {
+      jobMessage = current.status === "failed" ? "后台核查失败，请查看函数日志"
+        : (current.status === "partial" ? "本轮部分完成" : "本轮已完成")
+        + " · 新线索 " + current.leads + " · 新异动 " + current.alerts;
+      activeJob = "";
+    }
+    const busy = starting || Boolean(activeJob) || board.jobs.some((job) => job.status === "running");
+    showJob(busy ? "后台正在寻访或核查…" : jobMessage || "北京时间每日 09:00 自动寻访", busy);
   } catch {
-    showStatus("连接暂不可用 · 将自动重试");
-    if (!board) $("content").replaceChildren(empty("暂未能读取看板。请确认 Supabase 已运行并执行初始化 SQL，页面会自动重试。"));
-    $("refresh").disabled = !board || starting;
-    $("refresh").classList.add("failure");
-  } finally { loading = false; }
+    show("cloudOfflineNotice", true);
+    showJob("看板暂未连接，正在自动重试。", true);
+  } finally { loadInProgress = false; }
 }
-
-async function refresh() {
+async function runNow() {
   if (starting || activeJob) return;
   starting = true;
-  $("refresh").disabled = true;
-  showStatus("正在启动寻访…");
+  showJob("正在启动寻访…", true);
   try {
-    const res = await fetch(project + "/functions/v1/mapping-watch", {
+    const response = await fetch(project + "/functions/v1/mapping-watch", {
       method: "POST", headers: apiHeaders, body: "{}", signal: AbortSignal.timeout(15000),
     });
-    const result = await res.json();
-    if (!res.ok) throw new Error(result.error || "无法启动任务");
-    if (result.state === "cooldown") {
-      displayedStatus = "下次可手动启动 " + shanghaiTime(result.retryAt);
-      showStatus(displayedStatus);
-    } else {
-      displayedStatus = "";
-      activeJob = result.id;
-      showStatus("后台正在寻访或核查…");
-    }
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "无法启动后台任务");
+    if (result.state === "cooldown") jobMessage = "下次可手动启动 " + displayTime(result.retryAt);
+    else if (result.id) { jobMessage = ""; activeJob = result.id; }
+    else throw new Error("后台未返回任务编号");
   } catch (error) {
-    displayedStatus = error.message === "Failed to fetch" ? "未能连接后台寻访服务" : error.message;
-    showStatus(displayedStatus);
+    jobMessage = error.message;
   } finally {
     starting = false;
-    $("refresh").disabled = Boolean(activeJob);
+    showJob(activeJob ? "后台正在寻访或核查…" : jobMessage, Boolean(activeJob));
     if (activeJob) loadBoard();
   }
 }
-document.querySelectorAll("[data-tab]").forEach((button) => { button.onclick = () => selectTab(button.dataset.tab); });
-$("showAlerts").onclick = () => selectTab("alerts");
-$("search").addEventListener("input", () => {
-  if ($("search").value.trim() && tab === "org") { tab = "people"; company = ""; }
-  render();
+document.querySelectorAll("#navTabs button").forEach((button) => {
+  button.onclick = () => selectView(button.dataset.view);
 });
-$("refresh").onclick = refresh;
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) { if (tab === "alerts") render(); loadBoard(); }
+$("orgAlertGo").onclick = () => selectView("updates");
+$("searchInput").oninput = () => { if (board) render(); };
+for (const id of ["fCompany", "fVerify"]) $(id).onchange = () => { if (board) renderPeople(); };
+document.querySelectorAll("#updFilter button").forEach((button) => {
+  button.onclick = () => {
+    updateFilter = button.dataset.f;
+    document.querySelectorAll("#updFilter button").forEach((option) => option.classList.toggle("on", option === button));
+    if (board) renderUpdates();
+  };
 });
+for (const id of runButtons) $(id).onclick = runNow;
+$("aiRefreshBtn").onclick = loadBoard;
+$("dwClose").onclick = closeDrawer;
+$("overlay").onclick = closeDrawer;
+document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrawer(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); loadBoard(); } });
+$("brandDate").textContent = "数据截至 " + new Date().toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai" });
+showJob("正在连接看板…", true);
 loadBoard();
 let idleTicks = 0;
 setInterval(() => {

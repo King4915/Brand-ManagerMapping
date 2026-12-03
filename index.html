@@ -1041,8 +1041,8 @@ async function initializeMappingOnce(){
       }).subscribe();
   }
 }
-async function refreshFromRemote(){
-  try{var rows=await fetchRemoteRows();if(!mappingReady)return;applyRemoteRows(rows);showSyncTime();renderAll();if(state.drawerId)renderDrawer();toast('已同步其他成员的更新');}
+async function refreshFromRemote(showNotice){
+  try{var rows=await fetchRemoteRows();if(!mappingReady)return;applyRemoteRows(rows);showSyncTime();renderAll();if(state.drawerId)renderDrawer();if(showNotice!==false)toast('已同步其他成员的更新');}
   catch(e){console.error(e);toast('实时同步失败，请刷新页面重试');}
 }
 function showAuthGate(message){
@@ -1193,7 +1193,7 @@ function renderOrg(){
   var co=null;DB.companies.forEach(function(c){if(c.id===state.company)co=c;});
   if(!co&&DB.companies.length){state.company=DB.companies[0].id;co=DB.companies[0];}
   renderCompanyChips();
-  document.getElementById('orgTitle').textContent=co?(co.name+(co.en?' '+co.en:'')+' · 营销条线组织架构'):'组织架构';
+  document.getElementById('orgTitle').textContent=co?(co.name+(co.en?' '+co.en:'')):'组织架构';
   var em=document.getElementById('editModeBtn');
   em.textContent=state.editMode?'退出编辑':'编辑架构';
   em.classList.toggle('editmode-on',state.editMode);
@@ -1396,7 +1396,7 @@ async function renderAiQueue(){
         '<p class="ai-summary">'+htmlEscape(item.summary||'暂无履历摘要')+'</p>'+ 
         (item.fit_reason?'<p class="mini">匹配理由：'+htmlEscape(item.fit_reason)+'</p>':'')+ 
         '<div class="ai-source"><b>公开来源</b>'+ (links||'<span>未提供可用来源链接，暂不建议采纳</span>')+'</div>'+ 
-        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approve" '+(links?'':'disabled')+'>确认并加入人选</button><button class="btn ghost small" data-ai-action="reject">忽略</button></div>';
+        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approved" '+(links?'':'disabled')+'>确认并加入人选</button><button class="btn ghost small" data-ai-action="rejected">忽略</button></div>';
       box.appendChild(card);
     });
   }catch(e){
@@ -1432,9 +1432,9 @@ async function reviewAiSuggestion(id,decision,automated){
       return;
     }
     var messages={approved:'线索已加入 Mapping',rejected:'线索已忽略',duplicate:'库中已有同名人选，请先核对',reviewed:'这条线索已被处理',missing_source:'缺少有效公开来源',missing_company:'对应公司已移除'};
-    toast(messages[reviewed.data]||'线索状态已更新');
-    if(reviewed.data==='approved')await refreshFromRemote();
+    if(reviewed.data==='approved')await refreshFromRemote(false);
     else await renderAiQueue();
+    toast(messages[reviewed.data]||'线索状态已更新');
     return;
   }
   var query=supabaseClient.schema('mapping').from('ai_suggestions');
@@ -1471,7 +1471,22 @@ async function reviewAiSuggestion(id,decision,automated){
 }
 function bindAiQueue(){
   var box=document.getElementById('aiQueue');if(!box||box.dataset.bound)return;box.dataset.bound='1';
-  box.addEventListener('click',function(e){var btn=e.target.closest('[data-ai-action]');if(!btn)return;var card=btn.closest('.ai-card');if(card)reviewAiSuggestion(card.dataset.id,btn.dataset.aiAction,card.dataset.automated==='true');});
+  box.addEventListener('click',async function(e){
+    var btn=e.target.closest('[data-ai-action]');
+    if(!btn||btn.disabled)return;
+    var card=btn.closest('.ai-card');
+    if(!card)return;
+    var buttons=Array.from(card.querySelectorAll('[data-ai-action]:not(:disabled)'));
+    buttons.forEach(function(button){button.disabled=true;});
+    try{
+      await reviewAiSuggestion(card.dataset.id,btn.dataset.aiAction,card.dataset.automated==='true');
+    }catch(error){
+      console.error('AI 线索处理失败',error);
+      toast('暂未完成，请重试。');
+    }finally{
+      buttons.forEach(function(button){button.disabled=false;});
+    }
+  });
 }
 /* SECTION: drawer */
 function openDrawer(id,tab){

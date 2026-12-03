@@ -3,9 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海底捞 · 营销人才 Mapping</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<title>外企消费品营销人才Mapping看板｜HR协作版</title>
 <style>
 /* SECTION: base */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -432,18 +431,91 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
 .extra-filters{margin-top:-5px;margin-bottom:16px}
 .extra-filters summary{width:max-content;cursor:pointer;color:var(--sub);font-size:13px}
 .extra-filters .filters{margin:8px 0 0}
-#authGate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
-#authForm{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
-#authForm .logo{margin-bottom:16px}
-#authForm h2{font-size:20px}
-#authForm p{font-size:13px;color:var(--sub);margin-bottom:14px}
-#authForm .f-row{margin-bottom:10px}
-#authForm .auth-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
-#authForm #authMessage{margin:12px 0 0;min-height:20px}
-@media(max-width:640px){.stats .stat{min-width:0}.org-actions{gap:7px}}
+#authGate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 10%,#fffaf0 0%,var(--bg) 66%)}
+#authForm{width:min(100%,410px);padding:38px 34px 31px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 64px rgba(92,53,40,.10);text-align:center}
+#authForm .login-logo{display:block;width:150px;height:auto;margin:0 auto 25px}
+#authForm h1{font-size:23px;font-weight:750;letter-spacing:.02em;margin-bottom:25px}
+#authForm .f-row{text-align:left;margin-bottom:15px}
+#authForm .f-row label{display:block;margin:0 0 6px}
+#authPassword{min-height:46px}
+#authSubmit{width:100%;min-height:45px}
+#authForm #authMessage{font-size:13px;color:var(--sub);line-height:1.45;min-height:19px;margin:11px 0 0}
+#authForm #authMessage:empty{min-height:0;margin:0}
+@media(max-width:480px){#authGate{padding:18px}#authForm{padding:29px 23px 25px}#authForm .login-logo{width:128px}}
+/* Unified workspace theme */
+:root{
+  --bg:#f7f5f3;--card:#fff;--ink:#292326;--sub:#5f5558;--line:#e9e1e2;
+  --brand:#ac1830;--brand-soft:#faedf0;--amber:#805326;--amber-soft:#f7efe7;
+  --red:#ac1830;--red-soft:#faedf0;--green:#38645a;--green-soft:#edf2ef;
+  --blue:#5b506a;--blue-soft:#f1eef4;--gray:#686168;--gray-soft:#f3eff0;
+  --gold:#784c32;--gold-soft:#f6efe9;--shadow:0 2px 6px rgba(46,29,35,.035),0 12px 30px rgba(46,29,35,.045)
+}
+header{background:#fff;box-shadow:none}
+.hd-top{grid-template-columns:minmax(220px,1fr) minmax(255px,520px) auto;grid-template-areas:"logo search reset";padding:12px 0 8px;column-gap:18px}
+.logo h1{font-size:17px;letter-spacing:.01em}
+.logo-mark{background:#ac1830;box-shadow:none;width:36px;height:36px;border-radius:9px}
+.search-box input{height:41px;background:#f8f6f6;border-color:var(--line)}
+.hd-reset{border-color:var(--line);background:#fff;padding:7px 11px}
+nav.tabs{gap:13px}
+nav.tabs button{color:#5f5558;min-height:40px;padding:9px 12px}
+main.wrap{padding-top:20px}
+.brand-banner{display:block;margin:0 0 18px;padding:19px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.overview-heading{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 15px}
+.brand-banner .brand-txt h2{font-size:23px;letter-spacing:-.02em}
+.brand-banner .brand-txt p,.brand-banner .brand-org{color:var(--sub);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0}
+.stats .stat{display:flex;align-items:flex-start;gap:4px;flex-direction:column;min-width:0;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fbf9f9;text-align:left;box-shadow:none;color:var(--sub)}
+.stats .stat:hover{border-color:#d9a7b2}
+.stats .stat b{font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2}
+.stats .stat.priority-metric{background:#faedf0;border-color:#efd5dd;color:#8e2036}
+.stats .stat.priority-metric b{color:var(--brand)}
+.company-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:7px;margin:0 0 12px;padding:1px 0 4px}
+.company-chips .chip{flex:none;white-space:nowrap}
+.chip,.btn.ghost,.filters select,.ai-field input,.ai-field select,.ai-field textarea,.f-row input,.f-row select,.f-row textarea{border-color:var(--line);background:#fff}
+.chip.on{color:#8c1630;background:#f9eaee;border-color:#ecbfc9}
+.panel,.pcard,.ai-card{background:#fff;border-color:var(--line)}
+.panel-hd{border-color:var(--line);padding:15px 18px;gap:9px 14px}
+.panel-hd h2{font-size:17px}
+.panel-hd .hint{font-size:13px;line-height:1.55;color:var(--sub)}
+.org-heading{min-width:170px;flex:1}
+.org-heading .hint{margin-top:3px}
+.org-actions{gap:8px}
+.tree-scroll{background:#fcfafa;padding:28px 16px 24px}
+.tree li::before,.tree li::after,.tree ul ul::before{border-color:#d5c7ca}
+.node{background:#fff;border-color:#e7dde0;box-shadow:0 3px 9px #37252d0a}
+.node.root{border-color:#d69aa9;background:#fcf1f4}
+.node.vacancy{background:#f8f5f5;border-color:#d8ccce}
+.org-note,.ai-intro,.sched-note,.privacy-note,.mini{font-size:13px;line-height:1.58;color:var(--sub)}
+.org-note{padding:10px 18px 15px}
+.ai-intro,.privacy-note,.sched-item,.demo-banner,.empty{background:#f9f6f7;border-color:var(--line)}
+.ai-card .ai-summary,.ai-card .ai-meta{color:var(--sub)}
+.ai-card .ai-source,.ai-source a{color:#902438}
+.ai-list{padding:15px 18px}
+.sched-item .k,.sched-item .v.gold{color:var(--sub)}
+.ai-status{color:var(--sub);font-size:13px}
+.btn.primary:hover{background:#8d1428}
+@media(max-width:700px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .hd-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo reset" "search search";column-gap:10px;row-gap:7px}
+  nav.tabs{gap:1px;justify-content:space-between}
+  nav.tabs button{font-size:13px;padding:8px 7px}
+  main.wrap{padding-top:12px}
+  .brand-banner{padding:13px 12px;margin-bottom:13px}
+  .overview-heading{align-items:flex-start;flex-wrap:wrap;gap:4px 10px;margin-bottom:10px}
+  .brand-banner .brand-txt h2{font-size:19px}
+  .brand-banner .brand-txt p,.brand-banner .brand-org{font-size:12px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .stats .stat{padding:6px 8px}
+  .stats .stat b{font-size:18px}
+  .panel-hd{padding:12px}
+  .org-actions{gap:6px}
+  .org-note{padding-left:12px;padding-right:12px}
+  .ai-list{padding:12px}
+}
 </style>
 </head>
 <body>
+<div id="boardApp" hidden inert>
 <!-- SECTION: header -->
 <header>
   <div class="wrap">
@@ -454,18 +526,16 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
         </div>
         <div>
           <h1>营销人才 Mapping</h1>
-          <p>外企龙头消费品行业 · 组织与人选情报</p>
+
         </div>
       </div>
-      <span class="demo-tag">HR 协作版 · 公开线索 + 人工维护</span>
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="searchInput" type="search" placeholder="搜索人名 / 公司 / 职位…">
       </div>
       <span class="search-count" id="searchCount"></span>
-      <a class="hd-reset scope-switch" id="scopeSwitch" href="management.html">HR 维护</a>
+      <button class="hd-reset scope-switch" id="signOutBtn" type="button">退出登录</button>
     </div>
-    <div class="stats" id="statsBar"></div>
     <nav class="tabs" id="navTabs">
       <button data-view="org" class="on">组织架构</button>
       <button data-view="list">人选列表</button>
@@ -477,37 +547,36 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
 </header>
 
 <main class="wrap">
-  <div class="brand-banner">
-    <div class="brand-logo">
-      <svg viewBox="0 0 96 96" width="64" height="64" role="img" aria-label="海底捞 logo"><rect x="4" y="4" width="88" height="88" rx="24" fill="#b0232c"/><text x="48" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fffdf7">Hi</text><circle cx="67" cy="24" r="6.5" fill="#f7d774"/></svg>
+  <section class="brand-banner" aria-labelledby="overviewTitle">
+    <div class="overview-heading">
+      <div class="brand-txt">
+        <h2 id="overviewTitle">消费品营销人才</h2>
+        <p>组织架构、候选人和公开任职动态</p>
+      </div>
+      <span class="brand-org" id="brandDate"></span>
     </div>
-    <div class="brand-txt">
-      <h2>海底捞 · 外企消费品营销人才 Mapping 看板</h2>
-      <p>面向品牌营销负责人（CMO 级）岗位的外部人才情报 · 公开线索每日自动寻访 · 组织变动及时提醒</p>
-    </div>
-    <div class="brand-org"><b>人力资源管理中心 · 招聘管理组</b><span id="brandDate"></span></div>
-  </div>
+    <div class="stats" id="statsBar"></div>
+  </section>
   <div class="org-alert-banner" id="orgAlertBanner"><span id="orgAlertText"></span><button id="orgAlertGo">查看变动提醒</button></div>
-  <div class="demo-banner" id="cloudOfflineNotice" hidden>云端数据暂时无法读取，页面会自动重试。</div>
-  <div class="demo-banner">
-    <span>公开线索每日核查并保留来源与变更记录。联系方式、薪酬和意向由 HR 维护。公开组织关系仅供参考，请在建联前核实。</span>
-  </div>
+  <div class="demo-banner" id="cloudOfflineNotice" hidden>暂未连上看板，正在重试。</div>
 
   <!-- SECTION: org view -->
   <section class="view on" id="view-org">
-    <div class="chips" id="companyChips"></div>
+    <div class="chips company-chips" id="companyChips" aria-label="按公司查看架构"></div>
     <div class="panel">
       <div class="panel-hd">
-        <h2 id="orgTitle">组织架构</h2>
-        <span class="hint">点人名看卡片 · 虚线框区分负责人未知、确认空缺与待核实岗位 · 灰色角标为信息待核实</span>
+        <div class="org-heading">
+          <h2 id="orgTitle">组织架构</h2>
+          <p class="hint">点击节点查看资料。虚线为待补全或空缺岗位。</p>
+        </div>
         <div class="org-actions">
-        <a class="btn ghost small" id="editModeBtn" href="management.html?action=edit-org">编辑架构</a>
-        <a class="btn ghost small" id="addTopBtn" href="management.html?action=new-root">＋ 顶层节点</a>
-        <a class="btn ghost small" id="addCoBtn" href="management.html?action=new-company">＋ 公司</a>
+        <button class="btn primary small" id="editModeBtn">编辑架构</button>
+        <button class="btn ghost small" id="addTopBtn">＋ 顶层节点</button>
+        <button class="btn ghost small" id="addCoBtn">＋ 公司</button>
         </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
-      <p class="org-note" id="orgNote">汇报线为基于公开报道的示意推断，非官方架构；岗位状态可区分“负责人未知”“已确认空缺”和“组织信息待核实”，请在节点中补充来源与最近核实日期。</p>
+      <p class="org-note" id="orgNote">汇报关系根据公开资料整理，请以核实结果为准。</p>
     </div>
   </section>
 
@@ -515,11 +584,19 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
   <section class="view" id="view-list">
     <div class="filters">
       <select id="fCompany" aria-label="公司"><option value="">全部公司</option></select>
-      <select id="fVerify" aria-label="核实状态"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option></select>
-      <a class="btn primary small" id="addPersonBtn" style="margin-left:auto" href="management.html?action=new-person">＋ 新增人选</a>
+      <select id="fVerify" aria-label="核实状态"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option><option value="missing-source">缺来源链接</option></select>
+      <button class="btn primary small" id="addPersonBtn" style="margin-left:auto">＋ 新增人选</button>
     </div>
+    <details class="extra-filters">
+      <summary>更多筛选</summary>
+      <div class="filters">
+        <select id="fStatus"><option value="">全部建联状态</option></select>
+        <select id="fPriority"><option value="">全部优先级</option><option value="A">优先级 A</option><option value="B">优先级 B</option><option value="C">优先级 C</option><option value="unrated">未评级</option></select>
+        <label><input type="checkbox" id="fRecent"> 近30天有动态</label>
+      </div>
+    </details>
     <div class="grid" id="peopleGrid"></div>
-    <div class="empty" id="listEmpty" hidden><b>没有匹配的人选</b>试试调整搜索词或筛选条件，或点击「新增人选」</div>
+    <div class="empty" id="listEmpty" style="display:none"><b>没有匹配的人选</b>试试换个搜索词，或放宽筛选条件。</div>
   </section>
 
   <!-- SECTION: updates view -->
@@ -532,67 +609,245 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
       <button class="chip on" data-f="">全部</button>
       <button class="chip" data-f="ai">公开动态</button>
       <button class="chip" data-f="manual">人工编辑</button>
-      
+      <button class="chip" data-f="conflict">待核实冲突</button>
     </div>
     <div class="panel"><div class="timeline" id="updList"></div>
-      <div class="empty" id="updEmpty" hidden><b>暂无该类记录</b>只有发生变化的字段才会生成记录</div>
+      <div class="empty" id="updEmpty" style="display:none"><b>暂无该类记录</b>选择其他类型查看动态。</div>
     </div>
   </section>
 
   <!-- SECTION: todo view -->
   <section class="view" id="view-todo">
     <div class="panel">
-      <div class="panel-hd"><h2>跟进待办</h2><span class="hint">授权 HR 可查看建联记录与跟进计划</span></div>
-      <div class="empty"><a class="btn primary" href="management.html?action=todo">进入 HR 维护查看跟进待办</a></div>
+      <div class="panel-hd"><h2>跟进待办</h2><span class="hint">在建联记录中设置跟进日期，到期会在这里提醒。</span></div>
+      <div id="todoList"></div>
+      <div class="empty" id="todoEmpty" style="display:none"><b>暂无待跟进人选</b>在人选卡片的“建联记录”里点击“3个月后跟进”即可创建</div>
     </div>
   </section>
 
   <section class="view" id="view-ai">
-    <div class="ai-intro">AI 仅根据公开网页生成候选线索，并附上来源。建议不会自动进入正式人选或修改组织架构；你确认后才加入 Mapping。私人联系方式、薪酬、意向和简历仍由 HR 维护。</div>
+    <div class="ai-intro">AI 从公开网页寻找人选。查看来源并确认后，线索才会加入人选库。</div>
     <div class="panel">
-      <div class="panel-hd"><h2>定时寻访任务</h2><span class="hint">Supabase 云端调度 · 每 1 天自动运行一轮，不依赖任何人打开页面</span><button class="btn primary small" id="aiDailyRunBtn">立即执行一轮</button><button class="btn ghost small" id="aiSchedRefreshBtn">刷新状态</button></div>
+      <div class="panel-hd"><h2>定时寻访任务</h2><span class="hint">北京时间每天 09:00 自动运行</span><button class="btn primary small" id="aiDailyRunBtn">立即执行一轮</button><button class="btn ghost small" id="aiSchedRefreshBtn">刷新状态</button></div>
       <div class="sched-grid">
         <div class="sched-item"><div class="k">运行频率</div><div class="v gold">每 1 天 · 09:00（北京时间）</div></div>
         <div class="sched-item"><div class="k">上次自动运行</div><div class="v" id="schedLastRun">尚未运行</div></div>
         <div class="sched-item"><div class="k">任务内容</div><div class="v">外部寻访 + 在库变动核查</div></div>
         <div class="sched-item"><div class="k">待确认新线索</div><div class="v red" id="schedPending">—</div></div>
       </div>
-      <p class="sched-note">每轮自动做两件事：① 按 Mapping 公司寻访外部新候选人，生成带来源链接的待确认线索；② 核查在库人选的公开任职动态，发现职位 / 汇报线 / 组织变动时生成「变动提醒」，不会自动覆盖人工维护的信息。也可随时点击下方按钮手动寻访。</p>
-      <div class="ai-actions"><span class="ai-status" id="aiDailyStatus"></span></div>
+      <p class="sched-note">每轮会寻找新候选人，并核查在库人选的公开任职变化。</p>
+      <div class="ai-actions"><span class="ai-status" id="aiDailyStatus" role="status" aria-live="polite"></span></div>
     </div>
     <div class="panel" style="margin-top:16px">
-      <div class="panel-hd"><h2>架构变动提醒</h2><span class="hint">在库人选的职位 / 部门 / 汇报线 / 组织公开变动，核实后处理</span><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
+      <div class="panel-hd"><h2>待确认人选</h2><span class="hint">核对姓名、职位和来源后入库。</span><button class="btn ghost small" id="aiRefreshBtn">刷新列表</button></div>
+      <div id="aiQueue" class="ai-list"></div>
+      <div class="empty" id="aiQueueEmpty" style="display:none"><b>目前没有待确认人选</b>运行一次寻访，或稍后刷新列表。</div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><h2>架构变动提醒</h2><span class="hint">查看职位、部门和汇报关系的公开变动，核实后更新资料。</span><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
       <div id="orgAlertList"></div>
-      <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>每日定时核查发现变动后会出现在这里，也可点击「一键核查在库变动」</div>
+      <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>发现任职变化后，会显示在这里。</div>
     </div>
     <div class="panel" style="margin-top:16px">
-      <div class="panel-hd"><h2>手动寻访</h2><span class="hint">指定目标公司及职位后，可单独寻访</span>
-      <a class="btn ghost small" href="management.html?action=ai">进入 HR 维护</a></div>
-    </div>
-    <div class="panel" style="margin-top:16px">
-      <div class="panel-hd"><h2>待确认人选</h2><span class="hint">核实姓名、职位和来源后，再加入正式人才库</span><button class="btn ghost small" id="aiRefreshBtn">刷新列表</button></div>
-      <div id="aiQueue" class="ai-list" style="padding:14px"></div>
-      <div class="empty" id="aiQueueEmpty" hidden><b>目前没有待确认人选</b>点击上方“开始公开信息寻访”生成候选建议</div>
+      <div class="panel-hd"><h2>手动寻访</h2><span class="hint">选公司、填目标职位，最多返回 3 条公开线索。</span></div>
+      <div class="ai-form">
+        <div class="ai-field"><label for="aiCompany">Mapping 公司</label><select id="aiCompany"></select></div>
+        <div class="ai-field"><label for="aiTitles">目标职位</label><input id="aiTitles" placeholder="例如：品牌总监、市场副总裁"></div>
+        <div class="ai-field"><label for="aiDepartment">目标部门</label><input id="aiDepartment" placeholder="例如：品牌营销 / 数字营销"></div>
+        <div class="ai-field full"><label for="aiRequirements">补充要求（选填）</label><textarea id="aiRequirements" placeholder="如：消费品行业经验、带团队经验"></textarea></div>
+      </div>
+      <div class="ai-actions"><button class="btn primary" id="aiRunBtn">开始公开信息寻访</button><span class="ai-status" id="aiRunStatus"></span></div>
     </div>
   </section>
 </main>
+
+<!-- SECTION: drawer -->
 <div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-labelledby="dwName" inert>
+<aside class="drawer" id="drawer">
   <div class="dw-hd">
     <div class="r1">
-      <div style="flex:1;min-width:0"><div class="nm" id="dwName"></div><div class="tt" id="dwTitle"></div></div>
-      <button class="dw-close" id="dwClose" aria-label="关闭人选卡片">✕</button>
+      <div style="flex:1;min-width:0">
+        <div class="nm" id="dwName"></div>
+        <div class="tt" id="dwTitle"></div>
+      </div>
+      <button class="dw-close" id="dwClose">✕</button>
+    </div>
+    <div class="r2">
+      <span id="dwStatusPill"></span>
+      <select id="dwStatusSel" title="修改建联状态"></select>
+      <span class="mini fu" id="dwFollow" style="display:none"></span>
     </div>
   </div>
-  <div class="dw-tabs"><button class="on">基本信息</button></div>
+  <div class="dw-banner" id="dwDupBanner"></div>
+  <div class="dw-banner" id="dwConflictBanner"></div>
+  <div class="dw-banner" id="dwVerifyBanner"></div>
+  <div class="dw-tabs" id="dwTabs">
+    <button data-tab="info" class="on">基本信息</button>
+    <button data-tab="cv">CV / 公开履历</button>
+    <button data-tab="updates">更新记录</button>
+    <button data-tab="contacts">建联记录</button>
+  </div>
   <div class="dw-body">
     <div class="dw-sec on" id="sec-info">
-      <div class="blk-title">公开信息（AI 采集 + 人工核实）<a class="edit-link" href="management.html">编辑资料</a></div>
+      <div class="blk-title">公开信息（AI 采集 + 人工核实）<button class="edit-link" id="editBtn">编辑资料</button></div>
       <div id="pubFields"></div>
+      <div class="blk-title">私有信息（HR 人工维护）</div>
+      <div id="privFields"></div>
+      <div class="privacy-note">已授权的团队成员可以查看私有信息。人工核实后锁定的字段有出入时，AI 会提示复核。</div>
+      <div class="dw-danger"><button class="btn danger small" id="deletePersonBtn">删除该人选</button></div>
+    </div>
+    <div class="dw-sec" id="sec-cv">
+      <div class="cv-upload">
+        <button class="btn primary small" id="cvUploadBtn">上传 PDF 简历</button>
+        <span class="hint">仅支持 2.5 MB 以内的 PDF，团队成员可预览。</span>
+        <input type="file" id="cvFileInput" accept="application/pdf" style="display:none">
+      </div>
+      <div id="cvFileBox"></div>
+      <div id="cvBox"></div>
+      <div class="empty" id="cvEmpty" style="display:none"><b>暂无 CV 与公开履历</b>可上传 PDF 简历，或在「编辑资料」中补充履历摘要</div>
+    </div>
+    <div class="dw-sec" id="sec-updates">
+      <div class="timeline" id="dwUpdList"></div>
+      <div class="empty" id="dwUpdEmpty" style="display:none"><b>暂无更新记录</b>信息未发生变化时不生成记录</div>
+    </div>
+    <div class="dw-sec" id="sec-contacts">
+      <div class="ct-acts">
+        <button class="btn primary small" id="addContactBtn">＋ 添加建联记录</button>
+        <button class="btn ghost small" data-follow-days="7">7天后</button>
+        <button class="btn ghost small" data-follow-days="30">30天后</button>
+        <button class="btn ghost small" data-follow-days="90" id="follow3mBtn">90天后</button>
+        <input type="date" id="customFollowDate" aria-label="自定义再次建联日期" style="width:auto;padding:6px 8px;border:1px solid var(--line);border-radius:8px">
+        <button class="btn danger small" id="dndBtn">标记勿扰</button>
+      </div>
+      <div id="ctList"></div>
+      <div class="empty" id="ctEmpty" style="display:none"><b>还没有建联记录</b>点击上方按钮记录第一次沟通</div>
     </div>
   </div>
 </aside>
-<template id="t-stat"><div class="stat"><span data-f="label"></span><b data-f="value"></b></div></template>
+
+<!-- SECTION: person modal -->
+<div class="modal-wrap" id="personModal">
+  <div class="modal">
+    <h3 id="pmHeading">编辑人选资料</h3>
+    <h4 style="border-top:none;margin-top:0;padding-top:0">公开信息（编辑后视为人工核实并锁定）</h4>
+    <div class="f-2col">
+      <div class="f-row"><label>姓名 *</label><input id="pmName"></div>
+      <div class="f-row"><label>公司</label><select id="pmCompany"></select></div>
+    </div>
+    <div class="f-row"><label>职位</label><input id="pmTitle"></div>
+    <div class="f-2col">
+      <div class="f-row"><label>部门</label><input id="pmDept"></div>
+      <div class="f-row"><label>汇报对象</label><select id="pmReports"></select></div>
+    </div>
+    <div class="f-row"><label>技能标签（用逗号分隔）</label><input id="pmTags"></div>
+    <div class="f-row"><label>教育背景</label><input id="pmSchool"></div>
+    <div class="f-row"><label>履历摘要 / 信息来源备注</label><textarea id="pmExp"></textarea></div>
+    <div class="f-row"><label>公开来源链接</label><input id="pmSourceUrl" type="url" required placeholder="https://..."></div>
+    <div class="f-2col">
+      <div class="f-row"><label>来源发布日期</label><input id="pmSourceDate" type="date"></div>
+      <div class="f-row"><label>最近核实日期</label><input id="pmVerifiedAt" type="date"></div>
+    </div>
+    <div class="f-row"><label>公开信息置信度</label><select id="pmConfidence"><option>未核实</option><option>高</option><option>中</option><option>低</option></select></div>
+    <h4>私有信息（仅 HR 可见）</h4>
+    <div class="f-2col">
+      <div class="f-row"><label>手机号</label><input id="pmPhone" type="tel"></div>
+      <div class="f-row"><label>微信</label><input id="pmWechat"></div>
+    </div>
+    <div class="f-2col">
+      <div class="f-row"><label>期望薪酬</label><input id="pmSalary"></div>
+      <div class="f-row"><label>意向等级</label><select id="pmIntent"><option>未知</option><option>积极看机会</option><option>观望</option><option>暂不考虑</option></select></div>
+    </div>
+    <div class="f-2col">
+      <div class="f-row"><label>目标岗位</label><input id="pmTargetRole" placeholder="如：品牌总监 / CMO"></div>
+      <div class="f-row"><label>优先级</label><select id="pmPriority"><option value="">未评级</option><option>A</option><option>B</option><option>C</option></select></div>
+    </div>
+    <div class="f-2col">
+      <div class="f-row"><label>岗位匹配判断</label><select id="pmFit"><option value="">待评估</option><option>高</option><option>中</option><option>低</option></select></div>
+      <div class="f-row"><label>跟进负责人</label><input id="pmOwner" placeholder="HR 姓名"></div>
+    </div>
+    <div class="f-row"><label>匹配依据</label><textarea id="pmFitReason" placeholder="对应的岗位要求、经历或成果"></textarea></div>
+    <div class="f-row"><label>风险 / 待核实项</label><textarea id="pmRisk" placeholder="如：现任职位或工作城市待核实"></textarea></div>
+    <div class="f-row"><label>下一步行动</label><input id="pmNextStep" placeholder="如：通过前同事引荐，确认是否考虑机会"></div>
+    <div class="f-row"><label>人脉 / 关系来源</label>
+      <select id="pmSource"><option value="">未标注</option><option>面试记录</option><option>朋友推荐</option><option>电话建联</option><option>内部消息</option><option>招聘网站</option><option>公开报道</option><option>猎头推荐</option><option>员工推荐</option></select>
+    </div>
+    <div class="f-row"><label>备注</label><textarea id="pmNote"></textarea></div>
+    <div class="acts">
+      <button class="btn ghost" id="pmCancel">取消</button>
+      <button class="btn primary" id="pmSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: node modal -->
+<div class="modal-wrap" id="nodeModal">
+  <div class="modal">
+    <h3 id="nmHeading">编辑架构节点</h3>
+    <div class="f-2col">
+      <div class="f-row"><label>节点名称 *</label><input id="nmName" placeholder="人名或岗位名"></div>
+      <div class="f-row"><label>节点类型</label><select id="nmType"><option value="person">人选</option><option value="tbd">待补全岗位</option></select></div>
+    </div>
+    <div class="f-row"><label>职位 / 岗位说明</label><input id="nmTitle"></div>
+    <div class="f-2col">
+      <div class="f-row"><label>部门</label><input id="nmDept"></div>
+      <div class="f-row"><label>汇报对象（调整汇报线）</label><select id="nmReports"></select></div>
+    </div>
+    <div class="f-row"><label>岗位备注（待补全岗位适用）</label><textarea id="nmNote" placeholder="如：空缺原因、招聘进度"></textarea></div>
+    <div id="nmEvidence">
+      <h4>岗位核实信息</h4>
+      <div class="f-row" id="nmRoleStatusRow"><label>岗位状态（待补全节点）</label><select id="nmRoleStatus"><option value="owner_unknown">岗位存在，负责人未知</option><option value="confirmed_vacant">已确认空缺</option><option value="unknown">组织信息不足，待核实</option></select></div>
+      <div class="f-row"><label>组织信息来源链接</label><input id="nmSourceUrl" type="url" placeholder="https://..."></div>
+      <div class="f-2col">
+        <div class="f-row"><label>来源发布日期</label><input id="nmSourceDate" type="date"></div>
+        <div class="f-row"><label>最近核实日期</label><input id="nmVerifiedAt" type="date"></div>
+      </div>
+      <div class="f-row"><label>置信度</label><select id="nmConfidence"><option>未核实</option><option>高</option><option>中</option><option>低</option></select></div>
+    </div>
+    <div class="acts">
+      <button class="btn danger left" id="nmDelete" style="display:none">删除节点</button>
+      <button class="btn ghost" id="nmCancel">取消</button>
+      <button class="btn primary" id="nmSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: company modal -->
+<div class="modal-wrap" id="companyModal">
+  <div class="modal">
+    <h3>新增公司</h3>
+    <div class="f-row"><label>公司名称 *</label><input id="cmName" placeholder="如：雅诗兰黛"></div>
+    <div class="f-row"><label>英文名 / 简称</label><input id="cmEn" placeholder="如：Estée Lauder"></div>
+    <div class="acts">
+      <button class="btn ghost" id="cmCancel">取消</button>
+      <button class="btn primary" id="cmSave">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION: contact modal -->
+<div class="modal-wrap" id="contactModal">
+  <div class="modal">
+    <h3>添加建联记录</h3>
+    <div class="f-row"><label>日期</label><input id="cDate" type="date"></div>
+    <div class="f-row"><label>渠道</label>
+      <select id="cChannel"><option>电话</option><option>微信</option><option>脉脉</option><option>领英</option><option>面试</option><option>朋友引荐</option><option>线下活动</option></select>
+    </div>
+    <div class="f-row"><label>沟通结果</label>
+      <select id="cResult"><option>未接通</option><option>已建联</option><option>沟通中</option><option>有意向</option><option>暂无意向</option><option>推荐面试</option><option>已入职</option><option>勿扰</option></select>
+    </div>
+    <div class="f-row"><label>沟通纪要</label><textarea id="cNote" placeholder="记录沟通重点、对方关注点和下一步。"></textarea></div>
+    <label class="f-check"><input type="checkbox" id="cFollow"> 3个月后再次跟进（加入跟进待办）</label>
+    <div class="acts">
+      <button class="btn ghost" id="contactCancel">取消</button>
+      <button class="btn primary" id="contactSave">保存记录</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- SECTION: templates -->
+<template id="t-stat"><button class="stat" type="button"><span data-f="label"></span><b data-f="value"></b></button></template>
 <template id="t-node">
   <div class="node">
     <div class="flags"></div>
@@ -601,6 +856,7 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
     <div class="st"><span class="dot"></span><span data-f="status"></span></div>
   </div>
 </template>
+<template id="t-flag"><span class="flag"></span></template>
 <template id="t-pcard">
   <div class="pcard">
     <div class="r1"><span class="nm" data-f="name"></span><span class="co-tag" data-f="company"></span><span data-f="pill"></span></div>
@@ -609,6 +865,7 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
     <div class="r2"><span class="mini" data-f="upd"></span><span class="mini fu" data-f="follow"></span></div>
   </div>
 </template>
+<template id="t-tag"><span class="tag"></span></template>
 <template id="t-uvtag"><span class="uv-tag">待核实</span></template>
 <template id="t-upd">
   <div class="upd">
@@ -625,325 +882,1044 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
     </div>
   </div>
 </template>
+<template id="t-todo">
+  <div class="todo">
+    <div class="info"><div class="nm" data-f="name"></div><div class="tt" data-f="title"></div></div>
+    <span class="due" data-f="due"></span>
+    <div class="acts">
+      <button class="btn small primary" data-act="open">去建联</button>
+      <button class="btn small ghost" data-act="delay">延后1个月</button>
+      <button class="btn small green" data-act="done">完成跟进</button>
+    </div>
+  </div>
+</template>
 <template id="t-kv"><div class="kv"><span class="k" data-f="k"></span><span class="v"><span data-f="v"></span><span class="lock" data-f="lock" style="display:none">已人工核实锁定</span></span></div></template>
+<template id="t-ct">
+  <div class="ct">
+    <div class="r1"><b data-f="by"></b><span data-f="date"></span><span data-f="channel"></span><span class="pill" data-f="result"></span></div>
+    <div class="note" data-f="note"></div>
+  </div>
+</template>
+<template id="t-cv">
+  <div class="cv-doc">
+    <div class="cv-nm" data-f="name"></div>
+    <div class="cv-tt" data-f="title"></div>
+    <h4>个人概述</h4><p data-f="summary"></p>
+    <h4>工作经历</h4><div class="cv-exps"></div>
+    <h4>教育背景</h4><p data-f="edu"></p>
+    <h4>核心技能</h4><div class="tags cv-skills"></div>
+    <div class="cv-watermark">公开履历 · 据公开报道整理，非本人 CV 附件 · 建联前请核实</div>
+  </div>
+</template>
+<template id="t-cv-exp"><div class="cv-exp"><div class="pd" data-f="period"></div><div class="rl" data-f="role"></div><div class="ds" data-f="desc"></div></div></template>
+<template id="t-cvfile">
+  <div class="cv-file-box">
+    <div class="fn" data-f="name"></div>
+    <iframe title="PDF简历预览"></iframe>
+    <div class="acts"><button class="btn danger small" data-act="delcv">删除该附件</button></div>
+  </div>
+</template>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="authGate">
+  <form id="authForm" aria-labelledby="loginTitle">
+    <img class="login-logo" alt="海底捞" width="512" height="198" src="data:image/png;base64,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">
+    <h1 id="loginTitle">营销人才 Mapping</h1>
+    <div class="f-row">
+      <label for="authPassword">看板密码</label>
+      <input id="authPassword" type="password" placeholder="请输入看板密码" autocomplete="current-password" required>
+    </div>
+    <button id="authSubmit" class="btn primary" type="submit">进入看板</button>
+    <p id="authMessage" role="status" aria-live="polite"></p>
+  </form>
+</div>
 <script>
-"use strict";
-const project = "https://dqqmfurqnvearnigikez.supabase.co";
-const apiHeaders = {
-  apikey: "sb_publishable_E4UqnalDjXJLBhDynDKmgg_72PhM1UR",
-  "Content-Type": "application/json",
-};
-const $ = (id) => document.getElementById(id);
-const preferredCompanies = ["pg", "unilever", "loreal", "nestle", "coke"];
-const nodeStatuses = {
-  verified: "已核实",
-  unverified: "信息待核实",
-  missing_source: "待补公开来源",
-  confirmed_vacant: "已确认空缺",
-  owner_unknown: "负责人未知",
-  unknown: "组织信息待核实",
-};
-const runButtons = ["aiDailyRunBtn", "orgAlertRefreshBtn", "simBtn"];
-let board;
-const openParams = new URLSearchParams(location.search);
-let view = "org";
-let company = openParams.get("company") || "pg";
-let updateFilter = "";
-let loadInProgress = false;
-let starting = false;
-let activeJob = "";
-let jobMessage = "";
-let drawerTrigger;
-let unreadThrough = 0;
-try { unreadThrough = Number(localStorage.getItem("hdl_mapping_seen") || 0); } catch {}
+/* SECTION: Supabase configuration */
+var SUPABASE_URL='https://dqqmfurqnvearnigikez.supabase.co';
+var SUPABASE_PUBLISHABLE_KEY='sb_publishable_E4UqnalDjXJLBhDynDKmgg_72PhM1UR';
+var BOARD_ACCOUNT='mapping-board@example.com';
+var supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+  auth:{storageKey:'hdl-mapping-team-session-v1',detectSessionInUrl:false}
+});
+var remoteCache={};
+var currentMappingRole=null;
+var remoteSaveTimer=null;
+var remoteSaving=false;
+var pendingRemoteReload=false;
+var mappingInitPromise=null;
+var mappingUiBound=false;
+var mappingChannel=null;
+var mappingReady=false;
+/* SECTION: data */
+'use strict';
+var STATUS=['未建联','已建联','沟通中','暂无意向','推荐/面试中','已入职','勿扰'];
+var FIELD_LABEL={title:'职位',dept:'部门',company:'公司',name:'姓名',tags:'技能标签',school:'教育背景',exp:'履历摘要',reportsTo:'汇报线',phone:'手机号',wechat:'微信',salary:'期望薪酬',intent:'意向等级',note:'备注',source:'关系来源',sourceUrl:'公开来源链接',sourceDate:'来源发布日期',verifiedAt:'最近核实日期',confidence:'信息置信度',targetRole:'目标岗位',priority:'优先级',fit:'岗位匹配判断',fitReason:'匹配依据',risk:'风险/待核实项',owner:'跟进负责人',nextStep:'下一步行动',status:'建联状态',org:'组织架构',vacNote:'岗位备注',vacancyStatus:'岗位核实状态'};
+function P(id,name,company,dept,title,reportsTo,extra){
+  var base={id:id,name:name,company:company,dept:dept,title:title,reportsTo:reportsTo,tags:[],school:'',exp:'',status:'未建联',
+    sourceUrl:'',sourceDate:'',verifiedAt:'',confidence:'未核实',roleStatus:'filled',
+    priv:{phone:'',wechat:'',salary:'',intent:'未知',source:'',targetRole:'',priority:'',fit:'',fitReason:'',risk:'',owner:'',nextStep:'',note:''},locked:[],cv:null,cvFile:null,unverified:false,updates:[],contacts:[],followUp:null};
+  if(extra){for(var k in extra){base[k]=extra[k];}}
+  return base;
+}
+function T(id,name,company,dept,title,reportsTo,note){
+  var roleStatus=note&&/负责人未见|负责人未知|待补全/.test(note)?'owner_unknown':'unknown';
+  return {id:id,vacancy:true,name:name,company:company,dept:dept,title:title,reportsTo:reportsTo,note:note||'',roleStatus:roleStatus,sourceUrl:'',sourceDate:'',verifiedAt:'',confidence:'未核实'};
+}
+function U(id,date,type,field,before,after,source,confidence,by,resolved){
+  return {id:id,date:date,type:type,field:field,before:before,after:after,source:source||'',confidence:confidence||'',by:by||'AI',resolved:resolved||null};
+}
+/* SECTION: state */
+var state={view:'org',company:'pg',query:'',fCompany:'',fStatus:'',fPriority:'',fVerify:'',fRecent:false,updFilter:'',drawerId:null,tab:'info',editMode:false,nodeEditId:null,nodeDraft:null,personEditId:null};
+var DB=null;
+var sharedActionOpened=false;
+function openSharedBoardAction(){
+  if(sharedActionOpened)return;
+  sharedActionOpened=true;
+  var params=new URLSearchParams(location.search);
+  var action=params.get('action')||params.get('view');
+  var requestedCompany=params.get('company');
+  if(DB.companies.some(function(item){return item.id===requestedCompany;}))state.company=requestedCompany;
+  if(['org','list','updates','todo','ai'].includes(action)){state.view=action;renderAll();}
 
-function element(type, text, className) {
-  const node = document.createElement(type);
-  if (text) node.textContent = text;
-  if (className) node.className = className;
-  return node;
 }
-function template(id, fields = {}) {
-  const node = $(id).content.firstElementChild.cloneNode(true);
-  for (const [key, value] of Object.entries(fields)) {
-    node.querySelector('[data-f="' + key + '"]').textContent = value ?? "";
+function encodeRows(db){
+  var rows=[];
+  db.companies.forEach(function(c){rows.push({record_id:'company:'+c.id,record_type:'company',company_id:c.id,payload:c});});
+  db.people.forEach(function(p){var payload=JSON.parse(JSON.stringify(p));if(payload.cvFile&&payload.cvFile.dataUrl)delete payload.cvFile.dataUrl;rows.push({record_id:'person:'+p.id,record_type:'person',company_id:p.company||null,payload:payload});});
+  return rows;
+}
+function applyRemoteRows(rows){
+  var companies=[],people=[];
+  rows.forEach(function(row){if(row.record_type==='company')companies.push(row.payload);if(row.record_type==='person')people.push(row.payload);});
+  var preferred=['pg','unilever','loreal','nestle','coke'];
+  function rank(item){var pos=preferred.indexOf(item.id);return pos<0?preferred.length:pos;}
+  companies.sort(function(a,b){return rank(a)-rank(b)||a.name.localeCompare(b.name);});
+  people.sort(function(a,b){return String(a.id).localeCompare(String(b.id));});
+  DB={companies:companies,people:people};
+  remoteCache={};
+  rows.forEach(function(row){remoteCache[row.record_id]=JSON.stringify(row.payload);});
+}
+async function fetchRemoteRows(){
+  var result=await supabaseClient.schema('mapping').from('records').select('record_id,record_type,company_id,payload');
+  if(result.error)throw result.error;
+  return result.data||[];
+}
+function showSyncTime(){
+  document.getElementById('brandDate').textContent='同步于 '+new Date().toLocaleString('zh-CN',{
+    timeZone:'Asia/Shanghai',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+}
+function initializeMapping(){
+  if(mappingInitPromise)return mappingInitPromise;
+  mappingInitPromise=initializeMappingOnce().finally(function(){mappingInitPromise=null;});
+  return mappingInitPromise;
+}
+async function initializeMappingOnce(){
+  var userResult=await supabaseClient.auth.getUser();
+  if(userResult.error||!userResult.data.user){showAuthGate();return;}
+  var membership=await supabaseClient.schema('mapping').from('members').select('role,is_active').eq('user_id',userResult.data.user.id).maybeSingle();
+  if(membership.error)throw membership.error;
+  if(!membership.data||!membership.data.is_active){await supabaseClient.auth.signOut();showAuthGate('看板账号尚未授权，请联系管理员。');return;}
+  currentMappingRole=membership.data.role;
+  var rows=await fetchRemoteRows();
+  applyRemoteRows(rows);
+  document.getElementById('authGate').hidden=true;
+  document.getElementById('authPassword').value='';
+  var boardApp=document.getElementById('boardApp');
+  boardApp.hidden=false;
+  boardApp.inert=false;
+  mappingReady=true;
+  bind();renderAll();
+  openSharedBoardAction();
+  showSyncTime();
+  refreshSharedBoard();
+  if(!mappingChannel){
+    mappingChannel=supabaseClient.channel('mapping-records-live')
+      .on('postgres_changes',{event:'*',schema:'mapping',table:'records'},function(){
+        if(remoteSaving){pendingRemoteReload=true;return;}
+        refreshFromRemote();
+      }).subscribe();
   }
-  return node;
 }
-function source(url, label = "查看来源 ↗") {
-  try {
-    const link = new URL(url);
-    if (!["https:", "http:"].includes(link.protocol) || link.username || link.password) return null;
-    const anchor = element("a", label, "source-link");
-    anchor.href = link.href;
-    anchor.target = "_blank";
-    anchor.rel = "noopener noreferrer";
-    return anchor;
-  } catch { return null; }
+async function refreshFromRemote(){
+  try{var rows=await fetchRemoteRows();if(!mappingReady)return;applyRemoteRows(rows);showSyncTime();renderAll();if(state.drawerId)renderDrawer();toast('已同步其他成员的更新');}
+  catch(e){console.error(e);toast('实时同步失败，请刷新页面重试');}
 }
-function addSource(node, url, label) {
-  const anchor = source(url, label);
-  if (anchor) {
-    anchor.addEventListener("click", (event) => event.stopPropagation());
-    node.append(anchor);
-  }
+function showAuthGate(message){
+  var boardApp=document.getElementById('boardApp');
+  boardApp.hidden=true;
+  boardApp.inert=true;
+  document.getElementById('authGate').hidden=false;
+  if(message)document.getElementById('authMessage').textContent=message;
 }
-function orderedCompanies() {
-  const rank = (id) => preferredCompanies.includes(id) ? preferredCompanies.indexOf(id) : preferredCompanies.length;
-  return [...board.companies].sort((a, b) => rank(a.id) - rank(b.id));
+function queueRemoteSave(){
+  clearTimeout(remoteSaveTimer);
+  remoteSaveTimer=setTimeout(syncChangedRecords,450);
 }
-function companyName(id) { return board.companies.find((item) => item.id === id)?.name || id || ""; }
-function companyLabel(item) { return [item.name, item.en].filter(Boolean).join(" "); }
-function displayTime(date) {
-  return date ? new Date(date).toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false }) : "";
+async function syncChangedRecords(){
+  if(!DB)return false;
+  if(remoteSaving){await new Promise(function(resolve){setTimeout(resolve,500);});if(remoteSaving)return false;}
+  var current=encodeRows(DB),next={};current.forEach(function(row){next[row.record_id]=JSON.stringify(row.payload);});
+  var changed=current.filter(function(row){return remoteCache[row.record_id]!==next[row.record_id];});
+  var deleted=Object.keys(remoteCache).filter(function(id){return !next[id];});
+  if(!changed.length&&!deleted.length)return true;
+  remoteSaving=true;
+  try{
+    if(changed.length){var upsert=await supabaseClient.schema('mapping').from('records').upsert(changed,{onConflict:'record_id'});if(upsert.error)throw upsert.error;}
+    if(deleted.length){var remove=await supabaseClient.schema('mapping').from('records').delete().in('record_id',deleted);if(remove.error)throw remove.error;}
+    current.forEach(function(row){remoteCache[row.record_id]=next[row.record_id];});
+    deleted.forEach(function(id){delete remoteCache[id];});
+    toast('已保存并同步到团队');
+    return true;
+  }catch(e){console.error(e);toast('云端保存失败，请检查登录权限后重试');return false;}
+  finally{remoteSaving=false;if(pendingRemoteReload){pendingRemoteReload=false;refreshFromRemote();}}
 }
-function matches(...fields) {
-  const terms = $("searchInput").value.trim().toLowerCase().split(/\s+/);
-  const text = fields.filter(Boolean).join(" ").toLowerCase();
-  return terms.every((word) => text.includes(word));
+function save(){
+  queueRemoteSave();
+  return true;
 }
-function show(id, visible) { $(id).hidden = !visible; }
-function badge(id, count) {
-  $(id).textContent = count;
-  show(id, count > 0);
+function person(id){for(var i=0;i<DB.people.length;i++){if(DB.people[i].id===id)return DB.people[i];}return null;}
+function coName(id){for(var i=0;i<DB.companies.length;i++){if(DB.companies[i].id===id)return DB.companies[i].name;}return id;}
+function today(){return fmt(new Date());}
+function fmt(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;}
+function addDays(base,n){var d=new Date(base+'T00:00:00');d.setDate(d.getDate()+n);return fmt(d);}
+function daysDiff(a,b){return Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000);}
+function statusIdx(s){var i=STATUS.indexOf(s);return i<0?0:i;}
+function uid(){return 'x'+Date.now()+Math.floor(Math.random()*10000);}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on');},3200);}
+function cloneTpl(id){return document.getElementById(id).content.firstElementChild.cloneNode(true);}
+function fill(root,map){for(var k in map){var el=root.querySelector('[data-f="'+k+'"]');if(el){el.textContent=(map[k]===null||map[k]===undefined||map[k]==='')?'—':map[k];}}return root;}
+function makePill(status){var s=document.createElement('span');s.className='pill s'+statusIdx(status);s.textContent=status;return s;}
+function matchQ(p,q){
+  if(!q)return true;q=q.toLowerCase();
+  var v=p.priv||{};
+  var hay=[p.name,p.title,coName(p.company),p.dept,p.school||'',p.exp||'',(p.tags||[]).join(' '),p.sourceUrl||'',p.sourceDate||'',p.verifiedAt||'',p.note||'',v.note||'',v.targetRole||'',v.priority||'',v.fit||'',v.fitReason||'',v.risk||'',v.owner||'',v.nextStep||'',v.source||''].join(' ').toLowerCase();
+  return hay.indexOf(q)>=0;
 }
-function renderHeader() {
-  const counts = [
-    ["有来源人选", board.people.length],
-    ["覆盖企业", board.companies.length],
-    ["AI 待确认", board.pendingLeads ?? board.leads.length, "warn"],
-    ["近7天动态", board.weeklyAlerts ?? board.alerts.length, "hot"],
+function unresolvedConflicts(p){var r=[];(p.updates||[]).forEach(function(u){if(u.type==='conflict'&&!u.resolved)r.push(u);});return r;}
+function latestUpd(p){var d='';(p.updates||[]).forEach(function(u){if(u.type!=='conflict'&&u.date>d)d=u.date;});return d;}
+function descendants(id){
+  var out={},changed=true;out[id]=true;
+  while(changed){changed=false;DB.people.forEach(function(p){if(p.reportsTo&&out[p.reportsTo]&&!out[p.id]){out[p.id]=true;changed=true;}});}
+  delete out[id];return out;
+}
+function nodeName(id){if(!id)return '（顶层）';var p=person(id);return p?(p.name+'｜'+p.title):id;}
+function logManual(p,field,before,after){
+  if((before||'')!==(after||'')){p.updates.push(U(uid(),today(),'manual',field,before||'',after||'','','我'));}
+}
+function reportsOptions(sel,companyId,excludeId,value){
+  sel.innerHTML='';
+  var top=document.createElement('option');top.value='';top.textContent='（顶层节点）';sel.appendChild(top);
+  var excl=excludeId?descendants(excludeId):{};
+  DB.people.forEach(function(p){
+    if(p.company!==companyId)return;
+    if(excludeId&&(p.id===excludeId||excl[p.id]))return;
+    var o=document.createElement('option');o.value=p.id;o.textContent=p.name+'｜'+p.title;sel.appendChild(o);
+  });
+  sel.value=value||'';
+  if(sel.value!==(value||'')){sel.value='';}
+}
+/* SECTION: render stats & nav */
+function renderStats(){
+  var bar=document.getElementById('statsBar');bar.innerHTML='';
+  var real=DB.people.filter(function(p){return !p.vacancy;});
+  var todo=real.filter(function(p){return p.followUp;}).length;
+  var week=0,cut=addDays(today(),-7);
+  real.forEach(function(p){(p.updates||[]).forEach(function(u){if(u.date>=cut)week++;});});
+  var shared=sharedBoard;
+  var items=[
+    {label:'覆盖企业',value:DB.companies.length,view:'org'},
+    {label:'有来源人选',value:shared?shared.people.length:real.filter(function(p){return validSource(p.sourceUrl);}).length,view:'list'},
+    {label:'AI 待确认线索',value:shared?(shared.pendingLeads??shared.leads.length):'—',cls:'priority-metric',view:'ai'},
+    {label:'近 7 天动态',value:shared?(shared.weeklyAlerts??shared.alerts.length):week,view:'updates'}
   ];
-  $("statsBar").replaceChildren(...counts.map(([label, value, style]) => {
-    const stat = template("t-stat", { label, value });
-    if (style) stat.classList.add(style);
-    return stat;
-  }));
-  const unread = board.alerts.filter((item) => Number(item.id) > unreadThrough);
-  $("orgAlertBanner").classList.toggle("on", unread.length > 0);
-  $("orgAlertText").textContent = unread.length ? "架构变动提醒：有 " + unread.length + " 条新动态" : "";
-  badge("orgAlertBadge", unread.length);
-  badge("aiBadge", board.pendingLeads ?? board.leads.length);
+  items.forEach(function(it){
+    var el=cloneTpl('t-stat');if(it.cls)el.classList.add(it.cls);fill(el,it);
+    el.addEventListener('click',function(){state.view=it.view;renderAll();});
+    bar.appendChild(el);
+  });
+  var badge=document.getElementById('todoBadge');
+  badge.hidden=!todo;badge.textContent=todo;
 }
-
-function openPerson(node, trigger) {
-  drawerTrigger = trigger;
-  $("dwName").textContent = node.name;
-  $("dwTitle").textContent = [node.title, companyName(node.company)].filter(Boolean).join(" · ");
-  $("pubFields").replaceChildren();
-  for (const [key, value] of [["公司", companyName(node.company)], ["职位", node.title], ["部门", node.department], ["来源日期", node.sourceDate]]) {
-    if (value) $("pubFields").append(template("t-kv", { k: key, v: value }));
+function renderNav(){
+  document.querySelectorAll('#navTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.view===state.view);});
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='view-'+state.view);});
+}
+/* SECTION: org view */
+function renderCompanyChips(){
+  var box=document.getElementById('companyChips');box.innerHTML='';
+  DB.companies.forEach(function(c){
+    var b=document.createElement('button');b.className='chip'+(state.company===c.id?' on':'');b.textContent=c.name+(c.en?' '+c.en:'');
+    b.addEventListener('click',function(){state.company=c.id;renderOrg();});
+    box.appendChild(b);
+  });
+}
+function buildNode(p){
+  var el=cloneTpl('t-node');
+  if(p.vacancy){
+    el.classList.add('vacancy');
+    fill(el,{name:p.name,title:p.title,status:vacancyStatusLabel(p.roleStatus)});
+    el.querySelector('.dot').style.background=p.roleStatus==='confirmed_vacant'?'#d97706':(p.roleStatus==='owner_unknown'?'#2563eb':'#94a3b8');
+    el.title=p.note||'';
+  }else{
+    if(!p.reportsTo)el.classList.add('root');
+    fill(el,{name:p.name,title:p.title,status:p.status});
+    el.querySelector('.dot').style.background=['#9ca3af','#2563eb','#4f46e5','#d97706','#7c3aed','#059669','#dc2626'][statusIdx(p.status)];
+    var flags=el.querySelector('.flags');
+    if(p.followUp){var f=cloneTpl('t-flag');f.classList.add('fu');f.textContent='跟';f.title='待跟进：'+p.followUp;flags.appendChild(f);}
+    if(unresolvedConflicts(p).length){var f2=cloneTpl('t-flag');f2.classList.add('cf');f2.textContent='!';f2.title='公开信息与人工记录冲突，待核实';flags.appendChild(f2);}
+    if(p.unverified){var f3=cloneTpl('t-flag');f3.classList.add('uv');f3.textContent='核';f3.title='部分信息来自单一来源，待核实';flags.appendChild(f3);}
   }
-  const evidence = template("t-kv", { k: "公开来源", v: "" });
-  addSource(evidence.querySelector('[data-f="v"]'), node.source, "打开来源原文 ↗");
-  $("pubFields").append(evidence);
-  $("overlay").classList.add("on");
-  $("drawer").classList.add("on");
-  $("drawer").inert = false;
-  $("dwClose").focus();
+  if(state.query&&!matchQ(p,state.query))el.classList.add('dim');
+  if(state.editMode){
+    var acts=document.createElement('div');acts.className='node-acts';
+    var b1=document.createElement('button');b1.textContent='编辑';
+    b1.addEventListener('click',function(ev){ev.stopPropagation();openNodeModal(p.id,null);});
+    var b2=document.createElement('button');b2.textContent='＋下属';
+    b2.addEventListener('click',function(ev){ev.stopPropagation();openNodeModal(null,{company:p.company,reportsTo:p.id});});
+    acts.appendChild(b1);acts.appendChild(b2);
+    el.appendChild(acts);
+    el.addEventListener('click',function(){openNodeModal(p.id,null);});
+  }else{
+    el.addEventListener('click',function(){
+      if(p.vacancy){toast('待补全岗位：'+p.name+' · '+(p.note||'开启“编辑架构”可补充信息'));}
+      else{openDrawer(p.id,'info');}
+    });
+  }
+  return el;
 }
-function closeDrawer() {
-  if (!$("drawer").classList.contains("on")) return;
-  $("overlay").classList.remove("on");
-  $("drawer").classList.remove("on");
-  $("drawer").inert = true;
-  drawerTrigger?.focus();
+function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(s==='owner_unknown'?'负责人未知':'组织信息待核实');}
+function renderOrg(){
+  var co=null;DB.companies.forEach(function(c){if(c.id===state.company)co=c;});
+  if(!co&&DB.companies.length){state.company=DB.companies[0].id;co=DB.companies[0];}
+  renderCompanyChips();
+  document.getElementById('orgTitle').textContent=co?(co.name+(co.en?' '+co.en:'')+' · 营销条线组织架构'):'组织架构';
+  var em=document.getElementById('editModeBtn');
+  em.textContent=state.editMode?'退出编辑':'编辑架构';
+  em.classList.toggle('editmode-on',state.editMode);
+  var tree=document.getElementById('orgTree');tree.innerHTML='';
+  var members=DB.people.filter(function(p){return p.company===state.company;});
+  function buildUl(parentId){
+    var kids=members.filter(function(p){return p.reportsTo===parentId;});
+    if(!kids.length)return null;
+    var ul=document.createElement('ul');
+    kids.forEach(function(k){
+      var li=document.createElement('li');
+      li.appendChild(buildNode(k));
+      var sub=buildUl(k.id);
+      if(sub)li.appendChild(sub);
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  var roots=members.filter(function(p){return !p.reportsTo;});
+  var rootUl=document.createElement('ul');
+  roots.forEach(function(r){
+    var li=document.createElement('li');
+    li.appendChild(buildNode(r));
+    var sub=buildUl(r.id);
+    if(sub)li.appendChild(sub);
+    rootUl.appendChild(li);
+  });
+  if(!members.length){
+    var em2=document.createElement('div');em2.className='empty';
+    var b=document.createElement('b');b.textContent='该公司还没有架构节点';em2.appendChild(b);
+    em2.appendChild(document.createTextNode('点击右上「＋顶层节点」开始绘制，或「编辑架构」中添加'));
+    tree.appendChild(em2);
+  }else{tree.appendChild(rootUl);}
 }
-function bindPersonCard(card, node) {
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-  card.setAttribute("aria-label", "查看 " + node.name + " 的公开资料");
-  card.onclick = () => openPerson(node, card);
-  card.onkeydown = (event) => {
-    if (event.target === card && ["Enter", " "].includes(event.key)) {
-      event.preventDefault();
-      openPerson(node, card);
+/* SECTION: list view */
+function renderListFilters(){
+  var fc=document.getElementById('fCompany');fc.innerHTML='';
+  var all=document.createElement('option');all.value='';all.textContent='全部公司';fc.appendChild(all);
+  DB.companies.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=[c.name,c.en].filter(Boolean).join(' ');fc.appendChild(o);});
+  fc.value=state.fCompany;
+  var fs=document.getElementById('fStatus');
+  if(fs.options.length<=1){STATUS.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);});}
+  fs.value=state.fStatus;document.getElementById('fPriority').value=state.fPriority;document.getElementById('fVerify').value=state.fVerify;document.getElementById('fRecent').checked=state.fRecent;
+}
+function renderList(){
+  renderListFilters();
+  var grid=document.getElementById('peopleGrid');grid.innerHTML='';
+  var cut=addDays(today(),-30);
+  var rows=DB.people.filter(function(p){
+    if(p.vacancy)return false;
+    if(state.fCompany&&p.company!==state.fCompany)return false;
+    if(state.fStatus&&p.status!==state.fStatus)return false;
+    if(state.fPriority==='unrated'&&(p.priv||{}).priority)return false;
+    if(state.fPriority&&state.fPriority!=='unrated'&&(p.priv||{}).priority!==state.fPriority)return false;
+    var verified=!!p.verifiedAt&&p.confidence!=='未核实'&&!p.unverified;
+    if(state.fVerify==='pending'&&verified)return false;
+    if(state.fVerify==='verified'&&!verified)return false;
+    if(state.fVerify==='missing-source'&&validSource(p.sourceUrl))return false;
+    if(state.fRecent&&latestUpd(p)<cut)return false;
+    return matchQ(p,state.query);
+  });
+  rows.forEach(function(p){
+    var el=cloneTpl('t-pcard');
+    fill(el,{name:p.name,company:coName(p.company),title:p.title+' · '+p.dept});
+    var pillSlot=el.querySelector('[data-f="pill"]');pillSlot.replaceWith(makePill(p.status));
+    if(p.unverified){el.querySelector('.r1').appendChild(cloneTpl('t-uvtag'));}
+    if(validSource(p.sourceUrl)){
+      var sourceLink=document.createElement('a');sourceLink.href=p.sourceUrl;sourceLink.target='_blank';
+      sourceLink.rel='noopener noreferrer';sourceLink.textContent='查看来源 ↗';
+      sourceLink.addEventListener('click',function(e){e.stopPropagation();});
+      el.appendChild(sourceLink);
+    }else{
+      var missing=document.createElement('p');missing.className='mini';missing.textContent='待补来源链接';el.appendChild(missing);
     }
-  };
+    var tags=el.querySelector('.tags');
+    (p.tags||[]).slice(0,3).forEach(function(t){var s=cloneTpl('t-tag');s.textContent=t;tags.appendChild(s);});
+    if(p.priv&&p.priv.targetRole){var tr=cloneTpl('t-tag');tr.textContent='目标：'+p.priv.targetRole;tr.classList.add('target-tag');tags.appendChild(tr);}
+    if(p.priv&&p.priv.priority){var pr=cloneTpl('t-tag');pr.textContent='优先级 '+p.priv.priority;pr.classList.add('priority-tag');tags.appendChild(pr);}
+    if(!p.verifiedAt||p.confidence==='未核实'||p.unverified){var vr=cloneTpl('t-tag');vr.textContent='信息待核实';vr.classList.add('verify-tag');tags.appendChild(vr);}
+    var lu=latestUpd(p);
+    el.querySelector('[data-f="upd"]').textContent=lu?('最近动态 '+lu):'近30天无动态';
+    var fu=el.querySelector('[data-f="follow"]');
+    if(p.followUp){var over=p.followUp<today();fu.textContent=(over?'已逾期 ':'待跟进 ')+p.followUp;if(over)fu.classList.add('over');}
+    else{fu.style.display='none';}
+    el.addEventListener('click',function(){openDrawer(p.id,'info');});
+    grid.appendChild(el);
+  });
+  document.getElementById('listEmpty').style.display=rows.length?'none':'';
+  document.getElementById('searchCount').textContent=state.query?('命中 '+rows.length+' 人'):'';
 }
-function renderOrg() {
-  const companies = orderedCompanies();
-  if (!companies.some((item) => item.id === company)) company = companies[0]?.id || "";
-  const selected = companies.find((item) => item.id === company);
-  $("scopeSwitch").href = "management.html?" + new URLSearchParams({ action:"org", company });
-  $("orgTitle").textContent = selected ? companyLabel(selected) + " · 营销条线组织架构" : "组织架构";
-  $("companyChips").replaceChildren(...companies.map((item) => {
-    const chip = element("button", companyLabel(item), "chip" + (item.id === company ? " on" : ""));
-    chip.setAttribute("aria-pressed", String(item.id === company));
-    chip.onclick = () => { company = item.id; selectView("org"); };
-    return chip;
-  }));
-  for (const [id, action] of [["editModeBtn", "edit-org"], ["addTopBtn", "new-root"], ["addCoBtn", "new-company"]]) {
-    $(id).href = "management.html?" + new URLSearchParams({ action, company });
+/* SECTION: updates view */
+function allUpdates(){
+  var arr=[];
+  DB.people.forEach(function(p){if(p.vacancy)return;(p.updates||[]).forEach(function(u){arr.push({p:p,u:u});});});
+  arr.sort(function(a,b){return a.u.date<b.u.date?1:-1;});
+  return arr;
+}
+function updTypeLabel(t){return t==='ai'?'公开动态':(t==='manual'?'人工编辑':'待核实冲突');}
+function buildUpdItem(p,u,showWho){
+  var el=cloneTpl('t-upd');
+  var who=el.querySelector('[data-f="who"]');
+  if(showWho){who.textContent=p.name+' · '+coName(p.company);who.addEventListener('click',function(){openDrawer(p.id,'updates');});}
+  else{who.style.display='none';}
+  var badge=el.querySelector('[data-f="type"]');badge.textContent=updTypeLabel(u.type);badge.classList.add(u.type);
+  el.querySelector('.rail .dot').style.background=u.type==='ai'?'#2563eb':(u.type==='manual'?'#059669':'#dc2626');
+  fill(el,{date:u.date,field:(FIELD_LABEL[u.field]||u.field)+'：',before:u.before||'（空）',after:u.after});
+  var srcBits=[];
+  if(u.type==='manual'){srcBits.push('编辑人：'+(u.by||'我'));}
+  else{if(u.source)srcBits.push('来源：'+u.source);if(u.confidence)srcBits.push('置信度：'+u.confidence);}
+  el.querySelector('[data-f="src"]').textContent=srcBits.join(' · ');
+  if(u.type==='conflict'){
+    if(!u.resolved){
+      var rz=el.querySelector('.resolve');rz.style.display='';
+      rz.querySelector('[data-act="keep"]').addEventListener('click',function(){resolveConflict(p.id,u.id,'kept');});
+      rz.querySelector('[data-act="adopt"]').addEventListener('click',function(){resolveConflict(p.id,u.id,'adopted');});
+    }else{
+      var rn=el.querySelector('[data-f="resolved"]');rn.style.display='';
+      rn.textContent=u.resolved==='kept'?'已处理：保留人工记录，忽略本次公开信息':'已处理：采纳公开信息并更新字段';
+    }
   }
-  const members = (board.orgNodes ?? board.people).filter((item) => item.company === company);
-  const tree = $("orgTree");
-  if (!members.length) {
-    tree.replaceChildren(element("div", "该公司还没有架构节点", "empty"));
+  return el;
+}
+function renderUpdates(){
+  document.getElementById('updMeta').textContent=sharedRunNote||'北京时间每日 09:00 自动寻访';
+  var list=document.getElementById('updList');list.innerHTML='';
+  var arr=allUpdates().filter(function(x){return !state.updFilter||x.u.type===state.updFilter;});
+  arr.forEach(function(x){list.appendChild(buildUpdItem(x.p,x.u,true));});
+  document.getElementById('updEmpty').style.display=arr.length?'none':'';
+  document.querySelectorAll('#updFilter .chip').forEach(function(c){c.classList.toggle('on',c.dataset.f===state.updFilter);});
+}
+function resolveConflict(pid,uid_,mode){
+  var p=person(pid);if(!p)return;
+  var u=null;(p.updates||[]).forEach(function(x){if(x.id===uid_)u=x;});
+  if(!u)return;
+  u.resolved=mode;
+  if(mode==='adopted'){
+    p[u.field]=u.after;
+    p.updates.push(U(uid(),today(),'ai',u.field,u.before,u.after,u.source+'（人工确认采纳）',u.confidence));
+    toast('已采纳公开信息，'+(FIELD_LABEL[u.field]||u.field)+'已更新');
+  }else{toast('已保留人工记录，本次公开信息仅作留痕');}
+  save();renderAll();if(state.drawerId===pid)renderDrawer();
+}
+function renderTodo(){
+  var list=document.getElementById('todoList');list.innerHTML='';
+  var rows=DB.people.filter(function(p){return !p.vacancy&&p.followUp;});
+  rows.sort(function(a,b){return a.followUp<b.followUp?-1:1;});
+  rows.forEach(function(p){
+    var el=cloneTpl('t-todo');
+    fill(el,{name:p.name+' · '+coName(p.company),title:p.title});
+    var due=el.querySelector('[data-f="due"]');
+    var diff=daysDiff(p.followUp,today());
+    if(diff<0){due.textContent='已逾期 '+(-diff)+' 天 · '+p.followUp;due.classList.add('over');}
+    else if(diff===0){due.textContent='今天到期';}
+    else{due.textContent=diff+' 天后 · '+p.followUp;}
+    el.querySelector('[data-act="open"]').addEventListener('click',function(){openDrawer(p.id,'contacts');});
+    el.querySelector('[data-act="delay"]').addEventListener('click',function(){p.followUp=addDays(p.followUp,30);save();renderAll();toast(p.name+' 的跟进已延后1个月');});
+    el.querySelector('[data-act="done"]').addEventListener('click',function(){p.followUp=null;save();renderAll();toast('已完成对 '+p.name+' 的跟进');});
+    list.appendChild(el);
+  });
+  document.getElementById('todoEmpty').style.display=rows.length?'none':'';
+}
+/* SECTION: AI public research queue */
+function validSource(value){
+  try{var url=new URL(value);return ['https:','http:'].includes(url.protocol)&&!!url.hostname&&!url.username&&!url.password;}
+  catch(e){return false;}
+}
+function htmlEscape(value){return String(value===null||value===undefined?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function renderAiCompanyOptions(){
+  var sel=document.getElementById('aiCompany');if(!sel)return;
+  var old=sel.value||state.company;sel.innerHTML='';
+  DB.companies.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name+(c.en?' '+c.en:'');sel.appendChild(o);});
+  sel.value=DB.companies.some(function(c){return c.id===old;})?old:(DB.companies[0]?DB.companies[0].id:'');
+}
+async function renderAiQueue(){
+  var box=document.getElementById('aiQueue');if(!box)return;
+  renderAiCompanyOptions();box.innerHTML='<div class="empty">正在读取待确认人选…</div>';
+  try{
+    var results=await Promise.all([
+      supabaseClient.schema('mapping').from('ai_suggestions').select('*').eq('status','pending').order('created_at',{ascending:false}).limit(60),
+      supabaseClient.from('hdl_mapping_leads').select('*').eq('status','pending').order('created_at',{ascending:false}).limit(60)
+    ]);
+    if(!mappingReady||!DB)return;
+    if(results.every(function(result){return result.error;}))throw results[1].error;
+    var rows=(results[0].data||[]).concat((results[1].data||[]).map(function(item){return Object.assign({},item,{automated:true});}));
+    rows.sort(function(a,b){return String(b.created_at).localeCompare(String(a.created_at));});
+    box.innerHTML='';
+    if(results.some(function(result){return result.error;})){
+      var message=document.createElement('p');message.className='mini';message.textContent='部分寻访线索暂未能同步。';box.appendChild(message);
+    }
+    document.getElementById('aiQueueEmpty').style.display=rows.length?'none':'';
+    var badge=document.getElementById('aiBadge');badge.hidden=!rows.length;badge.textContent=rows.length;
+    rows.forEach(function(item){
+      var evidence=Array.isArray(item.evidence)?item.evidence:[];
+      var links=evidence.map(function(ev){var url=String(ev.url||'');if(!validSource(url))return '';return '<a href="'+htmlEscape(url)+'" target="_blank" rel="noopener">'+htmlEscape(ev.title||url)+(ev.published_at?' · '+htmlEscape(ev.published_at):'')+'</a>';}).filter(Boolean).join('');
+      var pct=item.confidence===null||item.confidence===undefined?'待评估':Math.round(Number(item.confidence)*100)+'%';
+      var card=document.createElement('article');card.className='ai-card';card.dataset.id=item.id;card.dataset.automated=String(!!item.automated);
+      card.innerHTML='<h3>'+htmlEscape(item.candidate_name||'待识别人选')+'</h3>'+ 
+        '<div class="ai-role">'+htmlEscape(item.current_company||item.target_company||'')+' · '+htmlEscape(item.current_title||'职位待核实')+'</div>'+ 
+        '<div class="ai-meta"><span class="ai-confidence">线索可信度 '+htmlEscape(pct)+'</span><span class="mini">'+htmlEscape(item.department||'部门待核实')+'</span></div>'+ 
+        '<p class="ai-summary">'+htmlEscape(item.summary||'暂无履历摘要')+'</p>'+ 
+        (item.fit_reason?'<p class="mini">匹配理由：'+htmlEscape(item.fit_reason)+'</p>':'')+ 
+        '<div class="ai-source"><b>公开来源</b>'+ (links||'<span>未提供可用来源链接，暂不建议采纳</span>')+'</div>'+ 
+        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approve" '+(links?'':'disabled')+'>确认并加入人选</button><button class="btn ghost small" data-ai-action="reject">忽略</button></div>';
+      box.appendChild(card);
+    });
+  }catch(e){
+    console.error('读取AI待确认列表失败',e);box.innerHTML='';
+    var msg=document.createElement('div');msg.className='empty';msg.innerHTML='<b>待确认列表暂不可用</b>'+htmlEscape(e.message||'请确认已执行 AI 建议表的数据库设置。');box.appendChild(msg);
+    document.getElementById('aiQueueEmpty').style.display='none';
+    document.getElementById('aiBadge').hidden=true;
+  }
+}
+async function runAiDiscovery(){
+  var btn=document.getElementById('aiRunBtn'),status=document.getElementById('aiRunStatus');
+  var companyId=document.getElementById('aiCompany').value,co=DB.companies.find(function(c){return c.id===companyId;});
+  var titles=document.getElementById('aiTitles').value.split(/[，,、;；]/).map(function(x){return x.trim();}).filter(Boolean);
+  if(!co){status.textContent='请先选择公司';return;}
+  if(!titles.length){status.textContent='请填写至少一个目标职位';document.getElementById('aiTitles').focus();return;}
+  btn.disabled=true;status.textContent='AI 正在搜索公开信息并整理来源，请稍候…';
+  try{
+    var result=await supabaseClient.functions.invoke('ai-mapping-discover',{body:{target_company:co.name+(co.en?' '+co.en:''),target_company_id:co.id,target_titles:titles,department:document.getElementById('aiDepartment').value.trim(),requirements:document.getElementById('aiRequirements').value.trim(),limit:3}});
+    if(result.error)throw result.error;
+    status.textContent=result.data&&result.data.created?'已生成 '+result.data.created+' 条待确认线索':'本次没有找到带可靠来源的候选线索';
+    await renderAiQueue();
+  }catch(e){
+    console.error('AI寻访失败',e);status.textContent='寻访没有完成：'+(e.message||'请检查后台服务设置');
+  }finally{btn.disabled=false;}
+}
+async function reviewAiSuggestion(id,decision,automated){
+  if(automated){
+    var reviewed=await supabaseClient.rpc('hdl_mapping_review',{lead_id:id,decision:decision});
+    if(reviewed.error){
+      console.error('AI 线索入库失败',reviewed.error);
+      if(reviewed.error.code==='42501')toast('当前登录没有入库权限，请联系管理员。');
+      else toast('线索未入库：'+(reviewed.error.message||'后台返回错误'));
+      return;
+    }
+    var messages={approved:'线索已加入 Mapping',rejected:'线索已忽略',duplicate:'库中已有同名人选，请先核对',reviewed:'这条线索已被处理',missing_source:'缺少有效公开来源',missing_company:'对应公司已移除'};
+    toast(messages[reviewed.data]||'线索状态已更新');
+    if(reviewed.data==='approved')await refreshFromRemote();
+    else await renderAiQueue();
     return;
   }
-  const ids = new Set(members.map((item) => item.id));
-  const children = new Map();
-  const visited = new Set();
-  for (const item of members) {
-    if (!children.has(item.parent)) children.set(item.parent, []);
-    children.get(item.parent).push(item);
+  var query=supabaseClient.schema('mapping').from('ai_suggestions');
+  var found=await query.select('*').eq('id',id).single();
+  if(found.error||!found.data){toast('这条建议已更新或暂时无法读取，请刷新列表');return;}
+  var item=found.data;
+  if(decision==='rejected'){
+    var rejected=await supabaseClient.schema('mapping').from('ai_suggestions').update({status:'rejected',reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString(),review_note:'HR 忽略'}).eq('id',id).eq('status','pending');
+    if(rejected.error){toast('暂时无法忽略，请检查数据库权限');return;}
+    toast('已忽略这条建议');await renderAiQueue();return;
   }
-  function branch(item, root) {
-    visited.add(item.id);
-    const missingSource = item.status === "missing_source";
-    const person = item.status ? ["verified", "unverified"].includes(item.status) : true;
-    const status = item.status || (item.unverified ? "unverified" : "verified");
-    const name = item.name || (missingSource ? "待核实岗位" : "待补全岗位");
-    const card = template("t-node", {
-      name,
-      title: item.title || (person ? "职位待核实" : "待补全"),
-      status: nodeStatuses[status] || nodeStatuses.unknown,
+  var companyId=item.target_company_id||state.company;
+  var duplicate=DB.people.find(function(p){return !p.vacancy&&p.company===companyId&&String(p.name||'').trim().toLowerCase()===String(item.candidate_name||'').trim().toLowerCase();});
+  if(duplicate){toast('Mapping 中已有同名人选：'+duplicate.name+'。为避免重复，请先在候选人资料中核对。');return;}
+  var proposed=item.proposed_data||{},evidence=Array.isArray(item.evidence)?item.evidence:[],source=evidence.find(function(ev){return validSource(ev.url);});
+  if(!source){toast('缺少可核实的来源链接，不能加入正式人选');return;}
+  var title=proposed.current_title||item.current_title||'职位待核实';
+  var personId='ai'+Date.now()+Math.floor(Math.random()*1000);
+  var summary=proposed.summary||item.summary||'';
+  var exp=[item.current_company||item.target_company,title,summary].filter(Boolean).join('；');
+  var p=P(personId,item.candidate_name,companyId,proposed.department||item.department||'待核实',title,null,{
+    exp:exp,sourceUrl:source.url,sourceDate:source.published_at||'',verifiedAt:'',confidence:'AI线索，HR待核实',unverified:true,
+    tags:[],updates:[U(uid(),today(),'ai','公开线索补充','',title,source.url,'待核实','AI建议 / HR已确认入库')],
+    priv:{phone:'',wechat:'',salary:'',intent:'未知',source:'公开网页AI寻访',targetRole:(document.getElementById('aiTitles').value||''),priority:'',fit:item.fit_reason||'',fitReason:item.fit_reason||'',risk:'职位与任职状态请建联前复核',owner:'',nextStep:'核实公开来源并评估是否建联',note:''}
+  });
+  DB.people.push(p);
+  clearTimeout(remoteSaveTimer);
+  var saved=await syncChangedRecords();
+  if(!saved){DB.people=DB.people.filter(function(x){return x.id!==personId;});renderAll();toast('人选未加入：云端保存失败，请稍后重试');return;}
+  var marked=await supabaseClient.schema('mapping').from('ai_suggestions').update({status:'approved',reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString(),review_note:'HR确认并加入Mapping'}).eq('id',id).eq('status','pending');
+  renderAll();
+  if(marked.error){toast('人选已加入 Mapping，但建议状态更新失败；刷新后核对待确认列表');return;}
+  toast('已确认并加入人选：'+p.name);await renderAiQueue();
+}
+function bindAiQueue(){
+  var box=document.getElementById('aiQueue');if(!box||box.dataset.bound)return;box.dataset.bound='1';
+  box.addEventListener('click',function(e){var btn=e.target.closest('[data-ai-action]');if(!btn)return;var card=btn.closest('.ai-card');if(card)reviewAiSuggestion(card.dataset.id,btn.dataset.aiAction,card.dataset.automated==='true');});
+}
+/* SECTION: drawer */
+function openDrawer(id,tab){
+  var p=person(id);if(!p||p.vacancy)return;
+  state.drawerId=id;state.tab=tab||'info';
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('drawer').classList.add('on');
+  document.body.style.overflow='hidden';
+  renderDrawer();
+}
+function closeDrawer(){
+  state.drawerId=null;
+  document.getElementById('overlay').classList.remove('on');
+  document.getElementById('drawer').classList.remove('on');
+  document.body.style.overflow='';
+}
+function kvRow(k,v,locked){
+  var el=cloneTpl('t-kv');fill(el,{k:k,v:v});
+  if(locked){el.querySelector('[data-f="lock"]').style.display='';}
+  return el;
+}
+function renderDrawer(){
+  var p=person(state.drawerId);if(!p||p.vacancy){closeDrawer();return;}
+  document.getElementById('dwName').textContent=p.name;
+  document.getElementById('dwTitle').textContent=p.title+' · '+coName(p.company)+' · '+p.dept;
+  var pillSlot=document.getElementById('dwStatusPill');pillSlot.innerHTML='';pillSlot.appendChild(makePill(p.status));
+  var sel=document.getElementById('dwStatusSel');sel.innerHTML='';
+  STATUS.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
+  sel.value=p.status;
+  var fu=document.getElementById('dwFollow');
+  if(p.followUp){fu.style.display='';var over=p.followUp<today();fu.textContent=(over?'跟进已逾期：':'待跟进：')+p.followUp;fu.classList.toggle('over',over);}
+  else{fu.style.display='none';}
+  var dup=document.getElementById('dwDupBanner');dup.className='dw-banner';
+  var other=null;(p.contacts||[]).forEach(function(c){if(c.by&&c.by!=='我')other=c;});
+  if(other){dup.classList.add('warn');dup.textContent='防撞单提醒：'+other.by+' 曾于 '+other.date+' 通过'+other.channel+'建联，结果「'+other.result+'」。请先与同事对齐再联系，避免重复打扰候选人。';}
+  var cf=document.getElementById('dwConflictBanner');cf.className='dw-banner';
+  var cfs=unresolvedConflicts(p);
+  if(cfs.length){cf.classList.add('conflict');cf.textContent='有 '+cfs.length+' 条公开信息与人工记录冲突待核实，请到「更新记录」处理。AI 不会覆盖你锁定的信息。';}
+  var vb=document.getElementById('dwVerifyBanner');vb.className='dw-banner';
+  if(p.unverified){vb.classList.add('verify');vb.textContent='待核实：该人选部分信息来自单一公开来源，已在履历摘要中注明，建联前请先核实。';}
+  document.querySelectorAll('#dwTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===state.tab);});
+  document.querySelectorAll('.dw-sec').forEach(function(s){s.classList.toggle('on',s.id==='sec-'+state.tab);});
+  renderInfoTab(p);renderCvTab(p);renderUpdTab(p);renderCtTab(p);
+}
+function renderInfoTab(p){
+  var pub=document.getElementById('pubFields');pub.innerHTML='';
+  pub.appendChild(kvRow('现任职位',p.title,p.locked.indexOf('title')>=0));
+  pub.appendChild(kvRow('公司',coName(p.company),false));
+  pub.appendChild(kvRow('部门',p.dept,p.locked.indexOf('dept')>=0));
+  pub.appendChild(kvRow('汇报对象',nodeName(p.reportsTo),false));
+  pub.appendChild(kvRow('技能标签',(p.tags||[]).join('、'),false));
+  pub.appendChild(kvRow('教育背景',p.school,false));
+  pub.appendChild(kvRow('履历摘要',p.exp,false));
+  var src=kvRow('公开来源链接','',false),srcValue=src.querySelector('[data-f="v"]');
+  if(/^https?:\/\//i.test(p.sourceUrl||'')){
+    var link=document.createElement('a');link.href=p.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='打开来源页面';srcValue.appendChild(link);
+  }else{srcValue.textContent='未填写';}
+  pub.appendChild(src);
+  pub.appendChild(kvRow('来源发布日期',p.sourceDate,false));
+  pub.appendChild(kvRow('最近核实日期',p.verifiedAt,false));
+  pub.appendChild(kvRow('公开信息置信度',p.confidence||'未核实',false));
+  var priv=document.getElementById('privFields');priv.innerHTML='';
+  var v=p.priv||{};
+  priv.appendChild(kvRow('目标岗位',v.targetRole,false));
+  priv.appendChild(kvRow('候选人优先级',v.priority||'未评级',false));
+  priv.appendChild(kvRow('岗位匹配判断',v.fit||'待评估',false));
+  priv.appendChild(kvRow('匹配依据',v.fitReason,false));
+  priv.appendChild(kvRow('风险 / 待核实项',v.risk,false));
+  priv.appendChild(kvRow('跟进负责人',v.owner,false));
+  priv.appendChild(kvRow('下一步行动',v.nextStep,false));
+  priv.appendChild(kvRow('手机号',v.phone,false));
+  priv.appendChild(kvRow('微信',v.wechat,false));
+  priv.appendChild(kvRow('期望薪酬',v.salary,false));
+  priv.appendChild(kvRow('意向等级',v.intent,false));
+  priv.appendChild(kvRow('关系 / 信息来源',v.source,false));
+  priv.appendChild(kvRow('备注',v.note,false));
+}
+function renderCvTab(p){
+  var fbox=document.getElementById('cvFileBox');fbox.innerHTML='';
+  var box=document.getElementById('cvBox');box.innerHTML='';
+  var empty=document.getElementById('cvEmpty');
+  if(p.cvFile){
+    var fe=cloneTpl('t-cvfile');
+    fe.querySelector('[data-f="name"]').textContent='附件：'+p.cvFile.name;
+    fbox.appendChild(fe);
+    var iframe=fe.querySelector('iframe');
+    if(p.cvFile.storagePath){
+      supabaseClient.storage.from('mapping-cv').createSignedUrl(p.cvFile.storagePath,3600).then(function(result){if(result.data)iframe.src=result.data.signedUrl;else toast('CV 预览链接生成失败');});
+    }else if(p.cvFile.dataUrl){iframe.src=p.cvFile.dataUrl;}
+    fe.querySelector('[data-act="delcv"]').addEventListener('click',async function(){
+      if(!confirm('删除该PDF附件？'))return;
+      if(p.cvFile.storagePath){var removed=await supabaseClient.storage.from('mapping-cv').remove([p.cvFile.storagePath]);if(removed.error){toast('删除附件失败');return;}}
+      p.cvFile=null;save();renderDrawer();toast('附件已删除');
     });
-    card.classList.toggle("root", root && person);
-    card.classList.toggle("vacancy", !person);
-    card.classList.toggle("dim", !matches(name, item.title, companyName(item.company), item.department));
-    card.querySelector(".dot").style.background = status === "verified" ? "#8f1d24"
-      : status === "owner_unknown" || status === "confirmed_vacant" ? "#a87625" : "#8d877b";
-    if (person && status === "unverified") card.querySelector(".flags").append(element("span", "核", "flag uv"));
-    if (item.source && item.name) bindPersonCard(card, item);
-    const row = element("li");
-    row.append(card);
-    const group = element("ul");
-    for (const child of children.get(item.id) || []) if (!visited.has(child.id)) group.append(branch(child, false));
-    if (group.childElementCount) row.append(group);
-    return row;
   }
-  const roots = element("ul");
-  for (const item of members) if (!ids.has(item.parent) && !visited.has(item.id)) roots.append(branch(item, true));
-  for (const item of members) if (!visited.has(item.id)) roots.append(branch(item, true));
-  const viewport = tree.parentElement;
-  const sameCompany = tree.dataset.company === company;
-  const left = sameCompany ? viewport.scrollLeft : 0;
-  tree.dataset.company = company;
-  tree.replaceChildren(roots);
-  viewport.scrollLeft = left;
-  $("orgNote").textContent = "汇报线为基于公开报道的示意推断，岗位状态以来源和核实结果为准。"
-    + (board.missingSources ? " 待补公开来源的档案在架构中以岗位占位。" : "");
+  if(!p.cv){empty.style.display=(p.cvFile?'none':'');return;}
+  empty.style.display='none';
+  var el=cloneTpl('t-cv');
+  fill(el,{name:p.name,title:p.title+' · '+coName(p.company),summary:p.cv.summary,edu:p.cv.edu});
+  var exps=el.querySelector('.cv-exps');
+  p.cv.exp.forEach(function(e){var it=cloneTpl('t-cv-exp');fill(it,e);exps.appendChild(it);});
+  var sk=el.querySelector('.cv-skills');
+  p.cv.skills.forEach(function(s){var t=cloneTpl('t-tag');t.textContent=s;sk.appendChild(t);});
+  box.appendChild(el);
 }
-
-function renderPeople() {
-  const filter = $("fCompany");
-  const previous = filter.value;
-  filter.replaceChildren(new Option("全部公司", ""), ...orderedCompanies().map((item) => new Option(companyLabel(item), item.id)));
-  filter.value = [...filter.options].some((option) => option.value === previous) ? previous : "";
-  const verification = $("fVerify").value;
-  const people = board.people.filter((item) => (!filter.value || filter.value === item.company)
-    && (!verification || (verification === "pending" ? item.unverified : !item.unverified))
-    && matches(item.name, item.title, item.department, companyName(item.company)));
-  $("peopleGrid").replaceChildren(...people.map((item) => {
-    const card = template("t-pcard", {
-      name: item.name, company: companyName(item.company), title: item.title,
-      upd: item.sourceDate ? "来源日期 " + item.sourceDate : "",
-    });
-    if (item.unverified) card.querySelector('[data-f="pill"]').append(template("t-uvtag"));
-    addSource(card.querySelector(".r2"), item.source);
-    bindPersonCard(card, item);
-    return card;
-  }));
-  show("listEmpty", !people.length);
+function renderUpdTab(p){
+  var list=document.getElementById('dwUpdList');list.innerHTML='';
+  var arr=(p.updates||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  arr.forEach(function(u){list.appendChild(buildUpdItem(p,u,false));});
+  document.getElementById('dwUpdEmpty').style.display=arr.length?'none':'';
 }
-function alertCard(item) {
-  const card = template("t-upd", {
-    who: item.person_name, type: item.kind === "record" ? "人工编辑" : "待核实冲突",
-    date: displayTime(item.created_at), after: item.detail,
+function renderCtTab(p){
+  var list=document.getElementById('ctList');list.innerHTML='';
+  var arr=(p.contacts||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
+  arr.forEach(function(c){
+    var el=cloneTpl('t-ct');
+    fill(el,{by:c.by,date:c.date,channel:'渠道：'+c.channel,note:c.note||'（无纪要）'});
+    var rs=el.querySelector('[data-f="result"]');rs.textContent=c.result;
+    var map={'暂无意向':'s3','沟通中':'s2','已建联':'s1','有意向':'s2','推荐面试':'s4','已入职':'s5','勿扰':'s6','未接通':'s0'};
+    rs.classList.add(map[c.result]||'s0');
+    list.appendChild(el);
   });
-  const person = board.people.find((entry) => entry.name === item.person_name && entry.company === item.company_id);
-  const who = card.querySelector('[data-f="who"]');
-  if (person) who.onclick = () => openPerson(person, who);
-  else who.disabled = true;
-  card.querySelector(".arr").hidden = true;
-  addSource(card.querySelector('[data-f="src"]'), item.source_url);
-  return card;
+  document.getElementById('ctEmpty').style.display=arr.length?'none':'';
 }
-function renderUpdates() {
-  const alerts = board.alerts.filter((item) => {
-    const matchingKind = !updateFilter || (updateFilter === "manual" ? item.kind === "record" : item.kind === "public");
-    return matchingKind && matches(item.person_name, item.detail, companyName(item.company_id));
-  });
-  $("updList").replaceChildren(...alerts.map(alertCard));
-  show("updEmpty", !alerts.length);
+/* SECTION: person edit */
+function openPersonModal(id){
+  state.personEditId=id;
+  var p=id?person(id):null;
+  document.getElementById('pmHeading').textContent=p?'编辑人选资料':'新增人选';
+  var cs=document.getElementById('pmCompany');cs.innerHTML='';
+  DB.companies.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;cs.appendChild(o);});
+  cs.value=p?p.company:state.company;
+  reportsOptions(document.getElementById('pmReports'),cs.value,id,p?p.reportsTo:'');
+  document.getElementById('pmName').value=p?p.name:'';
+  document.getElementById('pmTitle').value=p?p.title:'';
+  document.getElementById('pmDept').value=p?p.dept:'';
+  document.getElementById('pmTags').value=p?(p.tags||[]).join('，'):'';
+  document.getElementById('pmSchool').value=p?(p.school||''):'';
+  document.getElementById('pmExp').value=p?(p.exp||''):'';
+  document.getElementById('pmSourceUrl').value=p?(p.sourceUrl||''):'';
+  document.getElementById('pmSourceDate').value=p?(p.sourceDate||''):'';
+  document.getElementById('pmVerifiedAt').value=p?(p.verifiedAt||''):'';
+  document.getElementById('pmConfidence').value=p?(p.confidence||'未核实'):'未核实';
+  document.getElementById('pmPhone').value=p?(p.priv.phone||''):'';
+  document.getElementById('pmWechat').value=p?(p.priv.wechat||''):'';
+  document.getElementById('pmSalary').value=p?(p.priv.salary||''):'';
+  document.getElementById('pmIntent').value=p?(p.priv.intent||'未知'):'未知';
+  document.getElementById('pmTargetRole').value=p?(p.priv.targetRole||''):'';
+  document.getElementById('pmPriority').value=p?(p.priv.priority||''):'';
+  document.getElementById('pmFit').value=p?(p.priv.fit||''):'';
+  document.getElementById('pmOwner').value=p?(p.priv.owner||''):'';
+  document.getElementById('pmFitReason').value=p?(p.priv.fitReason||''):'';
+  document.getElementById('pmRisk').value=p?(p.priv.risk||''):'';
+  document.getElementById('pmNextStep').value=p?(p.priv.nextStep||''):'';
+  document.getElementById('pmSource').value=p?(p.priv.source||''):'';
+  document.getElementById('pmNote').value=p?(p.priv.note||''):'';
+  document.getElementById('personModal').classList.add('on');
 }
-function renderAI() {
-  const lastRun = board.jobs.find((job) => job.kind === "discovery");
-  $("schedLastRun").textContent = displayTime(lastRun?.started_at) || "尚未运行";
-  $("schedPending").textContent = (board.pendingLeads ?? board.leads.length) + " 条";
-  $("orgAlertList").replaceChildren(...board.alerts.slice(0, 12).map(alertCard));
-  show("orgAlertEmpty", !board.alerts.length);
-  const leads = board.leads.filter((item) => matches(item.candidate_name, item.current_company, item.current_title));
-  $("aiQueue").replaceChildren(...leads.map((item) => {
-    const card = element("div", "", "ai-card");
-    card.append(element("h3", item.candidate_name), element("div", [item.current_company, item.current_title].filter(Boolean).join(" · "), "ai-role"));
-    const evidence = element("div", "", "ai-source");
-    addSource(evidence, item.source, item.source_title || "查看来源 ↗");
-    card.append(evidence);
-    return card;
-  }));
-  show("aiQueueEmpty", !leads.length);
-}
-function render() {
-  if (!board) return;
-  if (view === "updates" && !document.hidden) {
-    unreadThrough = Math.max(unreadThrough, ...board.alerts.map((item) => Number(item.id)));
-    try { localStorage.setItem("hdl_mapping_seen", String(unreadThrough)); } catch {}
+function savePersonModal(){
+  var name=document.getElementById('pmName').value.trim();
+  if(!name){toast('请填写姓名');return;}
+  var companyId=document.getElementById('pmCompany').value;
+  var reportsTo=document.getElementById('pmReports').value;
+  var vals={
+    name:name,title:document.getElementById('pmTitle').value.trim(),dept:document.getElementById('pmDept').value.trim(),
+    tags:document.getElementById('pmTags').value.split(/[,，、]/).map(function(s){return s.trim();}).filter(Boolean),
+    school:document.getElementById('pmSchool').value.trim(),exp:document.getElementById('pmExp').value.trim()
+  };
+  var pubMeta={sourceUrl:document.getElementById('pmSourceUrl').value.trim(),sourceDate:document.getElementById('pmSourceDate').value,
+    verifiedAt:document.getElementById('pmVerifiedAt').value,confidence:document.getElementById('pmConfidence').value};
+  if(!validSource(pubMeta.sourceUrl)){toast('请填写可核实的来源链接（http 或 https）');document.getElementById('pmSourceUrl').focus();return;}
+  var priv={phone:document.getElementById('pmPhone').value.trim(),wechat:document.getElementById('pmWechat').value.trim(),
+    salary:document.getElementById('pmSalary').value.trim(),intent:document.getElementById('pmIntent').value,
+    targetRole:document.getElementById('pmTargetRole').value.trim(),priority:document.getElementById('pmPriority').value,
+    fit:document.getElementById('pmFit').value,owner:document.getElementById('pmOwner').value.trim(),
+    fitReason:document.getElementById('pmFitReason').value.trim(),risk:document.getElementById('pmRisk').value.trim(),
+    nextStep:document.getElementById('pmNextStep').value.trim(),source:document.getElementById('pmSource').value,note:document.getElementById('pmNote').value.trim()};
+  var p=state.personEditId?person(state.personEditId):null;
+  if(!p){
+    p=P(uid(),name,companyId,vals.dept,vals.title,reportsTo||null,{tags:vals.tags,school:vals.school,exp:vals.exp,priv:priv,sourceUrl:pubMeta.sourceUrl,sourceDate:pubMeta.sourceDate,verifiedAt:pubMeta.verifiedAt,confidence:pubMeta.confidence});
+    p.updates.push(U(uid(),today(),'manual','name','','新建人选档案','','','我'));
+    DB.people.push(p);
+    toast('已新增人选 '+name+'，可在架构图中调整位置');
+  }else{
+    logManual(p,'name',p.name,vals.name);
+    logManual(p,'title',p.title,vals.title);
+    logManual(p,'dept',p.dept,vals.dept);
+    logManual(p,'tags',(p.tags||[]).join('、'),vals.tags.join('、'));
+    logManual(p,'school',p.school,vals.school);
+    logManual(p,'exp',p.exp,vals.exp);
+    ['sourceUrl','sourceDate','verifiedAt','confidence'].forEach(function(k){logManual(p,k,p[k],pubMeta[k]);p[k]=pubMeta[k];});
+    if(p.company!==companyId){logManual(p,'company',coName(p.company),coName(companyId));p.company=companyId;p.reportsTo=null;}
+    if((p.reportsTo||'')!==(reportsTo||'')){logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));p.reportsTo=reportsTo||null;}
+    ['title','dept'].forEach(function(f){if(p[f]!==vals[f]&&p.locked.indexOf(f)<0)p.locked.push(f);});
+    p.name=vals.name;p.title=vals.title;p.dept=vals.dept;p.tags=vals.tags;p.school=vals.school;p.exp=vals.exp;
+    p.priv=p.priv||{};
+    for(var k in priv){logManual(p,k,p.priv[k],priv[k]);p.priv[k]=priv[k];}
+    toast('已保存，变更字段已记入更新记录并锁定');
   }
-  renderHeader();
-  if (view === "org") renderOrg();
-  if (view === "list") renderPeople();
-  if (view === "updates") renderUpdates();
-  if (view === "ai") renderAI();
+  document.getElementById('personModal').classList.remove('on');
+  save();renderAll();
+  if(state.drawerId===p.id)renderDrawer();
 }
-function selectView(next) {
-  view = next;
-  const action = next === "list" ? "list" : next === "updates" ? "updates" : next;
-  $("scopeSwitch").href = "management.html?" + new URLSearchParams({ action, company });
-  document.querySelectorAll("#navTabs button").forEach((button) => {
-    const current = button.dataset.view === view;
-    button.classList.toggle("on", current);
-    button.setAttribute("aria-pressed", String(current));
-  });
-  document.querySelectorAll(".view").forEach((panel) => panel.classList.toggle("on", panel.id === "view-" + view));
-  render();
+function deleteNode(id){
+  var p=person(id);if(!p)return;
+  var kids=DB.people.filter(function(x){return x.reportsTo===id;});
+  var msg='确定删除「'+p.name+'」？';
+  if(kids.length)msg+='其 '+kids.length+' 个下属节点将自动挂到上级节点下。';
+  if(!p.vacancy&&(p.contacts.length||p.priv.phone||p.priv.note))msg+='该人选的建联记录与私有信息将一并删除。';
+  if(!confirm(msg))return;
+  kids.forEach(function(k){k.reportsTo=p.reportsTo;});
+  DB.people=DB.people.filter(function(x){return x.id!==id;});
+  if(state.drawerId===id)closeDrawer();
+  save();renderAll();
+  toast('已删除「'+p.name+'」');
 }
-
-function showJob(message, busy) {
-  for (const id of runButtons) $(id).disabled = busy;
-  $("aiDailyStatus").textContent = message;
-  $("updMeta").textContent = message;
+/* SECTION: node edit */
+function openNodeModal(id,draft){
+  state.nodeEditId=id;state.nodeDraft=draft||null;
+  var p=id?person(id):null;
+  var companyId=p?p.company:(draft&&draft.company)||state.company;
+  document.getElementById('nmHeading').textContent=p?'编辑架构节点':'新增架构节点';
+  document.getElementById('nmName').value=p?p.name:'';
+  document.getElementById('nmType').value=p?(p.vacancy?'tbd':'person'):'tbd';
+  document.getElementById('nmTitle').value=p?p.title:'';
+  document.getElementById('nmDept').value=p?(p.dept||''):'';
+  document.getElementById('nmNote').value=p?(p.note||''):'';
+  document.getElementById('nmRoleStatus').value=p?(p.roleStatus||'unknown'):'owner_unknown';
+  document.getElementById('nmRoleStatusRow').style.display=(p?p.vacancy:true)?'':'none';
+  document.getElementById('nmSourceUrl').value=p?(p.sourceUrl||''):'';
+  document.getElementById('nmSourceDate').value=p?(p.sourceDate||''):'';
+  document.getElementById('nmVerifiedAt').value=p?(p.verifiedAt||''):'';
+  document.getElementById('nmConfidence').value=p?(p.confidence||'未核实'):'未核实';
+  reportsOptions(document.getElementById('nmReports'),companyId,id,p?p.reportsTo:((draft&&draft.reportsTo)||''));
+  document.getElementById('nmDelete').style.display=p?'':'none';
+  document.getElementById('nodeModal').dataset.company=companyId;
+  document.getElementById('nodeModal').classList.add('on');
 }
-async function loadBoard() {
-  if (loadInProgress) return;
-  loadInProgress = true;
-  try {
-    const response = await fetch(project + "/rest/v1/rpc/hdl_mapping_public_board", {
-      method: "POST", headers: apiHeaders, body: "{}", signal: AbortSignal.timeout(12000),
-    });
-    if (!response.ok) throw new Error("board unavailable");
-    const data = await response.json();
-    if (!["companies", "people", "leads", "alerts", "jobs"].every((key) => Array.isArray(data[key]))) throw new Error("invalid board");
-    show("cloudOfflineNotice", false);
-    if (!board || JSON.stringify(board) !== JSON.stringify(data)) {
-      board = data;
-      render();
+function saveNodeModal(){
+  var name=document.getElementById('nmName').value.trim();
+  if(!name){toast('请填写节点名称');return;}
+  var type=document.getElementById('nmType').value;
+  var title=document.getElementById('nmTitle').value.trim();
+  var dept=document.getElementById('nmDept').value.trim();
+  var note=document.getElementById('nmNote').value.trim();
+  var roleStatus=document.getElementById('nmRoleStatus').value;
+  var sourceUrl=document.getElementById('nmSourceUrl').value.trim();
+  if(type!=='tbd'&&!validSource(sourceUrl)){toast('请填写可核实的来源链接（http 或 https）');document.getElementById('nmSourceUrl').focus();return;}
+  var sourceDate=document.getElementById('nmSourceDate').value;
+  var verifiedAt=document.getElementById('nmVerifiedAt').value;
+  var confidence=document.getElementById('nmConfidence').value;
+  var reportsTo=document.getElementById('nmReports').value||null;
+  var companyId=document.getElementById('nodeModal').dataset.company;
+  var p=state.nodeEditId?person(state.nodeEditId):null;
+  if(!p){
+    if(type==='tbd'){p=T(uid(),name,companyId,dept,title||'待补全',reportsTo,note);}
+    else{p=P(uid(),name,companyId,dept,title,reportsTo,{});p.updates.push(U(uid(),today(),'manual','name','','新建人选档案','','','我'));}
+    p.roleStatus=type==='tbd'?roleStatus:'filled';p.sourceUrl=sourceUrl;p.sourceDate=sourceDate;p.verifiedAt=verifiedAt;p.confidence=confidence;
+    DB.people.push(p);
+    toast('已新增节点「'+name+'」');
+  }else{
+    var wasTbd=!!p.vacancy;
+    if(p.name!==name){if(!wasTbd)logManual(p,'name',p.name,name);p.name=name;}
+    if(p.title!==title){if(!wasTbd)logManual(p,'title',p.title,title);p.title=title;}
+    if((p.dept||'')!==dept){if(!wasTbd)logManual(p,'dept',p.dept,dept);p.dept=dept;}
+    if((p.reportsTo||'')!==(reportsTo||'')){
+      if(!wasTbd)logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));
+      p.reportsTo=reportsTo;
     }
-    const current = board.jobs.find((job) => job.id === activeJob);
-    if (current && current.status !== "running") {
-      jobMessage = current.status === "failed" ? "后台核查失败，请查看函数日志"
-        : (current.status === "partial" ? "本轮部分完成" : "本轮已完成")
-        + " · 新线索 " + current.leads + " · 新异动 " + current.alerts;
-      activeJob = "";
+    [['sourceUrl',sourceUrl],['sourceDate',sourceDate],['verifiedAt',verifiedAt],['confidence',confidence]].forEach(function(pair){
+      if(!wasTbd)logManual(p,pair[0],p[pair[0]],pair[1]);p[pair[0]]=pair[1];
+    });
+    p.roleStatus=type==='tbd'?roleStatus:'filled';
+    if(wasTbd&&type==='person'){
+      delete p.vacancy;
+      p.tags=[];p.school='';p.exp='';p.status='未建联';
+      p.priv={phone:'',wechat:'',salary:'',intent:'未知',note:note,source:'',targetRole:'',priority:'',fit:'',fitReason:'',risk:'',owner:'',nextStep:''};
+      p.locked=[];p.cv=null;p.cvFile=null;p.unverified=false;p.updates=[];p.contacts=[];p.followUp=null;
+      p.updates.push(U(uid(),today(),'manual','name','','由待补全岗位转为人选档案','','','我'));
+      toast('已转为人选档案，可点开后补充资料');
+    }else if(!wasTbd&&type==='tbd'){
+      if(!confirm('将该人选转为「待补全岗位」？其建联记录与私有信息将被清除。'))return;
+      var noteKeep=p.note||note;
+      p.vacancy=true;p.note=noteKeep;
+      delete p.priv;delete p.contacts;delete p.updates;delete p.cv;delete p.cvFile;delete p.followUp;delete p.status;delete p.tags;delete p.locked;delete p.unverified;
+      if(state.drawerId===p.id)closeDrawer();
+    }else if(wasTbd){p.note=note;}
+    toast('节点已保存');
+  }
+  document.getElementById('nodeModal').classList.remove('on');
+  save();renderAll();
+}
+/* SECTION: company edit */
+function saveCompany(){
+  var name=document.getElementById('cmName').value.trim();
+  if(!name){toast('请填写公司名称');return;}
+  var en=document.getElementById('cmEn').value.trim();
+  var id='c'+Date.now();
+  DB.companies.push({id:id,name:name,en:en});
+  state.company=id;
+  document.getElementById('companyModal').classList.remove('on');
+  save();renderAll();
+  toast('已新增公司「'+name+'」，点击「＋顶层节点」开始绘制架构');
+}
+/* SECTION: CV upload */
+async function handleCvFile(file){
+  var p=person(state.drawerId);if(!p||!file)return;
+  if(file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name)){toast('仅支持 PDF 文件');return;}
+  if(file.size>2.5*1024*1024){toast('文件超过2.5MB，请压缩后再上传');return;}
+  var safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  var storagePath=p.id+'/'+Date.now()+'-'+safeName;
+  var uploaded=await supabaseClient.storage.from('mapping-cv').upload(storagePath,file,{upsert:true,contentType:'application/pdf'});
+  if(uploaded.error){console.error(uploaded.error);toast('CV 上传失败，请确认 mapping-cv 私有存储已创建');return;}
+  p.cvFile={name:file.name,storagePath:storagePath};
+  save();renderDrawer();toast('PDF 已上传并同步到团队');
+}
+/* SECTION: contact actions */
+function openContact(){
+  var p=person(state.drawerId);if(!p)return;
+  document.getElementById('cDate').value=today();
+  document.getElementById('cChannel').value='电话';
+  document.getElementById('cResult').value='已建联';
+  document.getElementById('cNote').value='';
+  document.getElementById('cFollow').checked=false;
+  document.getElementById('contactModal').classList.add('on');
+}
+function saveContact(){
+  var p=person(state.drawerId);if(!p)return;
+  var date=document.getElementById('cDate').value||today();
+  var channel=document.getElementById('cChannel').value;
+  var result=document.getElementById('cResult').value;
+  var note=document.getElementById('cNote').value.trim();
+  var follow=document.getElementById('cFollow').checked;
+  p.contacts.push({date:date,by:'我',channel:channel,result:result,note:note});
+  var map={'已建联':'已建联','沟通中':'沟通中','有意向':'沟通中','暂无意向':'暂无意向','推荐面试':'推荐/面试中','已入职':'已入职','勿扰':'勿扰'};
+  if(map[result]&&p.status!==map[result]){
+    p.updates.push(U(uid(),today(),'manual','status',p.status,map[result],'','','我'));
+    p.status=map[result];
+  }
+  if(follow){p.followUp=addDays(date,90);}
+  document.getElementById('contactModal').classList.remove('on');
+  save();renderAll();renderDrawer();
+  toast(follow?('已记录，并加入跟进待办（'+p.followUp+' 到期提醒）'):'建联记录已保存');
+}
+function setFollowDays(days){
+  var p=person(state.drawerId);if(!p)return;
+  p.followUp=addDays(today(),days);
+  save();renderAll();renderDrawer();
+  toast('已安排 '+days+' 天后再次建联：'+p.followUp);
+}
+function setFollow3m(){setFollowDays(90);}
+function setDnd(){
+  var p=person(state.drawerId);if(!p)return;
+  if(p.status!=='勿扰'){
+    p.updates.push(U(uid(),today(),'manual','status',p.status,'勿扰','','','我'));
+    p.status='勿扰';p.followUp=null;
+    save();renderAll();renderDrawer();
+  }
+  toast('已标记勿扰，并清除跟进计划');
+}
+/* Public summary and scheduled runs shown in the authenticated dashboard. */
+var sharedBoard=null;
+var sharedLoadPending=false;
+var sharedRunStarting=false;
+var activeSharedRun='';
+var sharedRunNote='';
+var sharedRunResult='';
+var sharedRunPoll=0;
+async function getBoardHeaders(){
+  var auth=await supabaseClient.auth.getSession();
+  var token=auth.data.session&&auth.data.session.access_token;
+  if(auth.error||!token)throw new Error('请重新登录看板');
+  return {apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'};
+}
+function refreshSharedTasksUI(message,busy){
+  sharedRunNote=message;
+  ['simBtn','aiDailyRunBtn','orgAlertRefreshBtn'].forEach(function(id){document.getElementById(id).disabled=busy;});
+  document.getElementById('aiDailyStatus').textContent=message;
+  document.getElementById('updMeta').textContent=message;
+}
+function sharedDate(value){
+  return value?new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'';
+}
+function renderSharedTasks(){
+  if(!sharedBoard)return;
+  var last=sharedBoard.jobs.find(function(job){return job.kind==='discovery';});
+  document.getElementById('schedLastRun').textContent=sharedDate(last?.started_at)||'尚未运行';
+  document.getElementById('schedPending').textContent=(sharedBoard.pendingLeads??sharedBoard.leads.length)+' 条';
+  var box=document.getElementById('orgAlertList');
+  box.replaceChildren();
+  var unreadThrough=0;
+  try{unreadThrough=Number(localStorage.getItem('hdl_mapping_seen')||0);}catch(e){}
+  if(state.view==='updates'||state.view==='ai'){
+    unreadThrough=Math.max(unreadThrough,...sharedBoard.alerts.map(function(item){return Number(item.id);}));
+    try{localStorage.setItem('hdl_mapping_seen',String(unreadThrough));}catch(e){}
+  }
+  var unread=sharedBoard.alerts.filter(function(item){return Number(item.id)>unreadThrough;}).length;
+  document.getElementById('orgAlertBanner').classList.toggle('on',unread>0);
+  document.getElementById('orgAlertText').textContent=unread?'架构变动提醒：有 '+unread+' 条新动态':'';
+  var badge=document.getElementById('orgAlertBadge');
+  badge.hidden=!unread;badge.textContent=unread;
+  document.getElementById('orgAlertEmpty').hidden=Boolean(sharedBoard.alerts.length);
+  sharedBoard.alerts.slice(0,12).forEach(function(alert){
+    var row=cloneTpl('t-upd');
+    fill(row,{who:alert.person_name,type:alert.kind==='record'?'人工编辑':'待核实冲突',date:sharedDate(alert.created_at),after:alert.detail});
+    row.querySelector('.arr').hidden=true;
+    var who=row.querySelector('[data-f="who"]');
+    var match=DB.people.find(function(item){return item.name===alert.person_name&&item.company===alert.company_id;});
+    if(match)who.onclick=function(){openDrawer(match.id,'info');};
+    else who.disabled=true;
+    if(validSource(alert.source_url)){
+      var link=document.createElement('a');
+      link.href=alert.source_url;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='查看来源 ↗';link.className='source-link';
+      row.querySelector('[data-f="src"]').append(link);
     }
-    const busy = starting || Boolean(activeJob) || board.jobs.some((job) => job.status === "running");
-    showJob(starting ? "正在确认后台是否已启动…" : busy ? "后台正在寻访或核查…" : jobMessage || "北京时间每日 09:00 自动寻访", busy);
-  } catch {
-    show("cloudOfflineNotice", true);
-    showJob("看板暂未连接，正在自动重试。", true);
-  } finally { loadInProgress = false; }
+    box.append(row);
+  });
+}
+async function refreshSharedBoard(){
+  if(!mappingReady||sharedLoadPending)return;
+  sharedLoadPending=true;
+  try{
+    var response=await fetch(SUPABASE_URL+'/rest/v1/rpc/hdl_mapping_public_board',{
+      method:'POST',headers:await getBoardHeaders(),body:'{}',signal:AbortSignal.timeout(12000)
+    });
+    if(!response.ok)throw new Error('后台暂不可用');
+    var data=await response.json();
+    if(!mappingReady)return;
+    if(!['people','leads','alerts','jobs'].every(function(key){return Array.isArray(data[key]);}))throw new Error('后台数据格式无效');
+    sharedBoard=data;
+    var current=data.jobs.find(function(job){return job.id===activeSharedRun;});
+    if(current&&current.status!=='running'){
+      sharedRunResult=current.status==='failed'?'本轮寻访没有跑完，请查看后台运行记录。':
+        (current.status==='partial'?'本轮部分完成':'本轮已完成')+' · 新线索 '+current.leads+' · 新异动 '+current.alerts;
+      activeSharedRun='';
+    }
+    var busy=sharedRunStarting||Boolean(activeSharedRun)||data.jobs.some(function(job){return job.status==='running';});
+    refreshSharedTasksUI(sharedRunStarting?'正在确认后台是否已启动…':busy?'后台正在寻访或核查…':sharedRunResult||'北京时间每日 09:00 自动寻访',busy);
+    renderStats();
+    renderSharedTasks();
+  }catch(e){
+    refreshSharedTasksUI('后台暂未连接，页面会自动重试。',true);
+  }finally{
+    sharedLoadPending=false;
+    clearTimeout(sharedRunPoll);
+    if(mappingReady)sharedRunPoll=setTimeout(refreshSharedBoard,activeSharedRun?6000:30000);
+  }
 }
 async function confirmMappingRefresh(projectUrl, headers) {
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -984,58 +1960,184 @@ async function confirmMappingRefresh(projectUrl, headers) {
   throw new Error("暂未收到后台启动回执。请先刷新状态，再决定是否重新启动。");
 }
 
-async function runNow() {
-  if (starting || activeJob) return;
-  starting = true;
-  showJob("正在向后台提交寻访任务…", true);
-  try {
-    const result = await confirmMappingRefresh(project, apiHeaders);
-    if (result.state === "failed") throw new Error(result.message || "无法启动后台任务");
-    if (result.state === "cooldown") jobMessage = "下次可手动启动 " + displayTime(result.retryAt);
-    else if (result.id) { jobMessage = ""; activeJob = result.id; }
-    else throw new Error("后台未返回任务编号");
-  } catch (error) {
-    jobMessage = error.message;
-  } finally {
-    starting = false;
-    showJob(activeJob ? "后台正在寻访或核查…" : jobMessage, Boolean(activeJob));
-    loadBoard();
+async function runSharedRound(){
+  if(sharedRunStarting||activeSharedRun)return;
+  sharedRunStarting=true;
+  refreshSharedTasksUI('正在向后台提交寻访任务…',true);
+  try{
+    var result=await confirmMappingRefresh(SUPABASE_URL,await getBoardHeaders());
+    if(result.state==='failed')throw new Error(result.message||'无法启动后台任务');
+    if(result.state==='cooldown')sharedRunResult='下次可手动启动 '+sharedDate(result.retryAt);
+    else if(result.id)activeSharedRun=result.id;
+    else throw new Error('后台未返回任务编号');
+  }catch(e){sharedRunResult=e.message;}
+  finally{
+    sharedRunStarting=false;
+    refreshSharedTasksUI(activeSharedRun?'后台正在寻访或核查…':sharedRunResult,Boolean(activeSharedRun));
+    refreshSharedBoard();
   }
 }
-document.querySelectorAll("#navTabs button").forEach((button) => {
-  button.onclick = () => selectView(button.dataset.view);
-});
-$("orgAlertGo").onclick = () => selectView("updates");
-$("searchInput").oninput = () => { if (board) render(); };
-for (const id of ["fCompany", "fVerify"]) $(id).onchange = () => { if (board) renderPeople(); };
-document.querySelectorAll("#updFilter button").forEach((button) => {
-  button.onclick = () => {
-    updateFilter = button.dataset.f;
-    document.querySelectorAll("#updFilter button").forEach((option) => option.classList.toggle("on", option === button));
-    if (board) renderUpdates();
+
+/* SECTION: global render & events */
+function renderAll(){
+  renderStats();renderNav();
+  if(state.view==='org')renderOrg();
+  if(state.view==='list')renderList();
+  if(state.view==='updates')renderUpdates();
+  if(state.view==='todo')renderTodo();
+  if(state.view==='ai'){bindAiQueue();renderAiQueue();renderSharedTasks();}
+}
+function bind(){
+  if(mappingUiBound)return;
+  mappingUiBound=true;
+  document.getElementById('signOutBtn').onclick=async function(){
+    var button=document.getElementById('signOutBtn');
+    button.disabled=true;
+    try{
+      clearTimeout(remoteSaveTimer);
+      if(!await syncChangedRecords()){toast('有修改尚未保存，请重试保存后退出。');return;}
+      var result=await supabaseClient.auth.signOut({scope:'local'});
+      if(result.error)toast('退出登录未完成，请重试。');
+    }finally{button.disabled=false;}
   };
+  ['simBtn','aiDailyRunBtn','orgAlertRefreshBtn'].forEach(function(id){document.getElementById(id).onclick=runSharedRound;});
+  document.getElementById('orgAlertGo').onclick=function(){state.view='ai';renderAll();};
+  document.getElementById('aiSchedRefreshBtn').onclick=refreshSharedBoard;
+  refreshSharedTasksUI('正在连接后台…',true);
+  document.querySelectorAll('#navTabs button').forEach(function(b){
+    b.addEventListener('click',function(){state.view=b.dataset.view;renderAll();});
+  });
+  document.getElementById('searchInput').addEventListener('input',function(e){
+    state.query=e.target.value.trim();
+    if(state.view==='org'){
+      renderOrg();
+      var n=DB.people.filter(function(p){return !p.vacancy&&p.company===state.company&&matchQ(p,state.query);}).length;
+      document.getElementById('searchCount').textContent=state.query?('当前公司命中 '+n+' 人'):'';
+    }else if(state.view==='list'){renderList();}
+    else{state.view='list';renderAll();}
+  });
+  document.getElementById('fCompany').addEventListener('change',function(e){state.fCompany=e.target.value;renderList();});
+  document.getElementById('fStatus').addEventListener('change',function(e){state.fStatus=e.target.value;renderList();});
+  document.getElementById('fPriority').addEventListener('change',function(e){state.fPriority=e.target.value;renderList();});
+  document.getElementById('fVerify').addEventListener('change',function(e){state.fVerify=e.target.value;renderList();});
+  document.getElementById('fRecent').addEventListener('change',function(e){state.fRecent=e.target.checked;renderList();});
+  document.querySelectorAll('#updFilter .chip').forEach(function(c){
+    c.addEventListener('click',function(){state.updFilter=c.dataset.f;renderUpdates();});
+  });
+  document.getElementById('editModeBtn').addEventListener('click',function(){
+    state.editMode=!state.editMode;renderOrg();
+    toast(state.editMode?'编辑模式已开启：点节点可编辑/删除，点「＋下属」添加下级':'已退出编辑模式');
+  });
+  document.getElementById('addTopBtn').addEventListener('click',function(){openNodeModal(null,{company:state.company,reportsTo:''});});
+  document.getElementById('addCoBtn').addEventListener('click',function(){
+    document.getElementById('cmName').value='';document.getElementById('cmEn').value='';
+    document.getElementById('companyModal').classList.add('on');
+  });
+  document.getElementById('cmCancel').addEventListener('click',function(){document.getElementById('companyModal').classList.remove('on');});
+  document.getElementById('cmSave').addEventListener('click',saveCompany);
+  document.getElementById('addPersonBtn').addEventListener('click',function(){openPersonModal(null);});
+  document.getElementById('aiRunBtn').addEventListener('click',runAiDiscovery);
+  document.getElementById('aiRefreshBtn').addEventListener('click',renderAiQueue);
+  document.getElementById('dwClose').addEventListener('click',closeDrawer);
+  document.getElementById('overlay').addEventListener('click',closeDrawer);
+  document.querySelectorAll('#dwTabs button').forEach(function(b){
+    b.addEventListener('click',function(){state.tab=b.dataset.tab;renderDrawer();});
+  });
+  document.getElementById('dwStatusSel').addEventListener('change',function(e){
+    var p=person(state.drawerId);if(!p)return;
+    if(p.status!==e.target.value){
+      p.updates.push(U(uid(),today(),'manual','status',p.status,e.target.value,'','','我'));
+      p.status=e.target.value;save();renderAll();renderDrawer();
+      toast('建联状态已更新为「'+p.status+'」');
+    }
+  });
+  document.getElementById('editBtn').addEventListener('click',function(){openPersonModal(state.drawerId);});
+  document.getElementById('deletePersonBtn').addEventListener('click',function(){deleteNode(state.drawerId);});
+  document.getElementById('pmCancel').addEventListener('click',function(){document.getElementById('personModal').classList.remove('on');});
+  document.getElementById('pmSave').addEventListener('click',savePersonModal);
+  document.getElementById('pmCompany').addEventListener('change',function(e){
+    reportsOptions(document.getElementById('pmReports'),e.target.value,state.personEditId,'');
+  });
+  document.getElementById('nmCancel').addEventListener('click',function(){document.getElementById('nodeModal').classList.remove('on');});
+  document.getElementById('nmSave').addEventListener('click',saveNodeModal);
+  document.getElementById('nmType').addEventListener('change',function(e){document.getElementById('nmRoleStatusRow').style.display=e.target.value==='tbd'?'':'none';});
+  document.getElementById('nmDelete').addEventListener('click',function(){
+    var id=state.nodeEditId;
+    document.getElementById('nodeModal').classList.remove('on');
+    deleteNode(id);
+  });
+  document.getElementById('cvUploadBtn').addEventListener('click',function(){document.getElementById('cvFileInput').click();});
+  document.getElementById('cvFileInput').addEventListener('change',function(e){
+    if(e.target.files&&e.target.files[0])handleCvFile(e.target.files[0]);
+    e.target.value='';
+  });
+  document.getElementById('addContactBtn').addEventListener('click',openContact);
+  document.getElementById('contactCancel').addEventListener('click',function(){document.getElementById('contactModal').classList.remove('on');});
+  document.getElementById('contactSave').addEventListener('click',saveContact);
+  document.getElementById('cResult').addEventListener('change',function(e){
+    document.getElementById('cFollow').checked=(e.target.value==='暂无意向');
+  });
+  document.querySelectorAll('[data-follow-days]').forEach(function(btn){btn.addEventListener('click',function(){setFollowDays(Number(btn.dataset.followDays));});});
+  document.getElementById('customFollowDate').addEventListener('change',function(e){if(!e.target.value)return;var p=person(state.drawerId);if(!p)return;p.followUp=e.target.value;save();renderAll();renderDrawer();toast('已安排再次建联：'+p.followUp);e.target.value='';});
+  document.getElementById('dndBtn').addEventListener('click',setDnd);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var modals=['personModal','nodeModal','companyModal','contactModal'];
+      for(var i=0;i<modals.length;i++){
+        var m=document.getElementById(modals[i]);
+        if(m.classList.contains('on')){m.classList.remove('on');return;}
+      }
+      closeDrawer();
+    }
+  });
+}
+document.getElementById('authForm').addEventListener('submit',async function(e){
+  e.preventDefault();var field=document.getElementById('authPassword');var password=field.value;var message=document.getElementById('authMessage');var button=document.getElementById('authSubmit');
+  button.disabled=true;message.textContent='正在登录…';
+  try{
+    var result=await supabaseClient.auth.signInWithPassword({email:BOARD_ACCOUNT,password:password});
+    if(result.error){
+      message.textContent=result.error.status===429?'尝试过于频繁，请稍后再试。':
+        result.error.status>=500?'登录服务暂时不可用，请稍后重试。':'密码不正确，或看板账号尚未启用。';
+      field.select();
+      return;
+    }
+    message.textContent='登录成功，正在加载…';
+  }catch(error){console.error(error);message.textContent='登录失败：'+(error&&error.message?error.message:'请检查网络后重试。');}
+  finally{button.disabled=false;}
 });
-for (const id of runButtons) $(id).onclick = runNow;
-$("aiRefreshBtn").onclick = loadBoard;
-$("aiSchedRefreshBtn").onclick = loadBoard;
-$("dwClose").onclick = closeDrawer;
-$("overlay").onclick = closeDrawer;
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrawer(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); loadBoard(); } });
-$("brandDate").textContent = "数据截至 " + new Date().toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai" });
-const openView = openParams.get("view");
-selectView(["org","list","updates","todo","ai"].includes(openView) ? openView : "org");
-showJob("正在连接看板…", true);
-loadBoard();
-let idleTicks = 0;
-setInterval(() => {
-  if (document.hidden) return;
-  idleTicks++;
-  if (!board || activeJob || board.jobs.some((job) => job.status === "running") || idleTicks >= 5) {
-    idleTicks = 0;
-    loadBoard();
+function showMappingInitError(error){
+  console.error('Mapping 初始化失败',error);
+  showAuthGate('加载失败：'+((error&&error.message)||'请检查数据库权限和 mapping API 设置。'));
+}
+supabaseClient.auth.onAuthStateChange(function(event,session){
+  if((event==='INITIAL_SESSION'||event==='SIGNED_IN')&&session&&!mappingReady){
+    setTimeout(function(){initializeMapping().catch(showMappingInitError);},0);
+  }else if(event==='INITIAL_SESSION'&&!session){
+    setTimeout(function(){showAuthGate();},0);
+  }else if(event==='SIGNED_OUT'){
+    mappingReady=false;
+    clearTimeout(sharedRunPoll);
+    clearTimeout(remoteSaveTimer);
+    if(state.drawerId)closeDrawer();
+    ['personModal','nodeModal','companyModal','contactModal'].forEach(function(id){
+      document.getElementById(id).classList.remove('on');
+    });
+    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
+      var panel=document.getElementById(id);if(panel)panel.replaceChildren();
+    });
+    DB=null;
+    sharedBoard=null;
+    remoteCache={};
+    state.editMode=false;
+    state.view='org';
+    sharedActionOpened=false;
+    document.getElementById('authPassword').value='';
+    document.getElementById('authMessage').textContent='';
+    if(mappingChannel){var oldChannel=mappingChannel;mappingChannel=null;setTimeout(function(){supabaseClient.removeChannel(oldChannel);},0);}
+    setTimeout(function(){showAuthGate();},0);
   }
-}, 6000);
+});
 </script>
 </body>
 </html>

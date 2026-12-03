@@ -8,29 +8,29 @@
 <style>
 :root{
   color-scheme:light;
-  --bg:#F2F0ED;
-  --card:#FFFDFA;
-  --ink:#253448;
-  --sub:#565E67;
-  --line:#DAD6CF;
-  --brand:#34536D;
-  --brand-hover:#233D54;
+  --bg:#F7F4EE;
+  --card:#FCFAF6;
+  --ink:#404744;
+  --sub:#625D54;
+  --line:#DED8CC;
+  --brand:#51666D;
+  --brand-hover:#40545A;
   --green:#24684F;
   --red:#9F4141;
-  --surface:#E9EEF3;
-  --field:#F7F5F2;
+  --surface:#E9EEEB;
+  --field:#F7F4EE;
   --blue:#436882;
   --purple:#685488;
   --amber:#785B32;
-  --attention-bg:#F6EEE2;
-  --attention-line:#DAC6A8;
-  --connector:#8E9BA8;
-  --on-brand:#FFFDFA;
+  --attention-bg:#F5EEE2;
+  --attention-line:#DBCCB3;
+  --connector:#969F99;
+  --on-brand:#FCFAF6;
   --radius:12px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.62 "PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif}
 h1,h2,h3,h4,p{margin:0}
 a{color:var(--brand);text-underline-offset:3px}
 a:hover{color:var(--brand-hover)}
@@ -40,12 +40,12 @@ button:disabled{cursor:not-allowed;opacity:.52}
 :focus-visible{outline:2px solid var(--brand-hover);outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{width:min(1180px,calc(100% - 64px));margin:0 auto}
-header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 .hd-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,380px) auto;grid-template-areas:"logo search reset";align-items:center;gap:12px;padding:14px 0 10px}
 .logo{grid-area:logo;display:flex;align-items:center;gap:14px;min-width:0}
 .logo-mark{display:block;flex:none;width:112px;height:auto}
 .board-heading{min-width:0;border-left:1px solid var(--line);padding-left:14px}
-.logo h1{font-size:22px;line-height:1.2;font-weight:720}
+.logo h1{font-size:22px;line-height:1.2;font-weight:650}
 .board-department{margin-top:3px;color:var(--sub);font-size:12px;line-height:1.3}
 .search-box{position:relative;grid-area:search;min-width:0}
 .search-box input{width:100%;height:36px;border:1px solid var(--line);border-radius:7px;background:var(--field);padding:7px 12px 7px 36px}
@@ -67,14 +67,14 @@ main{padding:18px 0 32px}
 .stat{display:inline-flex;align-items:baseline;gap:9px;color:var(--sub);padding:3px 16px;border-left:1px solid var(--line);font-size:13px;text-align:left;white-space:nowrap;line-height:1.25}
 .stat:first-child{padding-left:0;border-left:0}
 .stat:hover span{color:var(--brand-hover)}
-.stat b{color:var(--ink);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink);font-size:19px;font-weight:620;font-variant-numeric:tabular-nums}
 .stat.priority-metric{color:var(--amber);font-weight:650}
 .stat.priority-metric b{min-width:24px;padding:1px 5px;border-radius:5px;background:var(--attention-bg);color:var(--amber);text-align:center}
 .view{display:none;min-width:0}
 .view.on{display:block}
 .panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .panel-hd{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 15px;border-bottom:1px solid var(--line)}
-.panel-hd h2{font-size:16px;line-height:1.4;font-weight:700}
+.panel-hd h2{font-size:16px;line-height:1.4;font-weight:620}
 .hint,.panel-hd .hint{color:var(--sub);font-size:12px;line-height:1.5}
 .panel-hd>span.hint{flex:1;min-width:130px}
 .demo-banner,.ai-intro,.org-alert-banner{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
@@ -129,7 +129,7 @@ main{padding:18px 0 32px}
 .node.root .nm{color:var(--brand-hover);font-size:16px}
 .node.vacancy{border-style:dashed;background:var(--field)}
 .node.dim{opacity:.42}
-.node .nm{font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.node .nm{font-weight:620;font-size:14px;overflow-wrap:anywhere}
 .node .tt{color:var(--sub);font-size:12px;margin-top:2px}
 .node .st{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:11px;color:var(--sub)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;background:var(--blue)}
@@ -155,7 +155,7 @@ main{padding:18px 0 32px}
 .pcard{cursor:pointer}
 .pcard:hover{border-color:var(--brand)}
 .pcard .r1,.pcard .r2,.pcard .tags,.ai-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pcard .nm,.ai-card h3{font-size:15px;font-weight:700}
+.pcard .nm,.ai-card h3{font-size:15px;font-weight:620}
 .pcard .tt,.ai-role,.ai-summary,.mini{color:var(--sub);font-size:13px}
 .pcard .tt,.pcard .tags,.pcard .r2,.ai-role,.ai-meta,.ai-summary{margin-top:5px}
 .pill,.co-tag,.tag,.uv-tag,.ai-confidence,.type-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:1.4;border-radius:4px;padding:2px 6px;background:var(--surface);color:var(--sub);border:1px solid var(--line);min-width:0}
@@ -193,7 +193,7 @@ main{padding:18px 0 32px}
 .upd .rail .ln{flex:1;width:1px;background:var(--line);margin-top:4px}
 .upd .bd,.todo .info{flex:1;min-width:0}
 .upd .r1,.upd .diff,.upd .resolve,.todo,.todo .acts{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
-.upd .who{font-size:14px;color:var(--ink);font-weight:700;padding:0}
+.upd .who{font-size:14px;color:var(--ink);font-weight:620;padding:0}
 .upd .who:hover{color:var(--brand-hover)}
 .upd .dt,.upd .fld,.upd .old,.upd .arr,.upd .src,.todo .tt{color:var(--sub);font-size:12px}
 .upd .old{text-decoration:line-through}
@@ -212,7 +212,7 @@ main{padding:18px 0 32px}
 .dw-hd{padding:14px 16px;background:var(--field);border-bottom:1px solid var(--line)}
 .dw-hd .r1,.dw-hd .r2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .dw-hd .r2{justify-content:flex-start;margin-top:8px}
-.dw-hd .nm,.cv-nm{font-size:18px;font-weight:700}
+.dw-hd .nm,.cv-nm{font-size:18px;font-weight:620}
 .dw-hd .tt,.cv-tt,.cv-exp .pd,.cv-exp .ds{color:var(--sub);font-size:12px}
 .dw-close{border:1px solid var(--line);padding:5px 8px;border-radius:6px;color:var(--sub);align-self:flex-start}
 .dw-close:hover{color:var(--ink)}
@@ -366,7 +366,7 @@ input[type=checkbox]{accent-color:var(--brand)}
         </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
-      <p class="org-note" id="orgNote">点击节点查看资料。虚线为待核实或空缺岗位。汇报关系以核实结果为准。</p>
+      <p class="org-note" id="orgNote">点击卡片可查看详情。虚线表示岗位空缺或信息待补充，汇报关系仍需结合资料确认。</p>
     </div>
   </section>
 
@@ -1002,7 +1002,7 @@ function buildNode(p){
   }
   return el;
 }
-function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(s==='owner_unknown'?'负责人未知':'组织信息待核实');}
+function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(s==='owner_unknown'?'负责人未知':'组织信息待补充');}
 function renderOrg(){
   var co=null;DB.companies.forEach(function(c){if(c.id===state.company)co=c;});
   if(!co&&DB.companies.length){state.company=DB.companies[0].id;co=DB.companies[0];}
@@ -1827,7 +1827,7 @@ function renderSharedTasks(){
   }
   var unread=sharedBoard.alerts.filter(function(item){return Number(item.id)>unreadThrough;}).length;
   document.getElementById('orgAlertBanner').classList.toggle('on',unread>0);
-  document.getElementById('orgAlertText').textContent=unread?'有 '+unread+' 条新的架构变动提醒':'';
+  document.getElementById('orgAlertText').textContent=unread?unread+' 条架构更新可查看':'';
   var badge=document.getElementById('orgAlertBadge');
   badge.hidden=!unread;badge.textContent=unread;
   document.getElementById('orgAlertEmpty').hidden=Boolean(sharedBoard.alerts.length);

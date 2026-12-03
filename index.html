@@ -9,7 +9,7 @@
 :root{
   color-scheme:light;
   --bg:#F7F4EE;
-  --card:#FCFAF6;
+  --card:var(--bg);
   --ink:#404744;
   --sub:#625D54;
   --line:#DED8CC;
@@ -18,7 +18,7 @@
   --green:#24684F;
   --red:#9F4141;
   --surface:#E9EEEB;
-  --field:#F7F4EE;
+  --field:var(--bg);
   --blue:#436882;
   --purple:#685488;
   --amber:#785B32;
@@ -78,7 +78,7 @@ main{padding:18px 0 32px}
 .hint,.panel-hd .hint{color:var(--sub);font-size:12px;line-height:1.5}
 .panel-hd>span.hint{flex:1;min-width:130px}
 .demo-banner,.ai-intro,.org-alert-banner{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
-.org-alert-banner{display:none;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;background:var(--attention-bg);border-color:var(--attention-line);border-inline-start:3px solid var(--amber)}
+.org-alert-banner{display:none;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;border-color:var(--attention-line);border-inline-start:3px solid var(--amber)}
 .org-alert-banner.on{display:flex}
 .org-alert-banner span{color:var(--amber);font-weight:650}
 .org-alert-banner button{border:1px solid var(--attention-line);border-radius:6px;background:var(--card);color:var(--amber);font-size:12px;font-weight:650;padding:5px 9px}
@@ -125,7 +125,7 @@ main{padding:18px 0 32px}
 .tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:1px solid var(--connector)}
 .node{width:192px;position:relative;padding:9px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;text-align:left}
 .node:hover,.node-selected{border-color:var(--brand-hover)}
-.node.root{border-color:var(--connector);border-top:3px solid var(--brand);background:var(--surface)}
+.node.root{border-color:var(--connector);border-top:3px solid var(--brand)}
 .node.root .nm{color:var(--brand-hover);font-size:16px}
 .node.vacancy{border-style:dashed;background:var(--field)}
 .node.dim{opacity:.42}

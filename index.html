@@ -207,7 +207,15 @@ main{padding:18px 0 24px}
 .upd .new,.todo .nm{font-weight:650}
 .upd .src a,.source-link{color:var(--brand);overflow-wrap:anywhere}
 .upd .resolved-note{font-size:12px}
-.org-review-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.org-alert-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:11px 15px;border-bottom:1px solid var(--line)}
+.org-alert-item:last-child{border-bottom:0}
+.org-alert-meta,.org-review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+.org-alert-who{padding:0;font-size:14px;font-weight:650;text-align:left;overflow-wrap:anywhere}
+.org-alert-who:disabled{opacity:1;color:var(--ink);cursor:default}
+.org-alert-meta time,.org-alert-detail,.org-review-actions a{font-size:12px;color:var(--sub)}
+.org-alert-detail{margin-top:3px;overflow-wrap:anywhere}
+.org-review-actions{justify-content:flex-end}
+.org-review-actions .btn.ghost{background:var(--card)}
 .todo .info{min-width:140px}
 .todo .due{color:var(--amber);white-space:nowrap;font-size:12px}
 .todo .due.over{color:var(--red)}
@@ -313,6 +321,8 @@ input[type=checkbox]{accent-color:var(--brand)}
   .org-panel-hd h2{font-size:17px}
   .org-actions{justify-content:center}
   .org-note,.ai-list,.ai-form,.sched-grid,.upd,.todo{padding-left:10px;padding-right:10px}
+  .org-alert-item{grid-template-columns:minmax(0,1fr);padding:10px 12px}
+  .org-review-actions{justify-content:flex-start}
   .tree-scroll{--branch-gap:20px;padding:16px 6px}
   .tree li{padding-inline:6px}
   .node{width:145px;min-height:0;padding:8px 9px}
@@ -449,7 +459,7 @@ input[type=checkbox]{accent-color:var(--brand)}
       <div id="aiQueue" class="ai-list"></div>
       <div class="empty" id="aiQueueEmpty" style="display:none"><b>目前没有待确认人选</b>运行一次寻访，或稍后刷新列表。</div>
     </div>
-    <div class="panel" style="margin-top:16px">
+    <div class="panel" id="orgAlertPanel" style="margin-top:16px">
       <div class="panel-hd"><h2>架构变动提醒</h2><span class="hint">查看职位、部门和汇报关系的公开变动，核实后更新资料。</span><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
       <div id="orgAlertList"></div>
       <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>发现任职变化后，会显示在这里。</div>
@@ -708,6 +718,19 @@ input[type=checkbox]{accent-color:var(--brand)}
       <div class="resolved-note" style="display:none" data-f="resolved"></div>
     </div>
   </div>
+</template>
+<template id="t-org-alert">
+  <article class="org-alert-item">
+    <div>
+      <div class="org-alert-meta">
+        <button class="org-alert-who" data-f="who" type="button"></button>
+        <span class="type-badge arch-state" data-f="type"></span>
+        <time data-f="date"></time>
+      </div>
+      <p class="org-alert-detail" data-f="detail"></p>
+    </div>
+    <div class="org-review-actions" hidden></div>
+  </article>
 </template>
 <template id="t-todo">
   <div class="todo">
@@ -1931,12 +1954,16 @@ function renderSharedTasks(){
   badge.hidden=!unread;badge.textContent=unread;
   document.getElementById('orgAlertEmpty').hidden=Boolean(sharedBoard.alerts.length);
   sharedBoard.alerts.slice(0,12).forEach(function(alert){
-    var row=cloneTpl('t-upd');
+    var row=cloneTpl('t-org-alert');
     var isRecord=alert.kind==='record';
-    var label=isRecord?(alert.detail==='加入架构'?'已加入架构':'架构记录'):(alert.applied_at?'已更新架构':'待核对');
-    fill(row,{who:alert.person_name,type:label,date:sharedDate(alert.created_at),after:alert.detail});
-    row.querySelector('[data-f="type"]').classList.add('arch-state',isRecord||alert.applied_at?'done':'pending');
-    row.querySelector('.arr').hidden=true;
+    var detail=String(alert.detail||'').trim();
+    var isJoin=isRecord&&detail==='加入架构';
+    var label=isJoin?'已加入架构':isRecord?'架构记录':alert.applied_at?'已更新架构':'待核对';
+    fill(row,{who:alert.person_name,type:label,date:sharedDate(alert.created_at),detail:isJoin?'':detail});
+    row.querySelector('[data-f="type"]').classList.add(isRecord||alert.applied_at?'done':'pending');
+    row.querySelector('[data-f="detail"]').hidden=isJoin||!detail;
+    if(alert.created_at)row.querySelector('time').dateTime=alert.created_at;
+    var controls=row.querySelector('.org-review-actions');
     var who=row.querySelector('[data-f="who"]');
     var ref=String(alert.applied_record_id||alert.fingerprint||'').split('|')[0];
     var matches=candidateMatches(alert.person_name,alert.company_id,ref.startsWith('person:')?ref.slice(7):'');
@@ -1947,9 +1974,8 @@ function renderSharedTasks(){
       var link=document.createElement('a');
       link.href=alert.source_url;link.target='_blank';link.rel='noopener noreferrer';
       link.textContent='查看来源 ↗';link.className='source-link';
-      row.querySelector('[data-f="src"]').append(link);
+      controls.append(link);
     }
-    var controls=document.createElement('div');controls.className='org-review-actions';
     if(isRecord||alert.applied_at){
       if(match){
         addAlertAction(controls,'查看架构',function(){viewPersonInOrg(match);});
@@ -1958,7 +1984,7 @@ function renderSharedTasks(){
     }else if(validSource(alert.source_url)){
       addAlertAction(controls,'更新架构',function(button){return acceptAlert(alert,button);},true);
     }
-    if(controls.childElementCount)row.querySelector('.bd').appendChild(controls);
+    controls.hidden=controls.childElementCount===0;
     box.append(row);
   });
 }

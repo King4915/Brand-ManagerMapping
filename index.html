@@ -423,6 +423,24 @@ main{padding-top:22px}
 a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .source-link{color:var(--brand);text-underline-offset:3px}
 .tree-scroll:focus-visible,.node:focus-visible,.pcard:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+.scope-switch{min-width:84px;text-align:center}
+.stats .stat{min-width:106px}
+.org-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.org-actions .btn{white-space:nowrap}
+.tree .node{min-height:88px}
+.extra-filters{margin-top:-5px;margin-bottom:16px}
+.extra-filters summary{width:max-content;cursor:pointer;color:var(--sub);font-size:13px}
+.extra-filters .filters{margin:8px 0 0}
+#authGate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#authForm{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+#authForm .logo{margin-bottom:16px}
+#authForm h2{font-size:20px}
+#authForm p{font-size:13px;color:var(--sub);margin-bottom:14px}
+#authForm .f-row{margin-bottom:10px}
+#authForm .auth-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#authForm #authMessage{margin:12px 0 0;min-height:20px}
+@media(max-width:640px){.stats .stat{min-width:0}.org-actions{gap:7px}}
 </style>
 </head>
 <body>
@@ -445,7 +463,7 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
         <input id="searchInput" type="search" placeholder="搜索人名 / 公司 / 职位…">
       </div>
       <span class="search-count" id="searchCount"></span>
-      <a class="hd-reset" href="management.html">HR 维护</a>
+      <a class="hd-reset scope-switch" id="scopeSwitch" href="management.html">HR 维护</a>
     </div>
     <div class="stats" id="statsBar"></div>
     <nav class="tabs" id="navTabs">
@@ -482,9 +500,11 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
       <div class="panel-hd">
         <h2 id="orgTitle">组织架构</h2>
         <span class="hint">点人名看卡片 · 虚线框区分负责人未知、确认空缺与待核实岗位 · 灰色角标为信息待核实</span>
+        <div class="org-actions">
         <a class="btn ghost small" id="editModeBtn" href="management.html?action=edit-org">编辑架构</a>
         <a class="btn ghost small" id="addTopBtn" href="management.html?action=new-root">＋ 顶层节点</a>
         <a class="btn ghost small" id="addCoBtn" href="management.html?action=new-company">＋ 公司</a>
+        </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
       <p class="org-note" id="orgNote">汇报线为基于公开报道的示意推断，非官方架构；岗位状态可区分“负责人未知”“已确认空缺”和“组织信息待核实”，请在节点中补充来源与最近核实日期。</p>
@@ -494,8 +514,8 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
   <!-- SECTION: list view -->
   <section class="view" id="view-list">
     <div class="filters">
-      <select id="fCompany"><option value="">全部公司</option></select>
-      <select id="fVerify"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option></select>
+      <select id="fCompany" aria-label="公司"><option value="">全部公司</option></select>
+      <select id="fVerify" aria-label="核实状态"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option></select>
       <a class="btn primary small" id="addPersonBtn" style="margin-left:auto" href="management.html?action=new-person">＋ 新增人选</a>
     </div>
     <div class="grid" id="peopleGrid"></div>
@@ -625,8 +645,9 @@ const nodeStatuses = {
 };
 const runButtons = ["aiDailyRunBtn", "orgAlertRefreshBtn", "simBtn"];
 let board;
+const openParams = new URLSearchParams(location.search);
 let view = "org";
-let company = "pg";
+let company = openParams.get("company") || "pg";
 let updateFilter = "";
 let loadInProgress = false;
 let starting = false;
@@ -744,11 +765,12 @@ function renderOrg() {
   const companies = orderedCompanies();
   if (!companies.some((item) => item.id === company)) company = companies[0]?.id || "";
   const selected = companies.find((item) => item.id === company);
+  $("scopeSwitch").href = "management.html?" + new URLSearchParams({ action:"org", company });
   $("orgTitle").textContent = selected ? companyLabel(selected) + " · 营销条线组织架构" : "组织架构";
   $("companyChips").replaceChildren(...companies.map((item) => {
     const chip = element("button", companyLabel(item), "chip" + (item.id === company ? " on" : ""));
     chip.setAttribute("aria-pressed", String(item.id === company));
-    chip.onclick = () => { company = item.id; renderOrg(); };
+    chip.onclick = () => { company = item.id; selectView("org"); };
     return chip;
   }));
   for (const [id, action] of [["editModeBtn", "edit-org"], ["addTopBtn", "new-root"], ["addCoBtn", "new-company"]]) {
@@ -878,6 +900,8 @@ function render() {
 }
 function selectView(next) {
   view = next;
+  const action = next === "list" ? "list" : next === "updates" ? "updates" : next;
+  $("scopeSwitch").href = "management.html?" + new URLSearchParams({ action, company });
   document.querySelectorAll("#navTabs button").forEach((button) => {
     const current = button.dataset.view === view;
     button.classList.toggle("on", current);
@@ -957,11 +981,14 @@ document.querySelectorAll("#updFilter button").forEach((button) => {
 });
 for (const id of runButtons) $(id).onclick = runNow;
 $("aiRefreshBtn").onclick = loadBoard;
+$("aiSchedRefreshBtn").onclick = loadBoard;
 $("dwClose").onclick = closeDrawer;
 $("overlay").onclick = closeDrawer;
 document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeDrawer(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { render(); loadBoard(); } });
 $("brandDate").textContent = "数据截至 " + new Date().toLocaleDateString("zh-CN", { timeZone: "Asia/Shanghai" });
+const openView = openParams.get("view");
+selectView(["org","list","updates","todo","ai"].includes(openView) ? openView : "org");
 showJob("正在连接看板…", true);
 loadBoard();
 let idleTicks = 0;

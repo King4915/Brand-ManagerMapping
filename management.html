@@ -276,77 +276,86 @@ main{padding:16px 0 60px}
   .stat{padding:5px 9px}
   .f-2col{grid-template-columns:1fr}
 }
-/* SECTION: visual refinement */
+/* SECTION: visual refinement — 海底捞暖调米黄 × 中国红 × 琥珀金 */
 :root{
-  --bg:#f5f7f6;--card:#fff;--ink:#182b2a;--sub:#687876;--line:#e3ebe8;
-  --brand:#167568;--brand-soft:#e8f4f1;--amber:#a86618;--amber-soft:#fff4df;
-  --red:#b74444;--red-soft:#fceeee;--green:#24785c;--green-soft:#e8f5ee;
-  --blue:#316f8c;--blue-soft:#eaf3f7;--purple:#7659a3;--purple-soft:#f1edf8;
-  --gray:#879592;--gray-soft:#f1f4f3;--radius:16px;
-  --shadow:0 2px 8px rgba(27,54,49,.045),0 12px 28px rgba(27,54,49,.035);
+  --bg:#faf6eb;--card:#fffdf7;--ink:#2b2118;--sub:#7a6f5f;--line:#eadfc8;
+  --brand:#b0232c;--brand-soft:#f9e9e7;--amber:#a86618;--amber-soft:#fdf3dd;
+  --red:#b0232c;--red-soft:#f9e9e7;--green:#2e7d5b;--green-soft:#e9f3ec;
+  --blue:#9a6410;--blue-soft:#f7ecd8;--purple:#7659a3;--purple-soft:#f1edf8;
+  --gray:#8c8272;--gray-soft:#f3eee1;--gold:#b8860b;--gold-soft:#f7ecd8;--radius:16px;
+  --shadow:0 2px 8px rgba(90,62,30,.05),0 12px 28px rgba(90,62,30,.04);
 }
 body{font-size:14px;line-height:1.6;letter-spacing:.005em}
 .wrap{max-width:1400px;padding-left:28px;padding-right:28px}
-header{background:rgba(255,255,255,.96);box-shadow:0 3px 18px rgba(25,48,44,.035)}
+header{background:rgba(255,253,247,.96);box-shadow:0 3px 18px rgba(90,62,30,.05);border-bottom:1px solid var(--line)}
 .hd-top{gap:18px;padding:18px 0 12px}
 .logo{gap:12px}
-.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#167568,#2a8b79);box-shadow:0 5px 12px rgba(22,117,104,.18)}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#b0232c,#8f1d24);box-shadow:0 5px 12px rgba(176,35,44,.20)}
 .logo h1{font-size:18px;letter-spacing:.01em}
 .logo p{font-size:12px;margin-top:1px}
-.demo-tag{background:#edf6f2;color:#39745e;border-color:#d8eae1;padding:5px 10px}
-.search-box input{padding:11px 16px 11px 40px;border-radius:12px;background:#f8faf9;border-color:#e6ecea;font-size:14px}
-.search-box input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(22,117,104,.09)}
+.demo-tag{background:var(--gold-soft);color:#8a5c0e;border-color:#e8d5a8;padding:5px 10px}
+.search-box input{padding:11px 16px 11px 40px;border-radius:12px;background:#fbf8ef;border-color:#e6dcc4;font-size:14px}
+.search-box input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,35,44,.09)}
 .hd-reset{border-radius:9px;padding:8px 12px}
 .stats{gap:10px;padding:3px 0 14px}
-.stat{min-width:124px;border:0;border-radius:12px;padding:9px 13px;box-shadow:0 1px 4px rgba(27,54,49,.045);background:#f8faf9}
+.stat{min-width:124px;border:0;border-radius:12px;padding:9px 13px;box-shadow:0 1px 4px rgba(90,62,30,.05);background:#fbf8ef}
 .stat b{font-size:18px;letter-spacing:-.02em}
 nav.tabs{gap:8px}
-nav.tabs button{padding:10px 14px;color:#778582}
+nav.tabs button{padding:10px 14px;color:#8c8272}
 nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
-.demo-banner{margin-top:20px;padding:12px 16px;background:#f0f6f4;border-color:#e0ebe7;color:#4c6862;border-radius:12px;font-size:12.5px}
+.demo-banner{margin-top:20px;padding:12px 16px;background:#fbf3df;border-color:#ecdcb4;color:#7a5c1e;border-radius:12px;font-size:12.5px}
 main{padding-top:22px}
 .chips{gap:8px;margin-bottom:16px}
-.chip{border-radius:10px;padding:8px 14px;background:#fff;border-color:#e5ece9;color:#62716e}
-.chip.on{background:var(--brand-soft);border-color:#cfe5df;color:var(--brand)}
-.panel{border-color:#e7eeeb;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.chip{border-radius:10px;padding:8px 14px;background:#fffdf7;border-color:#e6dcc4;color:#7a6f5f}
+.chip.on{background:var(--brand-soft);border-color:#e3bcb8;color:var(--brand)}
+.panel{border-color:#ece2cc;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .panel-hd{padding:17px 20px;gap:12px}
 .panel-hd h2{font-size:16px;letter-spacing:.01em}
-.panel-hd .hint{font-size:12px;color:#82908d}
+.panel-hd .hint{font-size:12px;color:#94886f}
 .tree-scroll{padding:34px 22px 38px}
 .tree li{padding-left:10px;padding-right:10px}
-.tree li::before,.tree li::after,.tree ul ul::before{border-color:#d6e2de}
-.node{width:176px;border:1px solid #e3ebe8;border-radius:13px;padding:12px 13px 11px;box-shadow:0 3px 10px rgba(27,54,49,.05)}
-.node:hover{box-shadow:0 8px 20px rgba(22,117,104,.12)}
-.node.root{background:linear-gradient(150deg,#eef7f4,#fff 76%);border-color:#9bcbbd}
+.tree li::before,.tree li::after,.tree ul ul::before{border-color:#dccfae}
+.node{width:176px;border:1px solid #e6dcc4;border-radius:13px;padding:12px 13px 11px;box-shadow:0 3px 10px rgba(90,62,30,.06);background:#fffdf7}
+.node:hover{box-shadow:0 8px 20px rgba(176,35,44,.12)}
+.node.root{background:linear-gradient(150deg,#fdf1ec,#fffdf7 76%);border-color:#d9a49e}
+.node.vacancy{background:#fbf8ef}
 .node .nm{font-size:13.5px}
 .node .tt{font-size:11.5px;line-height:1.5}
-.org-note{padding:0 20px 18px;color:#82908d}
+.org-note{padding:0 20px 18px;color:#94886f}
 .filters{gap:9px;margin-bottom:16px}
-.filters select{border-radius:10px;border-color:#e1e9e6;background:#fff;font-size:13px}
+.filters select{border-radius:10px;border-color:#e6dcc4;background:#fffdf7;font-size:13px}
 .grid{gap:16px}
-.pcard{padding:18px;border-radius:15px;border-color:#e6eeeb;box-shadow:0 3px 12px rgba(27,54,49,.045)}
-.pcard:hover{box-shadow:0 10px 24px rgba(22,117,104,.10)}
+.pcard{padding:18px;border-radius:15px;border-color:#ece2cc;box-shadow:0 3px 12px rgba(90,62,30,.05);background:#fffdf7}
+.pcard:hover{box-shadow:0 10px 24px rgba(176,35,44,.10)}
 .pcard .nm{font-size:15px}
 .pcard .tt{line-height:1.55}
-.tag{background:#eef6f3;color:#39776a;border-radius:7px;padding:3px 8px}
+.tag{background:var(--brand-soft);color:#a03a35;border-radius:7px;padding:3px 8px}
+.pcard .tag.target-tag{background:var(--gold-soft);color:#8a5c0e}
 .btn{border-radius:10px}
-.btn.primary{background:var(--brand);box-shadow:0 3px 8px rgba(22,117,104,.14)}
-.btn.primary:hover{background:#105e54}
+.btn.primary{background:var(--brand);box-shadow:0 3px 8px rgba(176,35,44,.16)}
+.btn.primary:hover{background:#8f1d24}
 .upd{padding:17px 20px}
 .todo{padding:16px 20px}
-.drawer{box-shadow:-12px 0 40px rgba(25,48,44,.14)}
-.dw-hd{padding:22px 22px 16px;background:linear-gradient(150deg,#f2f8f6,#fff 80%)}
+.drawer{box-shadow:-12px 0 40px rgba(60,40,15,.16);background:#fffdf7}
+.dw-hd{padding:22px 22px 16px;background:linear-gradient(150deg,#fdf1ec,#fffdf7 80%)}
 .dw-hd .nm{font-size:21px}
 .dw-body{padding:20px 22px 32px}
 .dw-tabs{padding:0 22px}
 .dw-tabs button{padding:12px 14px}
-.blk-title{color:#526a65;margin-top:20px}
+.blk-title{color:#6b5d45;margin-top:20px}
 .kv{padding:10px 0;line-height:1.65}
-.modal{border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(15,35,32,.20)}
+.modal{border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(60,40,15,.22);background:#fffdf7}
 .modal h3{font-size:18px}
-.f-row input,.f-row select,.f-row textarea{border-color:#e1e9e6;border-radius:10px;font-size:14px}
-.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(22,117,104,.08)}
+.f-row input,.f-row select,.f-row textarea{border-color:#e6dcc4;border-radius:10px;font-size:14px;background:#fffdf7}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,35,44,.08)}
 .empty{padding:56px 20px}
+.ai-intro{border-color:#e8d5a8;background:linear-gradient(135deg,#fdf6e3,#fffdf7);color:#6b5d45}
+.ai-field label{color:#6b5d45}
+.ai-field input,.ai-field select,.ai-field textarea{border-color:#e6dcc4;background:#fffdf7}
+.ai-card{background:#fffdf7;border-color:#ece2cc}
+.ai-card .ai-summary{color:#4a3f30}
+.toast{background:#2b2118}
+.cv-doc{background:#fffdf7}
 @media(max-width:640px){
   .wrap{padding-left:16px;padding-right:16px}
   .hd-top{padding-top:13px}
@@ -367,7 +376,7 @@ main{padding-top:22px}
 .search-count{display:none}
 .hd-reset{grid-area:reset;align-self:center}
 .stats{gap:0;padding:3px 0 12px}
-.stat{min-width:0;background:transparent;box-shadow:none;border:0;border-right:1px solid #e6ece9;border-radius:0;padding:4px 20px 4px 0;margin-right:20px}
+.stat{min-width:0;background:transparent;box-shadow:none;border:0;border-right:1px solid #e6dcc4;border-radius:0;padding:4px 20px 4px 0;margin-right:20px}
 .stat:last-child{border-right:0;margin-right:0}
 .stat b{font-size:16px}
 .demo-banner{margin-top:16px;padding:10px 14px;font-size:12px;line-height:1.5}
@@ -377,15 +386,60 @@ main{padding-top:22px}
   .search-box{max-width:none}
   .demo-tag{margin-left:0}
 }
+/* SECTION: 海底捞品牌页头与定时寻访 */
+.brand-banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fffdf7,#fdf3dd);border:1px solid #e8d5a8;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.brand-banner .brand-logo{flex:none}
+.brand-banner .brand-txt{flex:1;min-width:0}
+.brand-banner .brand-txt h2{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.brand-banner .brand-txt p{font-size:12.5px;color:#7a5c1e;margin-top:3px}
+.brand-banner .brand-org{font-size:12px;color:#94886f;text-align:right;white-space:nowrap}
+.brand-banner .brand-org b{display:block;color:#8a5c0e;font-size:12.5px}
+@media(max-width:640px){.brand-banner{flex-wrap:wrap}.brand-banner .brand-org{text-align:left}}
+.sched-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px}
+.sched-item{background:#fbf8ef;border:1px solid #ece2cc;border-radius:12px;padding:12px 14px}
+.sched-item .k{font-size:12px;color:#94886f}
+.sched-item .v{font-size:15px;font-weight:700;margin-top:3px;color:var(--ink)}
+.sched-item .v.red{color:var(--brand)}
+.sched-item .v.gold{color:#8a5c0e}
+.sched-note{padding:0 16px 14px;font-size:12.5px;color:#7a6f5f;line-height:1.7}
+.alert-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.alert-item:last-child{border-bottom:none}
+.alert-item .a-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none;margin-top:6px}
+.alert-item .a-dot.gold{background:var(--gold)}
+.alert-item .a-bd{flex:1;min-width:0;font-size:13px}
+.alert-item .a-bd b{font-size:14px}
+.alert-item .a-bd .a-chg{margin-top:3px;color:#4a3f30}
+.alert-item .a-bd .a-src{margin-top:4px;font-size:12px;color:#94886f}
+.alert-item .a-bd .a-src a{color:var(--brand);overflow-wrap:anywhere}
+.alert-item .a-act{flex:none}
+.src-link{font-size:11px;color:var(--brand);text-decoration:none;border:1px solid #e3bcb8;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.src-link:hover{background:var(--brand-soft)}
+.org-alert-banner{margin:0 0 14px;background:var(--brand-soft);border:1px solid #e3bcb8;border-radius:12px;padding:10px 14px;font-size:13px;color:#8f1d24;display:none;align-items:center;gap:8px}
+.org-alert-banner.on{display:flex}
+.org-alert-banner button{margin-left:auto;font-size:12px;color:#8f1d24;border:1px solid #d9a49e;border-radius:8px;padding:4px 10px;background:#fffdf7;white-space:nowrap}
 
-:root{--bg:#f7f5f2;--card:#fff;--ink:#261e23;--sub:#695e64;--line:#e9e0de;--brand:#8d233c;--brand-soft:#f7edf0;--green:#735461;--green-soft:#f1e9ed;--gray-soft:#f5f1f2}
-.brand-image{width:90px;height:auto;flex:none}
-.demo-tag,.demo-banner,.chip.on,.tag,.ai-confidence{background:#f7edf0;color:#7c2b42;border-color:#ecdae0}
-.search-box input,.stat,.dw-hd,.node.root,.ai-intro,.ai-card{background:#fbf8f9;border-color:#e9dfe3}
-.panel,.node,.pcard,.f-row input,.f-row select,.f-row textarea{border-color:#e9e0de}
-.tree li::before,.tree li::after,.tree ul ul::before{border-color:#ddc9d2}
-.btn.primary:hover{background:#702138}
-#authGate{background:#f7f5f2!important}#authSubmit{background:#8d233c!important}
+[hidden]{display:none!important}
+a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.source-link{color:var(--brand);text-underline-offset:3px}
+.tree-scroll:focus-visible,.node:focus-visible,.pcard:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+.scope-switch{min-width:84px;text-align:center}
+.stats .stat{min-width:106px}
+.org-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.org-actions .btn{white-space:nowrap}
+.tree .node{min-height:88px}
+.extra-filters{margin-top:-5px;margin-bottom:16px}
+.extra-filters summary{width:max-content;cursor:pointer;color:var(--sub);font-size:13px}
+.extra-filters .filters{margin:8px 0 0}
+#authGate{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#authForm{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+#authForm .logo{margin-bottom:16px}
+#authForm h2{font-size:20px}
+#authForm p{font-size:13px;color:var(--sub);margin-bottom:14px}
+#authForm .f-row{margin-bottom:10px}
+#authForm .auth-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#authForm #authMessage{margin:12px 0 0;min-height:20px}
+@media(max-width:640px){.stats .stat{min-width:0}.org-actions{gap:7px}}
 </style>
 </head>
 <body>
@@ -394,7 +448,9 @@ main{padding-top:22px}
   <div class="wrap">
     <div class="hd-top">
       <div class="logo">
-        <img class="brand-image" src="haidilao-logo.png" alt="海底捞" width="90">
+        <div class="logo-mark" aria-label="海底捞">
+          <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><text x="24" y="34" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24" fill="#fffdf7">Hi</text><circle cx="34" cy="12" r="3.4" fill="#f7d774"/></svg>
+        </div>
         <div>
           <h1>营销人才 Mapping</h1>
           <p>外企龙头消费品行业 · 组织与人选情报</p>
@@ -403,25 +459,37 @@ main{padding-top:22px}
       <span class="demo-tag">HR 协作版 · 公开线索 + 人工维护</span>
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchInput" type="search" placeholder="搜索人名 / 公司 / 职位 / 技能 / 学校 / 备注…">
+        <input id="searchInput" type="search" placeholder="搜索人名 / 公司 / 职位…">
       </div>
       <span class="search-count" id="searchCount"></span>
-      <a class="hd-reset" href="./">分享看板 ↗</a>
+      <a class="hd-reset scope-switch" id="scopeSwitch" href="index.html">公开看板</a>
     </div>
     <div class="stats" id="statsBar"></div>
     <nav class="tabs" id="navTabs">
       <button data-view="org" class="on">组织架构</button>
       <button data-view="list">人选列表</button>
-      <button data-view="updates">动态记录</button>
-      <button data-view="todo">跟进待办 <span class="tab-badge" id="todoBadge" style="display:none"></span></button>
-      <button data-view="ai">AI 寻访 <span class="tab-badge" id="aiBadge" style="display:none"></span></button>
+      <button data-view="updates">动态记录 <span class="tab-badge" id="orgAlertBadge" hidden></span></button>
+      <button data-view="todo">跟进待办 <span class="tab-badge" id="todoBadge" hidden></span></button>
+      <button data-view="ai">AI 寻访 <span class="tab-badge" id="aiBadge" hidden></span></button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="brand-banner">
+    <div class="brand-logo">
+      <svg viewBox="0 0 96 96" width="64" height="64" role="img" aria-label="海底捞 logo"><rect x="4" y="4" width="88" height="88" rx="24" fill="#b0232c"/><text x="48" y="66" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#fffdf7">Hi</text><circle cx="67" cy="24" r="6.5" fill="#f7d774"/></svg>
+    </div>
+    <div class="brand-txt">
+      <h2>海底捞 · 外企消费品营销人才 Mapping 看板</h2>
+      <p>面向品牌营销负责人（CMO 级）岗位的外部人才情报 · 公开线索每日自动寻访 · 组织变动及时提醒</p>
+    </div>
+    <div class="brand-org"><b>人力资源管理中心 · 招聘管理组</b><span id="brandDate"></span></div>
+  </div>
+  <div class="org-alert-banner" id="orgAlertBanner"><span id="orgAlertText"></span><button id="orgAlertGo">查看变动提醒</button></div>
+  <div class="demo-banner" id="cloudOfflineNotice" hidden>云端数据暂时无法读取，页面会自动重试。</div>
   <div class="demo-banner">
-    <span>自动寻访结果进入「AI 寻访」待确认列表。新增或编辑人选时，请填写可核实的来源链接。</span>
+    <span>公开线索每日核查并保留来源与变更记录。联系方式、薪酬和意向由 HR 维护。公开组织关系仅供参考，请在建联前核实。</span>
   </div>
 
   <!-- SECTION: org view -->
@@ -430,26 +498,33 @@ main{padding-top:22px}
     <div class="panel">
       <div class="panel-hd">
         <h2 id="orgTitle">组织架构</h2>
-        <span class="hint">点人名看卡片 · 虚线框区分负责人未知、确认空缺与组织信息待核实 · 角标：橙=待跟进 红=冲突 灰=待核实</span>
+        <span class="hint">点人名看卡片 · 虚线框区分负责人未知、确认空缺与待核实岗位 · 灰色角标为信息待核实</span>
+        <div class="org-actions">
         <button class="btn ghost small" id="editModeBtn">编辑架构</button>
         <button class="btn ghost small" id="addTopBtn">＋ 顶层节点</button>
         <button class="btn ghost small" id="addCoBtn">＋ 公司</button>
+        </div>
       </div>
-      <div class="tree-scroll"><div class="tree" id="orgTree"></div></div>
-      <p class="org-note">汇报线为基于公开报道的示意推断，非官方架构；岗位状态可区分“负责人未知”“已确认空缺”和“组织信息待核实”，请在节点中补充来源与最近核实日期。</p>
+      <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
+      <p class="org-note" id="orgNote">汇报线为基于公开报道的示意推断，岗位状态以来源和核实结果为准。</p>
     </div>
   </section>
 
   <!-- SECTION: list view -->
   <section class="view" id="view-list">
     <div class="filters">
-      <select id="fCompany"><option value="">全部公司</option></select>
-      <select id="fStatus"><option value="">全部建联状态</option></select>
-      <select id="fPriority"><option value="">全部优先级</option><option value="A">优先级 A</option><option value="B">优先级 B</option><option value="C">优先级 C</option><option value="unrated">未评级</option></select>
-      <select id="fVerify"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option><option value="missing-source">缺来源链接</option></select>
-      <label><input type="checkbox" id="fRecent"> 近30天有动态</label>
+      <select id="fCompany" aria-label="公司"><option value="">全部公司</option></select>
+      <select id="fVerify" aria-label="核实状态"><option value="">全部核实状态</option><option value="pending">待核实</option><option value="verified">已核实</option><option value="missing-source">缺来源链接</option></select>
       <button class="btn primary small" id="addPersonBtn" style="margin-left:auto">＋ 新增人选</button>
     </div>
+    <details class="extra-filters">
+      <summary>更多筛选</summary>
+      <div class="filters">
+        <select id="fStatus"><option value="">全部建联状态</option></select>
+        <select id="fPriority"><option value="">全部优先级</option><option value="A">优先级 A</option><option value="B">优先级 B</option><option value="C">优先级 C</option><option value="unrated">未评级</option></select>
+        <label><input type="checkbox" id="fRecent"> 近30天有动态</label>
+      </div>
+    </details>
     <div class="grid" id="peopleGrid"></div>
     <div class="empty" id="listEmpty" style="display:none"><b>没有匹配的人选</b>试试调整搜索词或筛选条件，或点击「新增人选」</div>
   </section>
@@ -458,7 +533,7 @@ main{padding-top:22px}
   <section class="view" id="view-updates">
     <div class="upd-meta">
       <span class="info" id="updMeta"></span>
-      <a class="btn primary" href="./">查看架构异动与后台核查 ↗</a>
+      <button class="btn primary" id="simBtn">一键核查在库变动</button>
     </div>
     <div class="chips" id="updFilter">
       <button class="chip on" data-f="">全部</button>
@@ -483,7 +558,23 @@ main{padding-top:22px}
   <section class="view" id="view-ai">
     <div class="ai-intro">AI 仅根据公开网页生成候选线索，并附上来源。建议不会自动进入正式人选或修改组织架构；你确认后才加入 Mapping。私人联系方式、薪酬、意向和简历仍由 HR 维护。</div>
     <div class="panel">
-      <div class="panel-hd"><h2>AI 寻访</h2><span class="hint">选择 Mapping 公司并输入目标职位，AI 将整理最多 3 条公开线索</span></div>
+      <div class="panel-hd"><h2>定时寻访任务</h2><span class="hint">Supabase 云端调度 · 每 1 天自动运行一轮，不依赖任何人打开页面</span><button class="btn primary small" id="aiDailyRunBtn">立即执行一轮</button><button class="btn ghost small" id="aiSchedRefreshBtn">刷新状态</button></div>
+      <div class="sched-grid">
+        <div class="sched-item"><div class="k">运行频率</div><div class="v gold">每 1 天 · 09:00（北京时间）</div></div>
+        <div class="sched-item"><div class="k">上次自动运行</div><div class="v" id="schedLastRun">尚未运行</div></div>
+        <div class="sched-item"><div class="k">任务内容</div><div class="v">外部寻访 + 在库变动核查</div></div>
+        <div class="sched-item"><div class="k">待确认新线索</div><div class="v red" id="schedPending">—</div></div>
+      </div>
+      <p class="sched-note">每轮自动做两件事：① 按 Mapping 公司寻访外部新候选人，生成带来源链接的待确认线索；② 核查在库人选的公开任职动态，发现职位 / 汇报线 / 组织变动时生成「变动提醒」，不会自动覆盖人工维护的信息。也可随时点击下方按钮手动寻访。</p>
+      <div class="ai-actions"><span class="ai-status" id="aiDailyStatus"></span></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><h2>架构变动提醒</h2><span class="hint">在库人选的职位 / 部门 / 汇报线 / 组织公开变动，核实后处理</span><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
+      <div id="orgAlertList"></div>
+      <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>每日定时核查发现变动后会出现在这里，也可点击「一键核查在库变动」</div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-hd"><h2>手动寻访</h2><span class="hint">选择 Mapping 公司并输入目标职位，AI 将整理最多 3 条公开线索</span></div>
       <div class="ai-form">
         <div class="ai-field"><label for="aiCompany">Mapping 公司</label><select id="aiCompany"></select></div>
         <div class="ai-field"><label for="aiTitles">目标职位</label><input id="aiTitles" placeholder="例如：品牌总监、市场副总裁"></div>
@@ -760,14 +851,16 @@ main{padding-top:22px}
 </template>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="authGate" style="position:fixed;inset:0;z-index:300;background:#f5f7f6;display:flex;align-items:center;justify-content:center;padding:20px">
-  <form id="authForm" style="width:min(420px,100%);background:#fff;border:1px solid #e3ebe8;border-radius:18px;padding:28px;box-shadow:0 12px 36px rgba(27,54,49,.10)">
-    <h2 style="font-size:22px;color:#182b2a;margin-bottom:8px">登录人才 Mapping</h2>
-    <p style="color:#687876;font-size:14px;margin-bottom:20px">请输入已获授权账号的邮箱和密码。</p>
-    <input id="authEmail" type="email" required placeholder="工作邮箱" style="width:100%;height:48px;padding:0 14px;border:1px solid #dce6e2;border-radius:10px;font:inherit;margin-bottom:12px">
-    <input id="authPassword" type="password" required autocomplete="current-password" placeholder="登录密码" style="width:100%;height:48px;padding:0 14px;border:1px solid #dce6e2;border-radius:10px;font:inherit;margin-bottom:12px">
-    <button id="authSubmit" type="submit" style="width:100%;height:46px;border:0;border-radius:10px;background:#167568;color:white;font:inherit;font-weight:600;font-size:15px;cursor:pointer">登录</button>
-    <p id="authMessage" role="status" style="font-size:13px;color:#687876;margin-top:14px;min-height:20px"></p>
+<div id="authGate">
+  <form id="authForm">
+    <div class="logo"><div class="logo-mark" aria-label="海底捞">
+          <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><text x="24" y="34" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="24" fill="#fffdf7">Hi</text><circle cx="34" cy="12" r="3.4" fill="#f7d774"/></svg>
+        </div><h2>HR 维护</h2></div>
+    <p>请使用已获授权的账号登录。</p>
+    <div class="f-row"><label for="authEmail">工作邮箱</label><input id="authEmail" type="email" autocomplete="username" required></div>
+    <div class="f-row"><label for="authPassword">登录密码</label><input id="authPassword" type="password" autocomplete="current-password" required></div>
+    <div class="auth-actions"><button id="authSubmit" class="btn primary" type="submit">登录</button><a href="index.html" class="btn ghost">公开看板</a></div>
+    <p id="authMessage" role="status"></p>
   </form>
 </div>
 <script>
@@ -806,6 +899,20 @@ function U(id,date,type,field,before,after,source,confidence,by,resolved){
 var LS_KEY='tm-mapping-real-v2';
 var state={view:'org',company:'pg',query:'',fCompany:'',fStatus:'',fPriority:'',fVerify:'',fRecent:false,updFilter:'',drawerId:null,tab:'info',editMode:false,nodeEditId:null,nodeDraft:null,personEditId:null};
 var DB=null;
+var sharedActionOpened=false;
+function openSharedBoardAction(){
+  if(sharedActionOpened)return;
+  sharedActionOpened=true;
+  var params=new URLSearchParams(location.search);
+  var action=params.get('action');
+  var requestedCompany=params.get('company');
+  if(DB.companies.some(function(item){return item.id===requestedCompany;}))state.company=requestedCompany;
+  if(['org','list','updates','todo','ai'].includes(action)){state.view=action;renderAll();}
+  if(action==='edit-org')document.getElementById('editModeBtn').click();
+  if(action==='new-root')document.getElementById('addTopBtn').click();
+  if(action==='new-company')document.getElementById('addCoBtn').click();
+  if(action==='new-person')document.getElementById('addPersonBtn').click();
+}
 function loadLocal(){
   try{var raw=localStorage.getItem(LS_KEY);if(raw){var value=JSON.parse(raw);if(value&&value.people&&value.companies)return value;}}catch(e){}
   return null;
@@ -819,6 +926,10 @@ function encodeRows(db){
 function applyRemoteRows(rows){
   var companies=[],people=[];
   rows.forEach(function(row){if(row.record_type==='company')companies.push(row.payload);if(row.record_type==='person')people.push(row.payload);});
+  var preferred=['pg','unilever','loreal','nestle','coke'];
+  function rank(item){var pos=preferred.indexOf(item.id);return pos<0?preferred.length:pos;}
+  companies.sort(function(a,b){return rank(a)-rank(b)||a.name.localeCompare(b.name);});
+  people.sort(function(a,b){return String(a.id).localeCompare(String(b.id));});
   DB={companies:companies,people:people,lastRun:(loadLocal()||{}).lastRun||'2026-11-16'};
   remoteCache={};
   rows.forEach(function(row){remoteCache[row.record_id]=JSON.stringify(row.payload);});
@@ -845,7 +956,10 @@ async function initializeMappingOnce(){
   applyRemoteRows(rows);
   document.getElementById('authGate').style.display='none';
   bind();renderAll();
+  openSharedBoardAction();
+  document.getElementById('brandDate').textContent='数据截至 '+new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai'});
   mappingReady=true;
+  refreshSharedBoard();
   if(!mappingChannel){
     mappingChannel=supabaseClient.channel('mapping-records-live')
       .on('postgres_changes',{event:'*',schema:'mapping',table:'records'},function(){
@@ -934,16 +1048,22 @@ function reportsOptions(sel,companyId,excludeId,value){
 function renderStats(){
   var bar=document.getElementById('statsBar');bar.innerHTML='';
   var real=DB.people.filter(function(p){return !p.vacancy;});
-  var contacted=real.filter(function(p){return statusIdx(p.status)>=1&&p.status!=='勿扰';}).length;
   var todo=real.filter(function(p){return p.followUp;}).length;
   var week=0,cut=addDays(today(),-7);
   real.forEach(function(p){(p.updates||[]).forEach(function(u){if(u.date>=cut)week++;});});
-  var items=[{label:'在库人选',value:real.length,cls:''},{label:'已建联',value:contacted,cls:'hot'},{label:'待跟进',value:todo,cls:'warn'},{label:'近7天动态',value:week,cls:'hot'}];
+  var shared=sharedBoard;
+  var items=[
+    {label:'有来源人选',value:shared?shared.people.length:real.filter(function(p){return validSource(p.sourceUrl);}).length},
+    {label:'覆盖企业',value:DB.companies.length},
+    {label:'AI 待确认',value:shared?(shared.pendingLeads??shared.leads.length):'—',cls:'warn'},
+    {label:'近7天动态',value:shared?(shared.weeklyAlerts??shared.alerts.length):week,cls:'hot'}
+  ];
   items.forEach(function(it){var el=cloneTpl('t-stat');if(it.cls)el.classList.add(it.cls);fill(el,it);bar.appendChild(el);});
   var badge=document.getElementById('todoBadge');
-  if(todo>0){badge.style.display='';badge.textContent=todo;}else{badge.style.display='none';}
+  badge.hidden=!todo;badge.textContent=todo;
 }
 function renderNav(){
+  updateScopeLink();
   document.querySelectorAll('#navTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.view===state.view);});
   document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='view-'+state.view);});
 }
@@ -992,9 +1112,10 @@ function buildNode(p){
 }
 function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(s==='owner_unknown'?'负责人未知':'组织信息待核实');}
 function renderOrg(){
-  renderCompanyChips();
   var co=null;DB.companies.forEach(function(c){if(c.id===state.company)co=c;});
   if(!co&&DB.companies.length){state.company=DB.companies[0].id;co=DB.companies[0];}
+  renderCompanyChips();
+  updateScopeLink();
   document.getElementById('orgTitle').textContent=co?(co.name+(co.en?' '+co.en:'')+' · 营销条线组织架构'):'组织架构';
   var em=document.getElementById('editModeBtn');
   em.textContent=state.editMode?'退出编辑':'编辑架构';
@@ -1034,7 +1155,7 @@ function renderOrg(){
 function renderListFilters(){
   var fc=document.getElementById('fCompany');fc.innerHTML='';
   var all=document.createElement('option');all.value='';all.textContent='全部公司';fc.appendChild(all);
-  DB.companies.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=c.name;fc.appendChild(o);});
+  DB.companies.forEach(function(c){var o=document.createElement('option');o.value=c.id;o.textContent=[c.name,c.en].filter(Boolean).join(' ');fc.appendChild(o);});
   fc.value=state.fCompany;
   var fs=document.getElementById('fStatus');
   if(fs.options.length<=1){STATUS.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;fs.appendChild(o);});}
@@ -1119,7 +1240,7 @@ function buildUpdItem(p,u,showWho){
   return el;
 }
 function renderUpdates(){
-  document.getElementById('updMeta').textContent='人选更新记录 · 后台架构异动和自动核查进度可在分享看板查看。';
+  document.getElementById('updMeta').textContent=sharedRunNote||'北京时间每日 09:00 自动寻访';
   var list=document.getElementById('updList');list.innerHTML='';
   var arr=allUpdates().filter(function(x){return !state.updFilter||x.u.type===state.updFilter;});
   arr.forEach(function(x){list.appendChild(buildUpdItem(x.p,x.u,true));});
@@ -1185,7 +1306,7 @@ async function renderAiQueue(){
       var message=document.createElement('p');message.className='mini';message.textContent='部分寻访线索暂未能同步。';box.appendChild(message);
     }
     document.getElementById('aiQueueEmpty').style.display=rows.length?'none':'';
-    var badge=document.getElementById('aiBadge');badge.style.display=rows.length?'':'none';badge.textContent=rows.length;
+    var badge=document.getElementById('aiBadge');badge.hidden=!rows.length;badge.textContent=rows.length;
     rows.forEach(function(item){
       var evidence=Array.isArray(item.evidence)?item.evidence:[];
       var links=evidence.map(function(ev){var url=String(ev.url||'');if(!validSource(url))return '';return '<a href="'+htmlEscape(url)+'" target="_blank" rel="noopener">'+htmlEscape(ev.title||url)+(ev.published_at?' · '+htmlEscape(ev.published_at):'')+'</a>';}).filter(Boolean).join('');
@@ -1204,7 +1325,7 @@ async function renderAiQueue(){
     console.error('读取AI待确认列表失败',e);box.innerHTML='';
     var msg=document.createElement('div');msg.className='empty';msg.innerHTML='<b>待确认列表暂不可用</b>'+htmlEscape(e.message||'请确认已执行 AI 建议表的数据库设置。');box.appendChild(msg);
     document.getElementById('aiQueueEmpty').style.display='none';
-    document.getElementById('aiBadge').style.display='none';
+    document.getElementById('aiBadge').hidden=true;
   }
 }
 async function runAiDiscovery(){
@@ -1628,6 +1749,114 @@ function setDnd(){
   }
   toast('已标记勿扰，并清除跟进计划');
 }
+/* Public summary and scheduled runs shown in the authenticated dashboard. */
+var sharedBoard=null;
+var sharedLoadPending=false;
+var sharedRunStarting=false;
+var activeSharedRun='';
+var sharedRunNote='';
+var sharedRunResult='';
+var sharedRunPoll=0;
+var sharedHeaders={apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'};
+
+function updateScopeLink(){
+  document.getElementById('scopeSwitch').href='index.html?'+new URLSearchParams({view:state.view,company:state.company});
+}
+function refreshSharedTasksUI(message,busy){
+  sharedRunNote=message;
+  ['simBtn','aiDailyRunBtn','orgAlertRefreshBtn'].forEach(function(id){document.getElementById(id).disabled=busy;});
+  document.getElementById('aiDailyStatus').textContent=message;
+  document.getElementById('updMeta').textContent=message;
+}
+function sharedDate(value){
+  return value?new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'';
+}
+function renderSharedTasks(){
+  if(!sharedBoard)return;
+  var last=sharedBoard.jobs.find(function(job){return job.kind==='discovery';});
+  document.getElementById('schedLastRun').textContent=sharedDate(last?.started_at)||'尚未运行';
+  document.getElementById('schedPending').textContent=(sharedBoard.pendingLeads??sharedBoard.leads.length)+' 条';
+  var box=document.getElementById('orgAlertList');
+  box.replaceChildren();
+  var unreadThrough=0;
+  try{unreadThrough=Number(localStorage.getItem('hdl_mapping_seen')||0);}catch(e){}
+  if(state.view==='updates'||state.view==='ai'){
+    unreadThrough=Math.max(unreadThrough,...sharedBoard.alerts.map(function(item){return Number(item.id);}));
+    try{localStorage.setItem('hdl_mapping_seen',String(unreadThrough));}catch(e){}
+  }
+  var unread=sharedBoard.alerts.filter(function(item){return Number(item.id)>unreadThrough;}).length;
+  document.getElementById('orgAlertBanner').classList.toggle('on',unread>0);
+  document.getElementById('orgAlertText').textContent=unread?'架构变动提醒：有 '+unread+' 条新动态':'';
+  var badge=document.getElementById('orgAlertBadge');
+  badge.hidden=!unread;badge.textContent=unread;
+  document.getElementById('orgAlertEmpty').hidden=Boolean(sharedBoard.alerts.length);
+  sharedBoard.alerts.slice(0,12).forEach(function(alert){
+    var row=cloneTpl('t-upd');
+    fill(row,{who:alert.person_name,type:alert.kind==='record'?'人工编辑':'待核实冲突',date:sharedDate(alert.created_at),after:alert.detail});
+    row.querySelector('.arr').hidden=true;
+    var who=row.querySelector('[data-f="who"]');
+    var match=DB.people.find(function(item){return item.name===alert.person_name&&item.company===alert.company_id;});
+    if(match)who.onclick=function(){openDrawer(match.id,'info');};
+    else who.disabled=true;
+    if(validSource(alert.source_url)){
+      var link=document.createElement('a');
+      link.href=alert.source_url;link.target='_blank';link.rel='noopener noreferrer';
+      link.textContent='查看来源 ↗';link.className='source-link';
+      row.querySelector('[data-f="src"]').append(link);
+    }
+    box.append(row);
+  });
+}
+async function refreshSharedBoard(){
+  if(!mappingReady||sharedLoadPending)return;
+  sharedLoadPending=true;
+  try{
+    var response=await fetch(SUPABASE_URL+'/rest/v1/rpc/hdl_mapping_public_board',{
+      method:'POST',headers:sharedHeaders,body:'{}',signal:AbortSignal.timeout(12000)
+    });
+    if(!response.ok)throw new Error('后台暂不可用');
+    var data=await response.json();
+    if(!['people','leads','alerts','jobs'].every(function(key){return Array.isArray(data[key]);}))throw new Error('后台数据格式无效');
+    sharedBoard=data;
+    var current=data.jobs.find(function(job){return job.id===activeSharedRun;});
+    if(current&&current.status!=='running'){
+      sharedRunResult=current.status==='failed'?'后台核查失败，请查看函数日志':
+        (current.status==='partial'?'本轮部分完成':'本轮已完成')+' · 新线索 '+current.leads+' · 新异动 '+current.alerts;
+      activeSharedRun='';
+    }
+    var busy=sharedRunStarting||Boolean(activeSharedRun)||data.jobs.some(function(job){return job.status==='running';});
+    refreshSharedTasksUI(busy?'后台正在寻访或核查…':sharedRunResult||'北京时间每日 09:00 自动寻访',busy);
+    renderStats();
+    renderSharedTasks();
+  }catch(e){
+    refreshSharedTasksUI('后台暂未连接，页面会自动重试。',true);
+  }finally{
+    sharedLoadPending=false;
+    clearTimeout(sharedRunPoll);
+    if(mappingReady)sharedRunPoll=setTimeout(refreshSharedBoard,activeSharedRun?6000:30000);
+  }
+}
+async function runSharedRound(){
+  if(sharedRunStarting||activeSharedRun)return;
+  sharedRunStarting=true;
+  refreshSharedTasksUI('正在启动寻访…',true);
+  try{
+    var response=await fetch(SUPABASE_URL+'/functions/v1/mapping-watch',{
+      method:'POST',headers:sharedHeaders,body:'{}',signal:AbortSignal.timeout(15000)
+    });
+    var result=await response.json();
+    if(!response.ok)throw new Error(result.error||'无法启动后台任务');
+    if(result.state==='cooldown')sharedRunResult='下次可手动启动 '+sharedDate(result.retryAt);
+    else if(result.id)activeSharedRun=result.id;
+    else throw new Error('后台未返回任务编号');
+  }catch(e){sharedRunResult=e.message;}
+  finally{
+    sharedRunStarting=false;
+    refreshSharedTasksUI(activeSharedRun?'后台正在寻访或核查…':sharedRunResult,Boolean(activeSharedRun));
+    if(activeSharedRun)refreshSharedBoard();
+  }
+}
+
 /* SECTION: global render & events */
 function renderAll(){
   renderStats();renderNav();
@@ -1635,11 +1864,15 @@ function renderAll(){
   if(state.view==='list')renderList();
   if(state.view==='updates')renderUpdates();
   if(state.view==='todo')renderTodo();
-  if(state.view==='ai'){bindAiQueue();renderAiQueue();}
+  if(state.view==='ai'){bindAiQueue();renderAiQueue();renderSharedTasks();}
 }
 function bind(){
   if(mappingUiBound)return;
   mappingUiBound=true;
+  ['simBtn','aiDailyRunBtn','orgAlertRefreshBtn'].forEach(function(id){document.getElementById(id).onclick=runSharedRound;});
+  document.getElementById('orgAlertGo').onclick=function(){state.view='ai';renderAll();};
+  document.getElementById('aiSchedRefreshBtn').onclick=refreshSharedBoard;
+  refreshSharedTasksUI('正在连接后台…',true);
   document.querySelectorAll('#navTabs button').forEach(function(b){
     b.addEventListener('click',function(){state.view=b.dataset.view;renderAll();});
   });

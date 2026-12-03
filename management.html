@@ -1825,7 +1825,7 @@ async function refreshSharedBoard(){
       activeSharedRun='';
     }
     var busy=sharedRunStarting||Boolean(activeSharedRun)||data.jobs.some(function(job){return job.status==='running';});
-    refreshSharedTasksUI(busy?'后台正在寻访或核查…':sharedRunResult||'北京时间每日 09:00 自动寻访',busy);
+    refreshSharedTasksUI(sharedRunStarting?'正在确认后台是否已启动…':busy?'后台正在寻访或核查…':sharedRunResult||'北京时间每日 09:00 自动寻访',busy);
     renderStats();
     renderSharedTasks();
   }catch(e){
@@ -1836,16 +1836,52 @@ async function refreshSharedBoard(){
     if(mappingReady)sharedRunPoll=setTimeout(refreshSharedBoard,activeSharedRun?6000:30000);
   }
 }
+async function confirmMappingRefresh(projectUrl, headers) {
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const isNetworkDelay = (error) => ["TimeoutError", "AbortError", "TypeError"].includes(error.name);
+  async function rpc(name, body) {
+    const response = await fetch(projectUrl + "/rest/v1/rpc/" + name, {
+      method: "POST", headers, body: JSON.stringify(body), signal: AbortSignal.timeout(12000),
+    });
+    if (response.status === 404) throw new Error("请先在 Supabase 执行超时修复 SQL，再刷新页面。");
+    if (!response.ok) throw new Error("暂时无法读取后台任务状态，请稍后重试。");
+    return await response.json();
+  }
+  let result;
+  try {
+    result = await rpc("hdl_mapping_enqueue_refresh", {});
+  } catch (error) {
+    if (!isNetworkDelay(error)) throw error;
+    await wait(1000);
+    try {
+      result = await rpc("hdl_mapping_enqueue_refresh", {});
+    } catch (retry) {
+      if (!isNetworkDelay(retry)) throw retry;
+      throw new Error("暂时无法确认后台是否收到请求。请先刷新状态，再决定是否重新启动。");
+    }
+  }
+  if (result.state !== "queued") return result;
+  const requestId = result.id;
+  const deadline = Date.now() + 68000;
+  while (Date.now() < deadline) {
+    await wait(2000);
+    try {
+      result = await rpc("hdl_mapping_refresh_status", { dispatch_id: requestId });
+      if (result.state !== "queued") return result;
+    } catch (error) {
+      if (!isNetworkDelay(error)) throw error;
+    }
+  }
+  throw new Error("暂未收到后台启动回执。请先刷新状态，再决定是否重新启动。");
+}
+
 async function runSharedRound(){
   if(sharedRunStarting||activeSharedRun)return;
   sharedRunStarting=true;
-  refreshSharedTasksUI('正在启动寻访…',true);
+  refreshSharedTasksUI('正在向后台提交寻访任务…',true);
   try{
-    var response=await fetch(SUPABASE_URL+'/functions/v1/mapping-watch',{
-      method:'POST',headers:sharedHeaders,body:'{}',signal:AbortSignal.timeout(15000)
-    });
-    var result=await response.json();
-    if(!response.ok)throw new Error(result.error||'无法启动后台任务');
+    var result=await confirmMappingRefresh(SUPABASE_URL,sharedHeaders);
+    if(result.state==='failed')throw new Error(result.message||'无法启动后台任务');
     if(result.state==='cooldown')sharedRunResult='下次可手动启动 '+sharedDate(result.retryAt);
     else if(result.id)activeSharedRun=result.id;
     else throw new Error('后台未返回任务编号');
@@ -1853,7 +1889,7 @@ async function runSharedRound(){
   finally{
     sharedRunStarting=false;
     refreshSharedTasksUI(activeSharedRun?'后台正在寻访或核查…':sharedRunResult,Boolean(activeSharedRun));
-    if(activeSharedRun)refreshSharedBoard();
+    refreshSharedBoard();
   }
 }
 

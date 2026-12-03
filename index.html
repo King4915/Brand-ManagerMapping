@@ -11,7 +11,7 @@
 :root{
   --bg:#f4f6fb; --card:#ffffff; --ink:#1e2433; --sub:#6b7280; --line:#e5e9f2;
   --brand:#4f46e5; --brand-soft:#eef2ff; --amber:#d97706; --amber-soft:#fef3c7;
-  --red:#dc2626; --red-soft:#fee2e2; --green:#059669; --green-soft:#d1fae5;
+  --red:#875044; --red-soft:#f0e7e5; --green:#059669; --green-soft:#d1fae5;
   --blue:#2563eb; --blue-soft:#dbeafe; --purple:#7c3aed; --purple-soft:#ede9fe;
   --gray:#9ca3af; --gray-soft:#f3f4f6; --radius:14px;
   --shadow:0 1px 3px rgba(16,24,40,.07),0 4px 14px rgba(16,24,40,.05);
@@ -118,7 +118,7 @@ main{padding:16px 0 60px}
 .tag{font-size:11px;background:var(--brand-soft);color:var(--brand);padding:2px 8px;border-radius:6px}
 .pcard .tag.priority-tag{background:#fff2da;color:#9a6410;font-weight:700}
 .pcard .tag.target-tag{background:#eaf2ff;color:#315d9a}
-.pcard .tag.verify-tag{background:#fff1f0;color:#b5473c}
+.pcard .tag.verify-tag{background:#f1ede7;color:#775937}
 .pcard .r2{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .mini{font-size:11px;color:var(--sub)}
 .mini.fu{color:var(--amber);font-weight:600}
@@ -203,7 +203,7 @@ main{padding:16px 0 60px}
 .dw-hd select{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;background:#fff;min-height:36px}
 .dw-banner{margin:10px 18px 0;border-radius:10px;padding:9px 12px;font-size:12.5px;display:none}
 .dw-banner.warn{display:block;background:var(--amber-soft);color:#92400e;border:1px solid #fde68a}
-.dw-banner.conflict{display:block;background:var(--red-soft);color:#991b1b;border:1px solid #fecaca}
+.dw-banner.conflict{display:block;background:var(--red-soft);color:#991b1b;border:1px solid #d6c1bd}
 .dw-banner.verify{display:block;background:var(--gray-soft);color:#374151;border:1px dashed #9ca3af}
 .dw-tabs{display:flex;border-bottom:1px solid var(--line);padding:0 18px;overflow-x:auto}
 .dw-tabs button{padding:11px 13px;font-size:13.5px;color:var(--sub);border-bottom:2.5px solid transparent;white-space:nowrap;min-height:44px}
@@ -278,84 +278,84 @@ main{padding:16px 0 60px}
 }
 /* SECTION: visual refinement — 海底捞暖调米黄 × 中国红 × 琥珀金 */
 :root{
-  --bg:#faf6eb;--card:#fffdf7;--ink:#2b2118;--sub:#7a6f5f;--line:#eadfc8;
-  --brand:#b0232c;--brand-soft:#f9e9e7;--amber:#a86618;--amber-soft:#fdf3dd;
-  --red:#b0232c;--red-soft:#f9e9e7;--green:#2e7d5b;--green-soft:#e9f3ec;
-  --blue:#9a6410;--blue-soft:#f7ecd8;--purple:#7659a3;--purple-soft:#f1edf8;
-  --gray:#8c8272;--gray-soft:#f3eee1;--gold:#b8860b;--gold-soft:#f7ecd8;--radius:16px;
-  --shadow:0 2px 8px rgba(90,62,30,.05),0 12px 28px rgba(90,62,30,.04);
+  --bg:#f3f5f8;--card:#ffffff;--ink:#202936;--sub:#525f70;--line:#dfe5eb;
+  --brand:#233b57;--brand-soft:#eaf0f6;--amber:#775937;--amber-soft:#eef2f6;
+  --red:#233b57;--red-soft:#eaf0f6;--green:#2e7d5b;--green-soft:#e9f3ec;
+  --blue:#9a6410;--blue-soft:#eef2f6;--purple:#7659a3;--purple-soft:#f1edf8;
+  --gray:#8c8272;--gray-soft:#f3eee1;--gold:#b8860b;--gold-soft:#eef2f6;--radius:16px;
+  --shadow:0 2px 8px rgba(31,49,70,.05),0 12px 28px rgba(31,49,70,.04);
 }
 body{font-size:14px;line-height:1.6;letter-spacing:.005em}
 .wrap{max-width:1400px;padding-left:28px;padding-right:28px}
-header{background:rgba(255,253,247,.96);box-shadow:0 3px 18px rgba(90,62,30,.05);border-bottom:1px solid var(--line)}
+header{background:rgba(255,253,247,.96);box-shadow:0 3px 18px rgba(31,49,70,.05);border-bottom:1px solid var(--line)}
 .hd-top{gap:18px;padding:18px 0 12px}
 .logo{gap:12px}
-.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#b0232c,#8f1d24);box-shadow:0 5px 12px rgba(176,35,44,.20)}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#233b57,#253c55);box-shadow:0 5px 12px rgba(35,59,87,.20)}
 .logo h1{font-size:18px;letter-spacing:.01em}
 .logo p{font-size:12px;margin-top:1px}
-.demo-tag{background:var(--gold-soft);color:#8a5c0e;border-color:#e8d5a8;padding:5px 10px}
-.search-box input{padding:11px 16px 11px 40px;border-radius:12px;background:#fbf8ef;border-color:#e6dcc4;font-size:14px}
-.search-box input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,35,44,.09)}
+.demo-tag{background:var(--gold-soft);color:#536981;border-color:#d7e1ec;padding:5px 10px}
+.search-box input{padding:11px 16px 11px 40px;border-radius:12px;background:#f4f6f9;border-color:#dfe5eb;font-size:14px}
+.search-box input:focus{background:#fff;border-color:var(--brand);box-shadow:0 0 0 3px rgba(35,59,87,.09)}
 .hd-reset{border-radius:9px;padding:8px 12px}
 .stats{gap:10px;padding:3px 0 14px}
-.stat{min-width:124px;border:0;border-radius:12px;padding:9px 13px;box-shadow:0 1px 4px rgba(90,62,30,.05);background:#fbf8ef}
+.stat{min-width:124px;border:0;border-radius:12px;padding:9px 13px;box-shadow:0 1px 4px rgba(31,49,70,.05);background:#f4f6f9}
 .stat b{font-size:18px;letter-spacing:-.02em}
 nav.tabs{gap:8px}
 nav.tabs button{padding:10px 14px;color:#8c8272}
 nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
-.demo-banner{margin-top:20px;padding:12px 16px;background:#fbf3df;border-color:#ecdcb4;color:#7a5c1e;border-radius:12px;font-size:12.5px}
+.demo-banner{margin-top:20px;padding:12px 16px;background:#fbf3df;border-color:#ecdcb4;color:#526274;border-radius:12px;font-size:12.5px}
 main{padding-top:22px}
 .chips{gap:8px;margin-bottom:16px}
-.chip{border-radius:10px;padding:8px 14px;background:#fffdf7;border-color:#e6dcc4;color:#7a6f5f}
-.chip.on{background:var(--brand-soft);border-color:#e3bcb8;color:var(--brand)}
-.panel{border-color:#ece2cc;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.chip{border-radius:10px;padding:8px 14px;background:#ffffff;border-color:#dfe5eb;color:#525f70}
+.chip.on{background:var(--brand-soft);border-color:#b9cadb;color:var(--brand)}
+.panel{border-color:#dfe5eb;border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .panel-hd{padding:17px 20px;gap:12px}
 .panel-hd h2{font-size:16px;letter-spacing:.01em}
-.panel-hd .hint{font-size:12px;color:#94886f}
+.panel-hd .hint{font-size:12px;color:#5d6b7d}
 .tree-scroll{padding:34px 22px 38px}
 .tree li{padding-left:10px;padding-right:10px}
 .tree li::before,.tree li::after,.tree ul ul::before{border-color:#dccfae}
-.node{width:176px;border:1px solid #e6dcc4;border-radius:13px;padding:12px 13px 11px;box-shadow:0 3px 10px rgba(90,62,30,.06);background:#fffdf7}
-.node:hover{box-shadow:0 8px 20px rgba(176,35,44,.12)}
-.node.root{background:linear-gradient(150deg,#fdf1ec,#fffdf7 76%);border-color:#d9a49e}
-.node.vacancy{background:#fbf8ef}
+.node{width:176px;border:1px solid #dfe5eb;border-radius:13px;padding:12px 13px 11px;box-shadow:0 3px 10px rgba(31,49,70,.06);background:#ffffff}
+.node:hover{box-shadow:0 8px 20px rgba(35,59,87,.12)}
+.node.root{background:linear-gradient(150deg,#e9eff5,#ffffff 76%);border-color:#b2c4d7}
+.node.vacancy{background:#f4f6f9}
 .node .nm{font-size:13.5px}
 .node .tt{font-size:11.5px;line-height:1.5}
-.org-note{padding:0 20px 18px;color:#94886f}
+.org-note{padding:0 20px 18px;color:#5d6b7d}
 .filters{gap:9px;margin-bottom:16px}
-.filters select{border-radius:10px;border-color:#e6dcc4;background:#fffdf7;font-size:13px}
+.filters select{border-radius:10px;border-color:#dfe5eb;background:#ffffff;font-size:13px}
 .grid{gap:16px}
-.pcard{padding:18px;border-radius:15px;border-color:#ece2cc;box-shadow:0 3px 12px rgba(90,62,30,.05);background:#fffdf7}
-.pcard:hover{box-shadow:0 10px 24px rgba(176,35,44,.10)}
+.pcard{padding:18px;border-radius:15px;border-color:#dfe5eb;box-shadow:0 3px 12px rgba(31,49,70,.05);background:#ffffff}
+.pcard:hover{box-shadow:0 10px 24px rgba(35,59,87,.10)}
 .pcard .nm{font-size:15px}
 .pcard .tt{line-height:1.55}
-.tag{background:var(--brand-soft);color:#a03a35;border-radius:7px;padding:3px 8px}
-.pcard .tag.target-tag{background:var(--gold-soft);color:#8a5c0e}
+.tag{background:var(--brand-soft);color:#2c4a66;border-radius:7px;padding:3px 8px}
+.pcard .tag.target-tag{background:var(--gold-soft);color:#536981}
 .btn{border-radius:10px}
-.btn.primary{background:var(--brand);box-shadow:0 3px 8px rgba(176,35,44,.16)}
-.btn.primary:hover{background:#8f1d24}
+.btn.primary{background:var(--brand);box-shadow:0 3px 8px rgba(35,59,87,.16)}
+.btn.primary:hover{background:#253c55}
 .upd{padding:17px 20px}
 .todo{padding:16px 20px}
-.drawer{box-shadow:-12px 0 40px rgba(60,40,15,.16);background:#fffdf7}
-.dw-hd{padding:22px 22px 16px;background:linear-gradient(150deg,#fdf1ec,#fffdf7 80%)}
+.drawer{box-shadow:-12px 0 40px rgba(60,40,15,.16);background:#ffffff}
+.dw-hd{padding:22px 22px 16px;background:linear-gradient(150deg,#e9eff5,#ffffff 80%)}
 .dw-hd .nm{font-size:21px}
 .dw-body{padding:20px 22px 32px}
 .dw-tabs{padding:0 22px}
 .dw-tabs button{padding:12px 14px}
 .blk-title{color:#6b5d45;margin-top:20px}
 .kv{padding:10px 0;line-height:1.65}
-.modal{border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(60,40,15,.22);background:#fffdf7}
+.modal{border-radius:18px;padding:24px;box-shadow:0 20px 60px rgba(60,40,15,.22);background:#ffffff}
 .modal h3{font-size:18px}
-.f-row input,.f-row select,.f-row textarea{border-color:#e6dcc4;border-radius:10px;font-size:14px;background:#fffdf7}
-.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(176,35,44,.08)}
+.f-row input,.f-row select,.f-row textarea{border-color:#dfe5eb;border-radius:10px;font-size:14px;background:#ffffff}
+.f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(35,59,87,.08)}
 .empty{padding:56px 20px}
-.ai-intro{border-color:#e8d5a8;background:linear-gradient(135deg,#fdf6e3,#fffdf7);color:#6b5d45}
+.ai-intro{border-color:#d7e1ec;background:linear-gradient(135deg,#fdf6e3,#ffffff);color:#6b5d45}
 .ai-field label{color:#6b5d45}
-.ai-field input,.ai-field select,.ai-field textarea{border-color:#e6dcc4;background:#fffdf7}
-.ai-card{background:#fffdf7;border-color:#ece2cc}
+.ai-field input,.ai-field select,.ai-field textarea{border-color:#dfe5eb;background:#ffffff}
+.ai-card{background:#ffffff;border-color:#dfe5eb}
 .ai-card .ai-summary{color:#4a3f30}
-.toast{background:#2b2118}
-.cv-doc{background:#fffdf7}
+.toast{background:#202936}
+.cv-doc{background:#ffffff}
 @media(max-width:640px){
   .wrap{padding-left:16px;padding-right:16px}
   .hd-top{padding-top:13px}
@@ -376,7 +376,7 @@ main{padding-top:22px}
 .search-count{display:none}
 .hd-reset{grid-area:reset;align-self:center}
 .stats{gap:0;padding:3px 0 12px}
-.stat{min-width:0;background:transparent;box-shadow:none;border:0;border-right:1px solid #e6dcc4;border-radius:0;padding:4px 20px 4px 0;margin-right:20px}
+.stat{min-width:0;background:transparent;box-shadow:none;border:0;border-right:1px solid #dfe5eb;border-radius:0;padding:4px 20px 4px 0;margin-right:20px}
 .stat:last-child{border-right:0;margin-right:0}
 .stat b{font-size:16px}
 .demo-banner{margin-top:16px;padding:10px 14px;font-size:12px;line-height:1.5}
@@ -387,21 +387,21 @@ main{padding-top:22px}
   .demo-tag{margin-left:0}
 }
 /* SECTION: 海底捞品牌页头与定时寻访 */
-.brand-banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#fffdf7,#fdf3dd);border:1px solid #e8d5a8;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.brand-banner{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#ffffff,#eef2f6);border:1px solid #d7e1ec;border-radius:16px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
 .brand-banner .brand-logo{flex:none}
 .brand-banner .brand-txt{flex:1;min-width:0}
 .brand-banner .brand-txt h2{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:.01em}
-.brand-banner .brand-txt p{font-size:12.5px;color:#7a5c1e;margin-top:3px}
-.brand-banner .brand-org{font-size:12px;color:#94886f;text-align:right;white-space:nowrap}
-.brand-banner .brand-org b{display:block;color:#8a5c0e;font-size:12.5px}
+.brand-banner .brand-txt p{font-size:12.5px;color:#526274;margin-top:3px}
+.brand-banner .brand-org{font-size:12px;color:#5d6b7d;text-align:right;white-space:nowrap}
+.brand-banner .brand-org b{display:block;color:#536981;font-size:12.5px}
 @media(max-width:640px){.brand-banner{flex-wrap:wrap}.brand-banner .brand-org{text-align:left}}
 .sched-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px}
-.sched-item{background:#fbf8ef;border:1px solid #ece2cc;border-radius:12px;padding:12px 14px}
-.sched-item .k{font-size:12px;color:#94886f}
+.sched-item{background:#f4f6f9;border:1px solid #dfe5eb;border-radius:12px;padding:12px 14px}
+.sched-item .k{font-size:12px;color:#5d6b7d}
 .sched-item .v{font-size:15px;font-weight:700;margin-top:3px;color:var(--ink)}
 .sched-item .v.red{color:var(--brand)}
-.sched-item .v.gold{color:#8a5c0e}
-.sched-note{padding:0 16px 14px;font-size:12.5px;color:#7a6f5f;line-height:1.7}
+.sched-item .v.gold{color:#536981}
+.sched-note{padding:0 16px 14px;font-size:12.5px;color:#525f70;line-height:1.7}
 .alert-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
 .alert-item:last-child{border-bottom:none}
 .alert-item .a-dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:none;margin-top:6px}
@@ -409,14 +409,14 @@ main{padding-top:22px}
 .alert-item .a-bd{flex:1;min-width:0;font-size:13px}
 .alert-item .a-bd b{font-size:14px}
 .alert-item .a-bd .a-chg{margin-top:3px;color:#4a3f30}
-.alert-item .a-bd .a-src{margin-top:4px;font-size:12px;color:#94886f}
+.alert-item .a-bd .a-src{margin-top:4px;font-size:12px;color:#5d6b7d}
 .alert-item .a-bd .a-src a{color:var(--brand);overflow-wrap:anywhere}
 .alert-item .a-act{flex:none}
-.src-link{font-size:11px;color:var(--brand);text-decoration:none;border:1px solid #e3bcb8;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.src-link{font-size:11px;color:var(--brand);text-decoration:none;border:1px solid #b9cadb;border-radius:6px;padding:1px 7px;white-space:nowrap}
 .src-link:hover{background:var(--brand-soft)}
-.org-alert-banner{margin:0 0 14px;background:var(--brand-soft);border:1px solid #e3bcb8;border-radius:12px;padding:10px 14px;font-size:13px;color:#8f1d24;display:none;align-items:center;gap:8px}
+.org-alert-banner{margin:0 0 14px;background:var(--brand-soft);border:1px solid #b9cadb;border-radius:12px;padding:10px 14px;font-size:13px;color:#253c55;display:none;align-items:center;gap:8px}
 .org-alert-banner.on{display:flex}
-.org-alert-banner button{margin-left:auto;font-size:12px;color:#8f1d24;border:1px solid #d9a49e;border-radius:8px;padding:4px 10px;background:#fffdf7;white-space:nowrap}
+.org-alert-banner button{margin-left:auto;font-size:12px;color:#253c55;border:1px solid #b2c4d7;border-radius:8px;padding:4px 10px;background:#ffffff;white-space:nowrap}
 
 [hidden]{display:none!important}
 a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -431,7 +431,7 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
 .extra-filters{margin-top:-5px;margin-bottom:16px}
 .extra-filters summary{width:max-content;cursor:pointer;color:var(--sub);font-size:13px}
 .extra-filters .filters{margin:8px 0 0}
-#authGate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 10%,#fffaf0 0%,var(--bg) 66%)}
+#authGate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 10%,#f8f9fb 0%,var(--bg) 66%)}
 #authForm{width:min(100%,410px);padding:38px 34px 31px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 64px rgba(92,53,40,.10);text-align:center}
 #authForm .login-logo{display:block;width:150px;height:auto;margin:0 auto 25px}
 #authForm h1{font-size:23px;font-weight:750;letter-spacing:.02em;margin-bottom:25px}
@@ -444,35 +444,35 @@ a.btn,a.hd-reset{display:inline-flex;align-items:center;justify-content:center;t
 @media(max-width:480px){#authGate{padding:18px}#authForm{padding:29px 23px 25px}#authForm .login-logo{width:128px}}
 /* Unified workspace theme */
 :root{
-  --bg:#f7f5f3;--card:#fff;--ink:#292326;--sub:#5f5558;--line:#e9e1e2;
-  --brand:#ac1830;--brand-soft:#faedf0;--amber:#805326;--amber-soft:#f7efe7;
-  --red:#ac1830;--red-soft:#faedf0;--green:#38645a;--green-soft:#edf2ef;
-  --blue:#5b506a;--blue-soft:#f1eef4;--gray:#686168;--gray-soft:#f3eff0;
+  --bg:#f3f5f8;--card:#fff;--ink:#202936;--sub:#525f70;--line:#dfe5eb;
+  --brand:#233b57;--brand-soft:#e9eff5;--amber:#775937;--amber-soft:#f4eee4;
+  --red:#233b57;--red-soft:#e9eff5;--green:#38645a;--green-soft:#edf2ef;
+  --blue:#5b506a;--blue-soft:#f1eef4;--gray:#686168;--gray-soft:#edf1f5;
   --gold:#784c32;--gold-soft:#f6efe9;--shadow:0 2px 6px rgba(46,29,35,.035),0 12px 30px rgba(46,29,35,.045)
 }
 header{background:#fff;box-shadow:none}
 .hd-top{grid-template-columns:minmax(220px,1fr) minmax(255px,520px) auto;grid-template-areas:"logo search reset";padding:12px 0 8px;column-gap:18px}
 .logo h1{font-size:17px;letter-spacing:.01em}
-.logo-mark{background:#ac1830;box-shadow:none;width:36px;height:36px;border-radius:9px}
-.search-box input{height:41px;background:#f8f6f6;border-color:var(--line)}
+.logo-mark{background:#233b57;box-shadow:none;width:36px;height:36px;border-radius:9px}
+.search-box input{height:41px;background:#f4f6f9;border-color:var(--line)}
 .hd-reset{border-color:var(--line);background:#fff;padding:7px 11px}
 nav.tabs{gap:13px}
-nav.tabs button{color:#5f5558;min-height:40px;padding:9px 12px}
+nav.tabs button{color:#525f70;min-height:40px;padding:9px 12px}
 main.wrap{padding-top:20px}
 .brand-banner{display:block;margin:0 0 18px;padding:19px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none}
 .overview-heading{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 15px}
 .brand-banner .brand-txt h2{font-size:23px;letter-spacing:-.02em}
 .brand-banner .brand-txt p,.brand-banner .brand-org{color:var(--sub);font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0}
-.stats .stat{display:flex;align-items:flex-start;gap:4px;flex-direction:column;min-width:0;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fbf9f9;text-align:left;box-shadow:none;color:var(--sub)}
-.stats .stat:hover{border-color:#d9a7b2}
+.stats .stat{display:flex;align-items:flex-start;gap:4px;flex-direction:column;min-width:0;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#f5f7fa;text-align:left;box-shadow:none;color:var(--sub)}
+.stats .stat:hover{border-color:#a8bbcd}
 .stats .stat b{font-variant-numeric:tabular-nums;font-size:22px;line-height:1.2}
-.stats .stat.priority-metric{background:#faedf0;border-color:#efd5dd;color:#8e2036}
+.stats .stat.priority-metric{background:#e9eff5;border-color:#d4dfe9;color:#233b57}
 .stats .stat.priority-metric b{color:var(--brand)}
 .company-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:7px;margin:0 0 12px;padding:1px 0 4px}
 .company-chips .chip{flex:none;white-space:nowrap}
 .chip,.btn.ghost,.filters select,.ai-field input,.ai-field select,.ai-field textarea,.f-row input,.f-row select,.f-row textarea{border-color:var(--line);background:#fff}
-.chip.on{color:#8c1630;background:#f9eaee;border-color:#ecbfc9}
+.chip.on{color:#233b57;background:#e9eff5;border-color:#bacbda}
 .panel,.pcard,.ai-card{background:#fff;border-color:var(--line)}
 .panel-hd{border-color:var(--line);padding:15px 18px;gap:9px 14px}
 .panel-hd h2{font-size:17px}
@@ -480,20 +480,20 @@ main.wrap{padding-top:20px}
 .org-heading{min-width:170px;flex:1}
 .org-heading .hint{margin-top:3px}
 .org-actions{gap:8px}
-.tree-scroll{background:#fcfafa;padding:28px 16px 24px}
-.tree li::before,.tree li::after,.tree ul ul::before{border-color:#d5c7ca}
-.node{background:#fff;border-color:#e7dde0;box-shadow:0 3px 9px #37252d0a}
-.node.root{border-color:#d69aa9;background:#fcf1f4}
-.node.vacancy{background:#f8f5f5;border-color:#d8ccce}
+.tree-scroll{background:#f5f7fa;padding:28px 16px 24px}
+.tree li::before,.tree li::after,.tree ul ul::before{border-color:#b6c5d4}
+.node{background:#fff;border-color:#dde4ed;box-shadow:0 3px 9px #37252d0a}
+.node.root{border-color:#a9bbcd;background:#e8eff7}
+.node.vacancy{background:#f3f5f7;border-color:#cdd6e1}
 .org-note,.ai-intro,.sched-note,.privacy-note,.mini{font-size:13px;line-height:1.58;color:var(--sub)}
 .org-note{padding:10px 18px 15px}
-.ai-intro,.privacy-note,.sched-item,.demo-banner,.empty{background:#f9f6f7;border-color:var(--line)}
+.ai-intro,.privacy-note,.sched-item,.demo-banner,.empty{background:#f1f4f7;border-color:var(--line)}
 .ai-card .ai-summary,.ai-card .ai-meta{color:var(--sub)}
-.ai-card .ai-source,.ai-source a{color:#902438}
+.ai-card .ai-source,.ai-source a{color:#2b4b6b}
 .ai-list{padding:15px 18px}
 .sched-item .k,.sched-item .v.gold{color:var(--sub)}
 .ai-status{color:var(--sub);font-size:13px}
-.btn.primary:hover{background:#8d1428}
+.btn.primary:hover{background:#192c42}
 @media(max-width:700px){
   .wrap{padding-left:14px;padding-right:14px}
   .hd-top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo reset" "search search";column-gap:10px;row-gap:7px}
@@ -512,6 +512,15 @@ main.wrap{padding-top:20px}
   .org-note{padding-left:12px;padding-right:12px}
   .ai-list{padding:12px}
 }
+
+.review-context{padding:13px 14px;margin:0 0 13px;background:#eef2f6;border:1px solid #dfe5eb;border-radius:10px}
+.review-context strong{display:block;margin-bottom:4px;font-size:15px}
+.review-context p{color:var(--sub);margin:4px 0;line-height:1.5}
+.org-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.type-badge.arch-state.done{background:#edf2f5;color:#4d657b}
+.type-badge.arch-state.pending{background:#f2eee7;color:#725629}
+.node-selected{outline:2px solid #496783;outline-offset:3px}
+#sourceChangeModal[hidden],#scPersonRow[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -726,6 +735,25 @@ main.wrap{padding-top:20px}
 </aside>
 
 <!-- SECTION: person modal -->
+<div class="modal-wrap" id="sourceChangeModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="scHeading">
+    <h3 id="scHeading">核对并更新档案</h3>
+    <div class="review-context">
+      <strong id="scName"></strong>
+      <p id="scDescription"></p>
+      <p id="scCurrent"></p>
+      <a id="scSource" class="source-link" target="_blank" rel="noopener noreferrer">查看公开来源 ↗</a>
+    </div>
+    <div class="f-row" id="scPersonRow" hidden><label for="scPerson">已有档案</label><select id="scPerson"></select></div>
+    <div class="f-row"><label for="scCompany">所在公司</label><select id="scCompany"></select></div>
+    <div class="f-row"><label for="scTitle">职位</label><input id="scTitle" maxlength="180"></div>
+    <div class="f-row"><label for="scDept">部门</label><input id="scDept" maxlength="120"></div>
+    <div class="f-row"><label for="scReports">汇报给</label><select id="scReports"></select></div>
+    <p class="hint" id="scModeNote"></p>
+    <div class="acts"><button class="btn ghost" id="scCancel">取消</button><button class="btn primary" id="scConfirm">确认保存</button></div>
+  </div>
+</div>
+
 <div class="modal-wrap" id="personModal">
   <div class="modal">
     <h3 id="pmHeading">编辑人选资料</h3>
@@ -1156,6 +1184,7 @@ function renderCompanyChips(){
 }
 function buildNode(p){
   var el=cloneTpl('t-node');
+  el.dataset.personId=p.id;
   if(p.vacancy){
     el.classList.add('vacancy');
     fill(el,{name:p.name,title:p.title,status:vacancyStatusLabel(p.roleStatus)});
@@ -1163,7 +1192,7 @@ function buildNode(p){
     el.title=p.note||'';
   }else{
     if(!p.reportsTo)el.classList.add('root');
-    fill(el,{name:p.name,title:p.title,status:p.status});
+    fill(el,{name:p.name,title:p.title||'职位待核实',status:p.employmentStatus==='departed'?'已离任':(p.status||'未建联')});
     el.querySelector('.dot').style.background=['#9ca3af','#2563eb','#4f46e5','#d97706','#7c3aed','#059669','#dc2626'][statusIdx(p.status)];
     var flags=el.querySelector('.flags');
     if(p.followUp){var f=cloneTpl('t-flag');f.classList.add('fu');f.textContent='跟';f.title='待跟进：'+p.followUp;flags.appendChild(f);}
@@ -1361,6 +1390,119 @@ function validSource(value){
   catch(e){return false;}
 }
 function htmlEscape(value){return String(value===null||value===undefined?'':value).replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];});}
+function candidateMatches(name, company, exactId){
+  var people=DB.people.filter(function(p){return !p.vacancy;});
+  if(exactId){
+    var known=people.find(function(p){return p.id===exactId;});
+    if(known)return [known];
+  }
+  return people.filter(function(p){return p.company===company&&String(p.name||'').trim().toLowerCase()===String(name||'').trim().toLowerCase();});
+}
+function reviewDraftForLead(item,automated){
+  var proposal=item.proposed_data||{};
+  var evidence=(Array.isArray(item.evidence)?item.evidence:[]).find(function(ev){return validSource(ev.url);});
+  return {kind:automated?'lead':'suggestion',id:String(item.id),name:item.candidate_name,
+    company:item.target_company_id||state.company,title:proposal.current_title||item.current_title||'',
+    dept:proposal.department||item.department||'',source:evidence&&evidence.url};
+}
+function reviewDraftForAlert(alert){
+  var ref=String(alert.fingerprint||'').split('|');
+  var parsed=String(alert.detail||'').match(/^\d{4}-\d{2}-\d{2} · 公开报道提及(离任|新任职) · (.+?) \/ (.+)$/);
+  var employer=parsed&&parsed[2];
+  var normalized=function(value){return String(value||'').normalize('NFKC').replace(/[\s\p{P}]/gu,'').toLowerCase();};
+  var choices=employer?DB.companies.filter(function(c){
+    var name=normalized(c.name),en=normalized(c.en),reported=normalized(employer);
+    return Boolean((name&&reported.startsWith(name))||(en&&reported.startsWith(en)));
+  }):[];
+  var departed=ref[1]==='departure'||Boolean(parsed&&parsed[1]==='离任');
+  return {kind:'alert',id:String(alert.id),name:alert.person_name,originalCompany:alert.company_id,
+    company:departed?alert.company_id:(choices.length===1?choices[0].id:''),
+    title:parsed?parsed[3]:'',dept:'',source:alert.source_url,departed:departed,
+    description:alert.detail,exactId:ref[0].startsWith('person:')?ref[0].slice(7):''};
+}
+function viewPersonInOrg(p){
+  if(!p)return;
+  state.company=p.company;state.view='org';state.query='';
+  document.getElementById('searchInput').value='';
+  renderAll();
+  var node=Array.from(document.querySelectorAll('#orgTree [data-person-id]')).find(function(el){return el.dataset.personId===p.id;});
+  if(node){node.classList.add('node-selected');node.scrollIntoView({block:'nearest',inline:'center'});}
+}
+var sourcedReview=null;
+function updateReviewFields(reset){
+  if(!sourcedReview)return;
+  var match=person(document.getElementById('scPerson').value);
+  var company=document.getElementById('scCompany');
+  if(reset){
+    company.value=sourcedReview.company||(sourcedReview.kind==='alert'&&!sourcedReview.departed?'':(match?.company||''));
+    document.getElementById('scTitle').value=sourcedReview.title||match?.title||'';
+    document.getElementById('scDept').value=sourcedReview.dept||(match&&match.company===company.value?match.dept:'')||'';
+  }
+  reportsOptions(document.getElementById('scReports'),company.value,match?.id,match?.company===company.value?match.reportsTo:'');
+  document.getElementById('scCurrent').textContent=match?'现有档案：'+[coName(match.company),match.title].filter(Boolean).join(' · '):'将新增架构节点';
+  document.getElementById('scModeNote').textContent=sourcedReview.departed?'此操作会标记离任，并保留既有档案。':
+    match&&company.value&&match.company!==company.value?'跨公司更新时，原公司的直属下属将保留在原公司待重新安排。':'现有建联、简历和历史记录会保留。';
+}
+function openSourcedReview(draft,matches){
+  if(!validSource(draft.source)){toast('先核实并补充公开来源，再更新架构。');return;}
+  sourcedReview=draft;
+  var picker=document.getElementById('scPerson');
+  picker.replaceChildren();
+  if(!matches.length)picker.add(new Option('新增架构节点',''));
+  if(matches.length>1)picker.add(new Option('请选择对应档案',''));
+  matches.forEach(function(p){picker.add(new Option(p.name+' · '+coName(p.company)+' · '+(p.title||'待补职位'),p.id));});
+  document.getElementById('scPersonRow').hidden=matches.length<=1;
+  document.getElementById('scHeading').textContent=draft.departed?'核对离任信息':matches.length?'核对并更新档案':'加入公司架构';
+  document.getElementById('scName').textContent=draft.name||'未命名人选';
+  document.getElementById('scDescription').textContent=draft.description||'请确认是同一人，再选择要更新的信息。';
+  var source=document.getElementById('scSource');source.href=draft.source;
+  var company=document.getElementById('scCompany');company.replaceChildren(new Option('请选择公司',''));
+  DB.companies.forEach(function(c){company.add(new Option(c.name,c.id));});
+  draft.matchRequired=matches.length>0;
+  updateReviewFields(true);
+  document.getElementById('sourceChangeModal').classList.add('on');
+}
+async function applySourcedReview(draft,match,fields){
+  clearTimeout(remoteSaveTimer);
+  if(!await syncChangedRecords()){toast('请先保存当前修改，再更新架构。');return false;}
+  var result=await supabaseClient.rpc('hdl_mapping_apply_sourced_change',{
+    source_kind:draft.kind,source_id:draft.id,person_record_id:match?'person:'+match.id:null,
+    new_company:fields.company,new_title:fields.title,new_department:fields.dept,new_reporting_to:fields.reports||null
+  });
+  if(result.error){console.error('更新架构失败',result.error);toast('更新失败：'+(result.error.message||'请稍后重试'));return false;}
+  var messages={applied:draft.departed?'已标记离任，原档案已保留':'已更新架构和人选档案',added:'已加入公司架构',
+    invalid_reporting:'请选择同一公司的有效上级，并避免循环汇报。',invalid_fields:'请填写有效的职位信息。',
+    missing_company:'目标公司不存在，请重新选择。',missing_person:'档案已移除，请刷新后重试。',
+    missing_source:'这条线索没有可用的公开来源。',person_mismatch:'当前档案与线索不符，请核对身份。',
+    duplicate:'目标公司已有同名档案，请核对后再更新。',reviewed:'这条变动已被处理或移除。'};
+  if(!['applied','added','reviewed'].includes(result.data)){toast(messages[result.data]||'未能更新，请刷新后重试。');return false;}
+  await refreshFromRemote(false);
+  refreshSharedBoard();
+  toast(messages[result.data]);
+  return true;
+}
+async function acceptAlert(alert,button){
+  var draft=reviewDraftForAlert(alert);
+  var matches=candidateMatches(draft.name,draft.originalCompany,draft.exactId);
+  var p=matches.length===1?matches[0]:null;
+  if(p&&draft.company===p.company&&draft.title&&!draft.departed&&validSource(draft.source)){
+    if(!confirm('确认将「'+p.name+'」的职位从「'+(p.title||'未填写')+'」更新为「'+draft.title+'」？'))return;
+    button.disabled=true;
+    try{await applySourcedReview(draft,p,{company:p.company,title:draft.title,dept:p.dept||'',reports:p.reportsTo});}
+    finally{button.disabled=false;}
+    return;
+  }
+  openSourcedReview(draft,matches);
+}
+function addAlertAction(toolbar,text,handler,primary){
+  var button=document.createElement('button');button.type='button';
+  button.className='btn '+(primary?'primary':'ghost')+' small';
+  button.textContent=text;button.onclick=function(){
+    Promise.resolve(handler(button)).catch(function(error){console.error(error);toast('操作未完成，请再试一次。');});
+  };
+  toolbar.appendChild(button);
+}
+
 function renderAiCompanyOptions(){
   var sel=document.getElementById('aiCompany');if(!sel)return;
   var old=sel.value||state.company;sel.innerHTML='';
@@ -1390,13 +1532,15 @@ async function renderAiQueue(){
       var links=evidence.map(function(ev){var url=String(ev.url||'');if(!validSource(url))return '';return '<a href="'+htmlEscape(url)+'" target="_blank" rel="noopener">'+htmlEscape(ev.title||url)+(ev.published_at?' · '+htmlEscape(ev.published_at):'')+'</a>';}).filter(Boolean).join('');
       var pct=item.confidence===null||item.confidence===undefined?'待评估':Math.round(Number(item.confidence)*100)+'%';
       var card=document.createElement('article');card.className='ai-card';card.dataset.id=item.id;card.dataset.automated=String(!!item.automated);
+      var draft=reviewDraftForLead(item,item.automated);
+      var existing=candidateMatches(draft.name,draft.company).length>0;
       card.innerHTML='<h3>'+htmlEscape(item.candidate_name||'待识别人选')+'</h3>'+ 
         '<div class="ai-role">'+htmlEscape(item.current_company||item.target_company||'')+' · '+htmlEscape(item.current_title||'职位待核实')+'</div>'+ 
         '<div class="ai-meta"><span class="ai-confidence">线索可信度 '+htmlEscape(pct)+'</span><span class="mini">'+htmlEscape(item.department||'部门待核实')+'</span></div>'+ 
         '<p class="ai-summary">'+htmlEscape(item.summary||'暂无履历摘要')+'</p>'+ 
         (item.fit_reason?'<p class="mini">匹配理由：'+htmlEscape(item.fit_reason)+'</p>':'')+ 
         '<div class="ai-source"><b>公开来源</b>'+ (links||'<span>未提供可用来源链接，暂不建议采纳</span>')+'</div>'+ 
-        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approved" '+(links?'':'disabled')+'>确认并加入人选</button><button class="btn ghost small" data-ai-action="rejected">忽略</button></div>';
+        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approved" '+(links?'':'disabled')+'>'+(existing?'核对并更新':'确认并加入人选')+'</button><button class="btn ghost small" data-ai-action="rejected">忽略</button></div>';
       box.appendChild(card);
     });
   }catch(e){
@@ -1423,6 +1567,14 @@ async function runAiDiscovery(){
   }finally{btn.disabled=false;}
 }
 async function reviewAiSuggestion(id,decision,automated){
+  if(decision==='approved'){
+    var sourceQuery=automated?supabaseClient.from('hdl_mapping_leads'):supabaseClient.schema('mapping').from('ai_suggestions');
+    var lookup=await sourceQuery.select('*').eq('id',id).single();
+    if(lookup.error||!lookup.data){toast('线索已更新，请刷新后重试。');return;}
+    var draft=reviewDraftForLead(lookup.data,automated);
+    var matches=candidateMatches(draft.name,draft.company);
+    if(matches.length){openSourcedReview(draft,matches);return;}
+  }
   if(automated){
     var reviewed=await supabaseClient.rpc('hdl_mapping_review',{lead_id:id,decision:decision});
     if(reviewed.error){
@@ -1430,6 +1582,11 @@ async function reviewAiSuggestion(id,decision,automated){
       if(reviewed.error.code==='42501')toast('当前登录没有入库权限，请联系管理员。');
       else toast('线索未入库：'+(reviewed.error.message||'后台返回错误'));
       return;
+    }
+    if(reviewed.data==='duplicate'){
+      await refreshFromRemote(false);
+      var freshMatches=candidateMatches(draft.name,draft.company);
+      if(freshMatches.length){openSourcedReview(draft,freshMatches);return;}
     }
     var messages={approved:'线索已加入 Mapping',rejected:'线索已忽略',duplicate:'库中已有同名人选，请先核对',reviewed:'这条线索已被处理',missing_source:'缺少有效公开来源',missing_company:'对应公司已移除'};
     if(reviewed.data==='approved')await refreshFromRemote(false);
@@ -1448,7 +1605,7 @@ async function reviewAiSuggestion(id,decision,automated){
   }
   var companyId=item.target_company_id||state.company;
   var duplicate=DB.people.find(function(p){return !p.vacancy&&p.company===companyId&&String(p.name||'').trim().toLowerCase()===String(item.candidate_name||'').trim().toLowerCase();});
-  if(duplicate){toast('Mapping 中已有同名人选：'+duplicate.name+'。为避免重复，请先在候选人资料中核对。');return;}
+  if(duplicate){var current=reviewDraftForLead(item,false);openSourcedReview(current,candidateMatches(current.name,current.company));return;}
   var proposed=item.proposed_data||{},evidence=Array.isArray(item.evidence)?item.evidence:[],source=evidence.find(function(ev){return validSource(ev.url);});
   if(!source){toast('缺少可核实的来源链接，不能加入正式人选');return;}
   var title=proposed.current_title||item.current_title||'职位待核实';
@@ -1891,10 +2048,15 @@ function renderSharedTasks(){
   document.getElementById('orgAlertEmpty').hidden=Boolean(sharedBoard.alerts.length);
   sharedBoard.alerts.slice(0,12).forEach(function(alert){
     var row=cloneTpl('t-upd');
-    fill(row,{who:alert.person_name,type:alert.kind==='record'?'人工编辑':'待核实冲突',date:sharedDate(alert.created_at),after:alert.detail});
+    var isRecord=alert.kind==='record';
+    var label=isRecord?(alert.detail==='加入架构'?'已加入架构':'架构记录'):(alert.applied_at?'已更新架构':'待核对');
+    fill(row,{who:alert.person_name,type:label,date:sharedDate(alert.created_at),after:alert.detail});
+    row.querySelector('[data-f="type"]').classList.add('arch-state',isRecord||alert.applied_at?'done':'pending');
     row.querySelector('.arr').hidden=true;
     var who=row.querySelector('[data-f="who"]');
-    var match=DB.people.find(function(item){return item.name===alert.person_name&&item.company===alert.company_id;});
+    var ref=String(alert.applied_record_id||alert.fingerprint||'').split('|')[0];
+    var matches=candidateMatches(alert.person_name,alert.company_id,ref.startsWith('person:')?ref.slice(7):'');
+    var match=matches.length===1?matches[0]:null;
     if(match)who.onclick=function(){openDrawer(match.id,'info');};
     else who.disabled=true;
     if(validSource(alert.source_url)){
@@ -1903,6 +2065,16 @@ function renderSharedTasks(){
       link.textContent='查看来源 ↗';link.className='source-link';
       row.querySelector('[data-f="src"]').append(link);
     }
+    var controls=document.createElement('div');controls.className='org-review-actions';
+    if(isRecord||alert.applied_at){
+      if(match){
+        addAlertAction(controls,'查看架构',function(){viewPersonInOrg(match);});
+        addAlertAction(controls,'编辑节点',function(){openNodeModal(match.id,null);});
+      }
+    }else if(validSource(alert.source_url)){
+      addAlertAction(controls,'更新架构',function(button){return acceptAlert(alert,button);},true);
+    }
+    if(controls.childElementCount)row.querySelector('.bd').appendChild(controls);
     box.append(row);
   });
 }
@@ -1916,6 +2088,13 @@ async function refreshSharedBoard(){
     if(!response.ok)throw new Error('后台暂不可用');
     var data=await response.json();
     if(!mappingReady)return;
+    var alertRows=await supabaseClient.from('hdl_mapping_alerts')
+      .select('id,applied_at,applied_record_id,fingerprint').order('id',{ascending:false}).limit(60);
+    if(!mappingReady)return;
+    if(!alertRows.error&&Array.isArray(alertRows.data)&&Array.isArray(data.alerts)){
+      var metadata=new Map(alertRows.data.map(function(alert){return [String(alert.id),alert];}));
+      data.alerts=data.alerts.map(function(alert){return Object.assign({},alert,metadata.get(String(alert.id)));});
+    }
     if(!['people','leads','alerts','jobs'].every(function(key){return Array.isArray(data[key]);}))throw new Error('后台数据格式无效');
     sharedBoard=data;
     var current=data.jobs.find(function(job){return job.id===activeSharedRun;});
@@ -2005,6 +2184,24 @@ function renderAll(){
 function bind(){
   if(mappingUiBound)return;
   mappingUiBound=true;
+  document.getElementById('scPerson').onchange=function(){updateReviewFields(true);};
+  document.getElementById('scCompany').onchange=function(){updateReviewFields(false);};
+  document.getElementById('scCancel').onclick=function(){document.getElementById('sourceChangeModal').classList.remove('on');sourcedReview=null;};
+  document.getElementById('scConfirm').onclick=async function(){
+    var draft=sourcedReview,button=document.getElementById('scConfirm');
+    if(!draft||button.disabled)return;
+    var match=person(document.getElementById('scPerson').value);
+    var company=document.getElementById('scCompany').value,title=document.getElementById('scTitle').value.trim();
+    if(draft.matchRequired&&!match){toast('请选择已核对的同一人档案。');return;}
+    if(!company||!title){toast('请选择公司并填写职位。');return;}
+    button.disabled=true;
+    try{
+      var saved=await applySourcedReview(draft,match,{company:company,title:title,
+        dept:document.getElementById('scDept').value,reports:document.getElementById('scReports').value});
+      if(saved)document.getElementById('scCancel').click();
+    }catch(error){console.error(error);toast('暂未保存，请再试一次。');}
+    finally{button.disabled=false;}
+  };
   document.getElementById('signOutBtn').onclick=async function(){
     var button=document.getElementById('signOutBtn');
     button.disabled=true;
@@ -2097,7 +2294,7 @@ function bind(){
   document.getElementById('dndBtn').addEventListener('click',setDnd);
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'){
-      var modals=['personModal','nodeModal','companyModal','contactModal'];
+      var modals=['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'];
       for(var i=0;i<modals.length;i++){
         var m=document.getElementById(modals[i]);
         if(m.classList.contains('on')){m.classList.remove('on');return;}
@@ -2135,7 +2332,7 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     clearTimeout(sharedRunPoll);
     clearTimeout(remoteSaveTimer);
     if(state.drawerId)closeDrawer();
-    ['personModal','nodeModal','companyModal','contactModal'].forEach(function(id){
+    ['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'].forEach(function(id){
       document.getElementById(id).classList.remove('on');
     });
     ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){

@@ -1647,14 +1647,15 @@ function alignOrgCards(){
     nodes.forEach(function(node){
       var box=node.card.getBoundingClientRect();
       node.left=node.right=box.width/2;
-      layers[node.depth]=Math.max(layers[node.depth]||0,Math.ceil(box.height));
+      node.height=Math.ceil(box.height);
+      layers[node.depth]=Math.max(layers[node.depth]||0,node.height);
     });
-    var cardGap=viewport.clientWidth<720?18:28;
-    var levelGap=viewport.clientWidth<720?36:48;
+    var cardGap=viewport.clientWidth<720?16:22;
+    var levelGap=viewport.clientWidth<720?28:34;
     var rowY=[0];
     layers.forEach(function(height,index){rowY[index+1]=rowY[index]+height+levelGap;});
 
-    // Reserve each branch's full width, then center the parent over its visible child cards.
+    // Pack only where branches share a row, so deep branches do not spread out shallow ones.
     function measure(node){
       node.children.forEach(measure);
       var middle=null;
@@ -1670,11 +1671,19 @@ function alignOrgCards(){
           middle=main;
         }
       }
-      var end=0;
-      node.children.forEach(function(child,index){
-        child.x=(index?end+cardGap:0)+child.left;
-        end=child.x+child.right;
+      var occupied=[];
+      node.children.forEach(function(child){
+        child.x=0;
+        child.outline.forEach(function(row,depth){
+          if(occupied[depth]!==undefined){
+            child.x=Math.max(child.x,occupied[depth]+cardGap-row.left);
+          }
+        });
+        child.outline.forEach(function(row,depth){
+          occupied[depth]=Math.max(occupied[depth]??-Infinity,child.x+row.right);
+        });
       });
+      node.outline=[{left:-node.left,right:node.right}];
       if(!node.children.length)return;
       var first=node.children[0];
       var last=node.children[node.children.length-1];
@@ -1687,9 +1696,16 @@ function alignOrgCards(){
           if(child.x>center&&leftSpan>rightSpan)child.x+=leftSpan-rightSpan;
         });
       }
-      node.left=Math.max(node.left,center-first.x+first.left);
-      node.right=Math.max(node.right,last.x+last.right-center);
-      node.children.forEach(function(child){child.x-=center;});
+      node.children.forEach(function(child){
+        child.x-=center;
+        child.outline.forEach(function(row,depth){
+          var parentRow=node.outline[depth+1]??={left:Infinity,right:-Infinity};
+          parentRow.left=Math.min(parentRow.left,child.x+row.left);
+          parentRow.right=Math.max(parentRow.right,child.x+row.right);
+          node.left=Math.max(node.left,-parentRow.left);
+          node.right=Math.max(node.right,parentRow.right);
+        });
+      });
     }
     measure(company);
 
@@ -1718,10 +1734,9 @@ function alignOrgCards(){
       var y=rowY[node.depth];
       node.card.style.left=x+'px';
       node.card.style.top=y+'px';
-      node.card.style.minHeight=layers[node.depth]+'px';
       if(!node.children.length)return;
-      var bottom=y+layers[node.depth];
-      var joint=bottom+levelGap/2;
+      var bottom=y+node.height;
+      var joint=y+layers[node.depth]+levelGap/2;
       var nextY=rowY[node.depth+1];
       var first=node.children[0];
       var last=node.children[node.children.length-1];

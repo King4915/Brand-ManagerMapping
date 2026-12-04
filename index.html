@@ -440,7 +440,7 @@ input[type=checkbox]{accent-color:var(--brand)}
 .tree .node.temporary-position{border:1px dashed #C8A96D;background:#FFFCF4;box-shadow:none}
 .tree .node.industry-reference{min-height:0;padding:9px 12px;background:#EEF2F6;border:1px dashed #ADBDCC;border-radius:13px;box-shadow:none;cursor:default}
 .tree .node.industry-reference .nm{min-height:0;color:var(--brand)}
-.tree .node.industry-reference .tt{margin:3px 0 0}
+.tree .node.industry-reference .tt{margin:3px 0 0;white-space:normal;overflow:visible}
 .tree .node.industry-reference .node-meta{display:none}
 .tree .node.temporary-position:hover,.tree .node.temporary-position.node-selected{border-color:var(--brand)}
 
@@ -563,7 +563,7 @@ input[type=checkbox]{accent-color:var(--brand)}
         </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
-      <p class="org-note" id="orgNote">实线为档案中的汇报关系。虚线为行业参考归属、待核实线索或临时挂靠。参考岗位只用于架构展示。</p>
+      <p class="org-note" id="orgNote">按职位与权责范围归位。实线为档案汇报线，虚线为组织分组或参考归属。</p>
     </div>
   </section>
 
@@ -636,7 +636,7 @@ input[type=checkbox]{accent-color:var(--brand)}
       <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>发现任职变化后，会显示在这里。</div>
     </div>
     <div class="panel" style="margin-top:16px">
-      <div class="panel-hd"><h2>手动寻访</h2><span class="hint">选公司、填目标职位，最多返回 3 条公开线索。</span></div>
+      <div class="panel-hd"><h2>手动寻访</h2><span class="hint">选公司、填目标职位，最多返回 10 条公开线索。</span></div>
       <div class="ai-form">
         <div class="ai-field"><label for="aiCompany">Mapping 公司</label><select id="aiCompany"></select></div>
         <div class="ai-field"><label for="aiTitles">目标职位</label><input id="aiTitles" placeholder="例如：品牌总监、市场副总裁"></div>
@@ -1299,81 +1299,156 @@ function marketRoleProfiles(p){
     var found=rules.find(function(rule){return rule[1].test(text);});
     return found?.[0]||'';
   }
-  return segments.map(function(segment){
+  return segments.map(function(segment,index){
     var role=segment.toLowerCase();
+    var responsibility=index===0?title.notes.join(' ').toLowerCase():'';
     var department=String(p.dept||'').toLowerCase();
-    var division=findLabel(ORG_DIVISIONS,role)||findLabel(ORG_DIVISIONS,department);
-    var category=findLabel(ORG_CATEGORIES,role)||findLabel(ORG_CATEGORIES,department);
-    var market=ORG_MARKETS.find(function(item){return item[2].test(role);})
-      ||ORG_MARKETS.find(function(item){return item[2].test(department);});
-    var marketing=/营销|市场(?:部|总监|经理|负责人|副总裁|传播|洞察|管理|策略)|品牌|增长|洞察|电商|媒介|marketing|brand|growth|consumer insight|commerce|\bc[dg]?mo\b/.test(role);
+    var division=findLabel(ORG_DIVISIONS,role)||findLabel(ORG_DIVISIONS,responsibility)||findLabel(ORG_DIVISIONS,department);
+    var category=findLabel(ORG_CATEGORIES,role)||findLabel(ORG_CATEGORIES,responsibility)||findLabel(ORG_CATEGORIES,department);
+    function coveredMarkets(text){
+      var found=ORG_MARKETS.filter(function(item){return item[2].test(text);});
+      if(/greater china/.test(text)&&!/\bchina\b/.test(text.replace(/greater china/g,''))){
+        found=found.filter(function(item){return item[0]!=='china';});
+      }
+      return found;
+    }
+    var markets=coveredMarkets(role);
+    if(!markets.length)markets=coveredMarkets(responsibility);
+    if(!markets.length)markets=coveredMarkets(department);
+    var scope=markets[0];
+    var functionRole=/营销|市场(?:部|总监|经理|负责人|副总裁|传播|洞察|管理|策略)|增长|洞察|电商|媒介|marketing|growth|consumer insight|commerce|\bc[dg]?mo\b/.test(role);
     var chief=/首席(?:营销|市场|品牌|增长)|\bc[dg]?mo\b|chief (?:marketing|brand|growth)/.test(role);
     var head=/总裁|副总裁|负责人|\bpresident\b|\bhead of\b/.test(role);
     var director=/总监|经理|director|manager|负责人|lead/.test(role);
-    var business=!marketing&&/总裁|总经理|\bpresident\b|\bceo\b|general manager/.test(role);
-    return {id:p.id,market:market?.[0]||'',marketLabel:market?.[1]||'',division,category,
-      stream:marketing?'marketing':business?'business':'',
-      rank:marketing?(chief?3:head?2:director?1:0):business?(/副总裁|副总经理|vice president|deputy/.test(role)?1:2):0};
+    var executive=/总裁|总经理|\bpresident\b|\bceo\b|general manager/.test(role);
+    var business=executive&&!functionRole&&(Boolean(scope)||Boolean(division)||Boolean(category));
+    var marketing=functionRole||(!business&&/品牌|\bbrand\b/.test(role));
+    var deputy=/副总裁|副总经理|副 ceo|vice president|deputy/.test(role);
+    var rank=business?(deputy?2:/\bceo\b/.test(role)?5:/总裁|\bpresident\b/.test(role)?4:3):
+      marketing?(chief?3:head?2:director?1:0):0;
+    return {id:p.id,title:segment,marketLabel:markets.map(function(item){return item[1];}).join('、'),
+      coverage:markets.map(function(item){return item[0];}),division,category,stream:business?'business':marketing?'marketing':'',rank};
+
   }).filter(function(profile){return profile.rank>0;});
+}
+
+function isGlobalLeadership(profile){
+  return profile?.stream==='business'&&profile.rank>=4&&profile.coverage.includes('global')
+    &&!profile.division&&!profile.category;
 }
 
 function addIndustryPlacement(members,graph,byId,attach){
   var actual=members.slice();
+  var referenceLinks=new Map();
+  if(!actual.length)return referenceLinks;
+  var company=actual[0].company;
   var profiles=new Map(actual.map(function(p){return [p.id,marketRoleProfiles(p)];}));
   var options=actual.filter(function(p){
-    if(p.employmentStatus==='departed'||p.employmentStatus==='future'||p.roleStatus==='confirmed_vacant')return false;
+    if(p.vacancy||p.employmentStatus==='departed'||p.employmentStatus==='future')return false;
     var dates=String(p.title||'').matchAll(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})[日号]?\s*(?:起生效|生效|起任|起上任)/g);
     return !Array.from(dates).some(function(match){
       return [match[1],match[2].padStart(2,'0'),match[3].padStart(2,'0')].join('-')>today();
     });
   }).flatMap(function(p){return profiles.get(p.id);});
-  var referenceLinks=new Map();
-  function scopeDistance(parent,child){
-    if(parent===child)return 0;
-    if(!child||!parent)return -1;
-    if(parent==='greaterchina'&&child==='china')return 1;
-    if(parent==='global')return 2;
-    return -1;
+
+  function place(child,parent,label){
+    attach(child,parent);
+    if(graph.get(child)===parent)referenceLinks.set(child,label);
+    return graph.get(child)===parent;
   }
-  function leaderScore(parent,child){
-    if(parent.id===child.id||parent.stream!==child.stream||parent.division!==child.division)return -1;
-    if(parent.category&&parent.category!==child.category)return -1;
-    var distance=scopeDistance(parent.market,child.market);
-    if(distance<0)return -1;
-    var eligible=parent.rank>child.rank||(distance>0&&parent.rank===child.rank&&parent.rank>=2);
-    if(!eligible)return -1;
-    return 100-distance*20+(parent.category===child.category?8:0)+parent.rank;
-  }
-  function referenceRole(profile,company){
-    var regionalLead=profile.stream==='business';
-    var scope=regionalLead&&profile.market!=='global'?'全球':profile.marketLabel;
-    var role=regionalLead?'地区管理负责人':(profile.rank>=3?'营销事业部负责人':profile.rank===2?'首席营销官':'营销负责人 / CMO');
-    var name=[scope,profile.division,profile.category,role].filter(Boolean).join(' · ');
-    var id='industry-reference:'+JSON.stringify([company,name]);
-    if(!byId.has(id)){
-      var vacancy={id,name,company,title:'组织参考岗位',vacancy:true,industryReference:true};
-      byId.set(id,vacancy);members.push(vacancy);
-    }
+  function section(key,name,parent,subtitle,profileId){
+    var id='industry-reference:'+JSON.stringify([company,key]);
+    if(byId.has(id))return id;
+    var node={id,name,company,vacancy:true,industryReference:true,
+      industrySubtitle:subtitle,industryProfileId:profileId};
+    byId.set(id,node);
+    members.push(node);
+    if(parent)place(id,parent,'组织分组');
     return id;
   }
+  function scopeBranch(profile){
+    if(!profile)return section(['other'],'归属待核实',null,'岗位范围待补充');
+    var market=section(['market',profile.coverage],profile.marketLabel||'地区范围待核实',null,'管辖范围');
+    if(!profile.division)return market;
+    return section(['division',profile.coverage,profile.division],profile.division,market,'事业部');
+  }
+  function marketingSeat(profile,parent){
+    var name=[profile.category,'营销负责人 / CMO'].filter(Boolean).join(' · ');
+    var scope=[profile.marketLabel,profile.division].filter(Boolean).join(' · ');
+    return section(['marketing-lead',parent,profile.coverage,profile.division,profile.category],name,parent,
+      scope?'参考岗位 · '+scope:'参考岗位');
+  }
+  function marketDistance(parent,child){
+    if(!parent.coverage.length||!child.coverage.length)
+      return parent.coverage.length===child.coverage.length?0:-1;
+    var distances=child.coverage.map(function(market){
+      if(parent.coverage.includes(market))return 0;
+      if(parent.coverage.includes('greaterchina')&&market==='china')return 1;
+      if(parent.coverage.includes('global'))return 2;
+      return -1;
+    });
+    if(distances.includes(-1))return -1;
+    return Math.max(...distances)+(parent.coverage.length>child.coverage.length?0.25:0);
+  }
+  function leaderScore(parent,child){
+    if(parent.id===child.id|| (parent.division&&parent.division!==child.division))return -1;
+    if(parent.category&&parent.category!==child.category)return -1;
+    var distance=marketDistance(parent,child);
+    if(distance<0)return -1;
+    var sameFunction=parent.stream===child.stream;
+    var widerScope=distance>0||Boolean(child.division&&!parent.division)||Boolean(child.category&&!parent.category);
+    if(sameFunction){
+      if(parent.rank<child.rank||(parent.rank===child.rank&&(!widerScope||parent.rank<2)))return -1;
+      if(!parent.coverage.length&&!child.division&&!child.category)return -1;
+      if(!parent.division&&child.division&&parent.stream==='marketing'&&parent.rank<3)return -1;
+    }else if(parent.stream!=='business'||parent.rank<3||!parent.coverage.length){
+      return -1;
+    }
+    // Across a matrix, prefer the closest marketing lead; use a matching business head when needed.
+    return (sameFunction?100:0)+(parent.division===child.division?35:0)
+      +(parent.category===child.category?8:0)-distance*20+parent.rank;
+  }
+  function canBeAbove(child,parent){
+    for(var cursor=parent;cursor;cursor=graph.get(cursor))if(cursor===child)return false;
+    return true;
+  }
+  function asLeader(profile){
+    if(profiles.get(profile.id)[0]===profile)return profile.id;
+    var group=scopeBranch(profile);
+    return section(['concurrent',profile.id,profile.title],profile.title,group,
+      '兼任 · '+byId.get(profile.id).name,profile.id);
+  }
+
   actual.forEach(function(p){
-    if(graph.has(p.id)||p.reportsTo||p.reportingProposedTo||p.employmentStatus==='departed'
-      ||p.roleStatus==='confirmed_vacant'||(p.locked||[]).includes('reportsTo')
+    var main=profiles.get(p.id)[0];
+    if(!main||graph.has(p.id)||p.reportsTo||p.reportingProposedTo||p.employmentStatus==='departed'
+      ||p.employmentStatus==='future'||p.roleStatus==='confirmed_vacant'||(p.locked||[]).includes('reportsTo')
       ||(p.updates||[]).some(function(u){return u.type==='manual'&&u.field==='reportsTo';}))return;
-    var roles=profiles.get(p.id);
-    if(!roles.length)return;
-    var main=roles[0];
-    if(main.stream==='business'&&(!main.market||main.market==='global'))return;
-    var ranked=options.map(function(parent){return {id:parent.id,score:leaderScore(parent,main)};})
+    var ranked=options.filter(function(parent){return canBeAbove(p.id,parent.id);})
+      .map(function(parent){return {parent,score:leaderScore(parent,main)};})
       .filter(function(option){return option.score>=0;}).sort(function(a,b){return b.score-a.score;});
     var best=ranked[0];
-    if(best&&!ranked.some(function(r){return r.score===best.score&&r.id!==best.id;})){
-      attach(p.id,best.id);
-      if(graph.get(p.id)===best.id){referenceLinks.set(p.id,best.id);return;}
+    if(best&&!ranked.some(function(r){return r.score===best.score&&r.parent.id!==best.parent.id;})){
+      var parentId=asLeader(best.parent);
+      if(best.parent.stream==='business'&&main.stream==='marketing'&&main.rank<3){
+        parentId=marketingSeat(main,parentId);
+      }
+      place(p.id,parentId,'行业参考归属');
     }
-    var placeholder=referenceRole(main,p.company);
-    attach(p.id,placeholder);
-    referenceLinks.set(p.id,placeholder);
+  });
+
+  var maintainedParents=new Set(actual.map(function(p){return p.reportsTo;}));
+  actual.forEach(function(p){
+    if(graph.has(p.id))return;
+    var profile=profiles.get(p.id)[0];
+    if(isGlobalLeadership(profile))return;
+    var branch=scopeBranch(profile);
+    if(profile?.stream==='marketing'&&profile.rank<3&&!maintainedParents.has(p.id)
+      &&!(p.locked||[]).includes('reportsTo')){
+      place(p.id,marketingSeat(profile,branch),'行业参考归属');
+    }else{
+      place(p.id,branch,'组织分组');
+    }
   });
   return referenceLinks;
 }
@@ -1383,8 +1458,16 @@ function buildNode(p,temporary){
   el.dataset.personId=p.id;
   if(p.industryReference){
     el.classList.add('industry-reference');
-    fill(el,{name:p.name,title:'参考岗位',status:''});
+    fill(el,{name:p.name,title:p.industrySubtitle,status:''});
     el.querySelector('.node-meta').hidden=true;
+    if(p.industryProfileId){
+      var profile=document.createElement('button');
+      profile.type='button';
+      profile.className='org-branch-toggle';
+      profile.textContent='查看人选';
+      profile.addEventListener('click',function(event){event.stopPropagation();openDrawer(p.industryProfileId,'info');});
+      el.appendChild(profile);
+    }
     return el;
   }
   if(p.vacancy){
@@ -1460,7 +1543,7 @@ var orgMeasureFrame=0;
 function alignOrgCards(){
   cancelAnimationFrame(orgMeasureFrame);
   orgMeasureFrame=requestAnimationFrame(function(){
-    var cards=Array.from(document.querySelectorAll('#orgTree .node[data-depth]'));
+    var cards=Array.from(document.querySelectorAll('#orgTree .node[data-depth]:not(.industry-reference)'));
     if(!cards.length||!cards[0].getClientRects().length)return;
     cards.forEach(function(card){card.style.removeProperty('min-height');});
     var heights=new Map();
@@ -1518,10 +1601,10 @@ function renderOrg(){
   function buildBranch(p,isTemporary,placementLabel,isBranchHead,depth){
     var li=document.createElement('li');
     if(isTemporary||p.industryReference)li.classList.add('report-proposed');
-    var node=buildNode(p,isTemporary&&!p.vacancy);
+    var node=buildNode(p,isTemporary&&!p.vacancy&&placementLabel!=='组织分组');
     node.dataset.depth=depth;
     if(isBranchHead)node.classList.add('org-branch-head');
-    if(placementLabel&&!p.vacancy){
+    if(placementLabel&&placementLabel!=='组织分组'&&!p.vacancy){
       var label=document.createElement('div');
       label.className='report-proposed-caption';label.textContent=placementLabel;
       var status=node.querySelector('.st');
@@ -1533,7 +1616,7 @@ function renderOrg(){
     if(children.length){
       var reveal=state.editMode||Boolean(state.query)||locatePath.has(p.id);
       var referenceBranch=children.some(function(child){return industryLinks.has(child.id);});
-      var open=reveal||(orgBranchOpen.get(p.id)??(depth===1||referenceBranch));
+      var open=reveal||orgBranchOpen.get(p.id)!==false;
       if(!reveal){
         var toggle=document.createElement('button');
         toggle.type='button';toggle.className='org-branch-toggle';
@@ -1558,7 +1641,7 @@ function renderOrg(){
         var proposed=isProposed(child);
         var reference=industryLinks.has(child.id);
         var temporary=reference||proposed||Boolean(p.vacancy);
-        var label=reference?'行业参考归属':proposed?'AI 汇报线索':temporary?'上级岗位待补全':'';
+        var label=reference?industryLinks.get(child.id):proposed?'AI 汇报线索':temporary?'上级岗位待补全':'';
         ul.appendChild(buildBranch(child,temporary,label,false,depth+1));
       });
       li.appendChild(ul);
@@ -1583,7 +1666,8 @@ function renderOrg(){
   positions.className='org-company-positions';
   var topRoles=members.filter(function(p){return !graph.has(p.id);});
   function isUnplaced(p){
-    return !p.vacancy&&!(p.locked||[]).includes('reportsTo')&&(p.reportingNeedsPlacement||!parents.has(p.id)||Boolean(p.reportsTo));
+    return !p.vacancy&&!(p.locked||[]).includes('reportsTo')&&!isGlobalLeadership(marketRoleProfiles(p)[0])
+      &&(p.reportingNeedsPlacement||!parents.has(p.id)||Boolean(p.reportsTo));
   }
   function isBranchHead(p){return parents.has(p.id)&&!p.vacancy&&!isUnplaced(p);}
   function rootPriority(p){return isBranchHead(p)?0:isUnplaced(p)||p.vacancy?2:1;}
@@ -1924,7 +2008,7 @@ async function runAiDiscovery(){
   if(!titles.length){status.textContent='请填写至少一个目标职位';document.getElementById('aiTitles').focus();return;}
   btn.disabled=true;status.textContent='AI 正在搜索公开信息并整理来源，请稍候…';
   try{
-    var result=await supabaseClient.functions.invoke('ai-mapping-discover',{body:{target_company:co.name+(co.en?' '+co.en:''),target_company_id:co.id,target_titles:titles,department:document.getElementById('aiDepartment').value.trim(),requirements:document.getElementById('aiRequirements').value.trim(),limit:3}});
+    var result=await supabaseClient.functions.invoke('ai-mapping-discover',{body:{target_company:co.name+(co.en?' '+co.en:''),target_company_id:co.id,target_titles:titles,department:document.getElementById('aiDepartment').value.trim(),requirements:document.getElementById('aiRequirements').value.trim(),limit:10}});
     if(result.error)throw result.error;
     status.textContent=result.data&&result.data.created?'已生成 '+result.data.created+' 条待确认线索':'本次没有找到带可靠来源的候选线索';
     await renderAiQueue();

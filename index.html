@@ -115,6 +115,13 @@ main{padding:18px 0 24px}
 .org-actions{grid-column:3;justify-content:flex-end}
 .org-actions .btn{white-space:nowrap;padding-inline:14px;min-height:35px}
 .org-actions .btn.ghost{background:var(--card)}
+.org-reporting{border-top:1px solid var(--line);padding:10px var(--panel-inset)}
+.org-reporting summary{color:var(--brand);cursor:pointer;font-size:13px;font-weight:650}
+.org-reporting-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.org-reporting-item{border-top:1px solid var(--line);padding:9px 0}
+.org-reporting-item p{overflow-wrap:anywhere}
+.org-reporting-item .report-proof{max-width:80ch;margin:4px 0;color:var(--sub);font-size:12px}
+.org-reporting-item .type-badge{margin-left:8px}
 .org-note{color:var(--sub);font-size:12px;margin:0;padding:10px var(--panel-inset);border-top:1px solid var(--line)}
 .tree-scroll{--branch-gap:26px;padding:30px 15px 34px;overflow-x:auto;background:var(--field);scrollbar-color:var(--line) var(--bg)}
 .tree{display:inline-block;min-width:100%;width:max-content}
@@ -423,6 +430,14 @@ input[type=checkbox]{accent-color:var(--brand)}
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
       <p class="org-note" id="orgNote">点击卡片可查看详情。虚线表示岗位空缺或信息待补充，汇报关系仍需结合资料确认。</p>
+      <details class="org-reporting" id="reportingPanel">
+        <summary>AI 汇报关系校准</summary>
+        <div class="org-reporting-tools">
+          <span class="hint" id="reportingStatus" role="status"></span>
+          <button class="btn ghost small" id="reportingRun" type="button">校准本公司</button>
+        </div>
+        <div id="reportingResults"></div>
+      </details>
     </div>
   </section>
 
@@ -1098,6 +1113,13 @@ function renderOrg(){
   if(!co){co=DB.companies[0]||null;state.company=co?.id||'';}
   document.getElementById('editCoBtn').hidden=!co;
   document.getElementById('addTopBtn').disabled=!co;
+  document.getElementById('reportingPanel').hidden=!co;
+  if(reportingCompany!==state.company){
+    reportingCompany=state.company;
+    document.getElementById('reportingStatus').textContent='';
+    document.getElementById('reportingResults').replaceChildren();
+    if(document.getElementById('reportingPanel').open&&co)refreshReporting();
+  }
   renderCompanyChips();
   document.getElementById('orgCompanyName').textContent=co?.name||'组织架构';
   var companyEn=document.getElementById('orgCompanyEn');
@@ -1746,7 +1768,9 @@ function savePersonModal(){
     logManual(p,'exp',p.exp,vals.exp);
     ['sourceUrl','sourceDate','verifiedAt','confidence'].forEach(function(k){logManual(p,k,p[k],pubMeta[k]);p[k]=pubMeta[k];});
     if(p.company!==companyId){logManual(p,'company',coName(p.company),coName(companyId));p.company=companyId;p.reportsTo=null;}
-    if((p.reportsTo||'')!==(reportsTo||'')){logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));p.reportsTo=reportsTo||null;}
+    if((p.reportsTo||'')!==(reportsTo||'')){logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));
+      markManualReporting(p);
+      p.reportsTo=reportsTo||null;}
     p.locked=p.locked||[];
     ['title','dept'].forEach(function(f){if(p[f]!==vals[f]&&p.locked.indexOf(f)<0)p.locked.push(f);});
     p.name=vals.name;p.title=vals.title;p.dept=vals.dept;p.tags=vals.tags;p.school=vals.school;p.exp=vals.exp;
@@ -1821,7 +1845,7 @@ function saveNodeModal(){
     if(p.title!==title){if(!wasTbd)logManual(p,'title',p.title,title);p.title=title;}
     if((p.dept||'')!==dept){if(!wasTbd)logManual(p,'dept',p.dept,dept);p.dept=dept;}
     if((p.reportsTo||'')!==(reportsTo||'')){
-      if(!wasTbd)logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));
+      if(!wasTbd){logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));markManualReporting(p);}
       p.reportsTo=reportsTo;
     }
     [['sourceUrl',sourceUrl],['sourceDate',sourceDate],['verifiedAt',verifiedAt],['confidence',confidence]].forEach(function(pair){
@@ -1846,6 +1870,65 @@ function saveNodeModal(){
   }
   document.getElementById('nodeModal').classList.remove('on');
   save();renderAll();
+}
+function markManualReporting(p){
+  p.locked=p.locked||[];
+  if(!p.locked.includes('reportsTo'))p.locked.push('reportsTo');
+  delete p.reportingAI;
+}
+
+var reportingCompany='';
+var reportingRequest=0;
+async function refreshReporting(enqueue){
+  var company=state.company;
+  if(!mappingReady||!company)return;
+  var request=++reportingRequest;
+  var button=document.getElementById('reportingRun');
+  var status=document.getElementById('reportingStatus');
+  var results=document.getElementById('reportingResults');
+  button.disabled=true;
+  status.textContent=enqueue?'正在安排校准…':'正在读取校准结果…';
+  try{
+    var response=await supabaseClient.rpc('hdl_reporting_company',{company_key:company,enqueue:Boolean(enqueue)});
+    if(request!==reportingRequest||state.company!==company||!mappingReady)return;
+    if(response.error)throw response.error;
+    var items=response.data.items||[];
+    var waiting=items.filter(function(i){return i.queued||i.phase!=='idle';}).length;
+    status.textContent=items.length?(enqueue?'已提交校准 · ':'')+
+      (items.length-waiting)+' / '+items.length+' 人已出结果'+(waiting?' · '+waiting+' 人待跑':''):
+      '暂无可校准的人选。';
+    var labels={updated:'AI 已更新',confirmed:'与现有关系一致',future:'待生效',suggested:'AI 推断',
+      review:'待核对',unknown:'暂无证据',retry:'等待重试'};
+    results.replaceChildren(...items.map(function(item){
+      var row=document.createElement('article');row.className='org-reporting-item';
+      var name=document.createElement('button');
+      name.className='edit-link';name.type='button';name.textContent=item.name;
+      name.style.cssText='font-weight:650;padding:0;text-align:left;color:var(--brand)';
+      name.onclick=function(){openDrawer(item.id,'info');};
+      var label=document.createElement('span');label.className='type-badge';
+      var evidence=item.result;
+      label.textContent=evidence?(labels[evidence.status]||'待核对'):(item.phase==='idle'?'待校准':'校准中');
+      row.append(name,label);
+      var detail=document.createElement('p');detail.className='hint';
+      detail.textContent='当前上级 '+(item.current_id?nodeName(item.current_id):'未录入');
+      if(evidence?.manager)detail.textContent+=' · '+(evidence.relation==='functional'?'职能线 ':'证据指向 ')+evidence.manager;
+      if(evidence?.division)detail.textContent+=' · '+evidence.division;
+      if(evidence?.effective_date)detail.textContent+=' · 生效日 '+evidence.effective_date;
+      row.append(detail);
+      if(evidence?.reason){var note=document.createElement('p');note.className='hint';note.textContent=evidence.reason;row.append(note);}
+      if(validSource(evidence?.url)){
+        var link=document.createElement('a');link.href=evidence.url;link.target='_blank';link.rel='noopener noreferrer';
+        link.className='hint source-link';link.textContent='查看公开来源 ↗';row.append(link);
+        if(evidence.quote){var quote=document.createElement('p');quote.className='report-proof';quote.textContent=evidence.quote;row.append(quote);}
+      }
+      return row;
+    }));
+  }catch(error){
+    if(request!==reportingRequest||state.company!==company||!mappingReady)return;
+    status.textContent=error.code==='PGRST202'?'请先在 Supabase 运行 AI 汇报关系校准 SQL。':'暂时无法读取校准结果，请稍后再试。';
+  }finally{
+    if(request===reportingRequest)button.disabled=false;
+  }
 }
 /* SECTION: company edit */
 var companyEditId=null;
@@ -2102,7 +2185,11 @@ async function refreshSharedBoard(){
   }finally{
     sharedLoadPending=false;
     clearTimeout(sharedRunPoll);
-    if(mappingReady)sharedRunPoll=setTimeout(refreshSharedBoard,activeSharedRun?6000:30000);
+    if(mappingReady){
+      if(state.view==='org'&&document.getElementById('reportingPanel').open
+        &&!document.getElementById('reportingRun').disabled)refreshReporting();
+      sharedRunPoll=setTimeout(refreshSharedBoard,activeSharedRun?6000:30000);
+    }
   }
 }
 async function confirmMappingRefresh(projectUrl, headers) {
@@ -2226,6 +2313,10 @@ function bind(){
   document.querySelectorAll('#updFilter .chip').forEach(function(c){
     c.addEventListener('click',function(){state.updFilter=c.dataset.f;renderUpdates();});
   });
+  document.getElementById('reportingPanel').addEventListener('toggle',function(e){
+    if(e.target.open)refreshReporting();
+  });
+  document.getElementById('reportingRun').addEventListener('click',function(){refreshReporting(true);});
   document.getElementById('editModeBtn').addEventListener('click',function(){
     state.editMode=!state.editMode;renderOrg();
     toast(state.editMode?'编辑模式已开启：点节点可编辑/删除，点「＋下属」添加下级':'已退出编辑模式');
@@ -2331,6 +2422,12 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
       var panel=document.getElementById(id);if(panel)panel.replaceChildren();
     });
+    ++reportingRequest;
+    reportingCompany='';
+    document.getElementById('reportingPanel').open=false;
+    document.getElementById('reportingStatus').textContent='';
+    document.getElementById('reportingResults').replaceChildren();
+    document.getElementById('reportingRun').disabled=false;
     DB=null;
     sharedBoard=null;
     remoteCache={};

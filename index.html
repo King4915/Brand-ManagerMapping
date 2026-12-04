@@ -488,6 +488,16 @@ input[type=checkbox]{accent-color:var(--brand)}
 .org-concurrent-label{font-weight:650;color:var(--sub)}
 .tree .org-branch-head .org-concurrent-role{color:#44586B}
 .tree .node:has(.org-concurrent-role) .tt{margin-top:2px}
+
+/* Titles and qualification notes are readable on the chart itself. */
+.tree .node{width:clamp(194px,15vw,216px);min-height:98px;padding:11px 13px;box-sizing:border-box}
+.tree .node .nm{display:block;overflow:visible;font-size:15px;line-height:1.4;font-weight:680;
+  white-space:normal;overflow-wrap:anywhere}
+.tree .node .nm.org-title-long{font-size:13.5px}
+.tree .node .tt{font-size:12px;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.tree .node .org-concurrent-role{font-size:12px;line-height:1.45}
+.org-title-notes{margin:2px 0 6px;color:var(--sub);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:720px){.tree .node{width:158px;padding:9px}.tree .node .nm{font-size:14px}.tree .node .nm.org-title-long{font-size:13px}}
 </style>
 </head>
 <body>
@@ -1211,18 +1221,41 @@ function renderCompanyChips(){
     box.appendChild(b);
   });
 }
-function compactRole(value){
-  var roles=String(value||'职位待补充').trim().split(/\s*(?:[（(]\s*)?兼(?:任)?(?!职)\s*/);
-  function shortTitle(part){
-    var title=part.trim().replace(/[（(]\s*(?:负责|分管|覆盖)[^）)]*[）)]\s*$/,'').trim();
-    if(!/[（(]/.test(title))title=title.replace(/[）)]$/,'').trim();
-    return title
-      .replace(/首席营销官\s*[（(]\s*CDMO\s*[）)]/gi,' CDMO')
-      .replace(/副首席执行官/g,'副 CEO')
-      .replace(/首席执行官/g,' CEO')
-      .replace(/\s+/g,' ').trim();
+function displayOrgTitle(value){
+  var original=String(value||'职位待补充').trim()||'职位待补充';
+  var roles=[''];
+  var notes=[];
+  function addRoleText(text){
+    var pieces=text.split(/\s*兼(?:任)?(?!职)\s*/);
+    roles[roles.length-1]+=pieces.shift();
+    roles.push(...pieces);
   }
-  return {primary:shortTitle(roles[0])||'职位待补充',secondary:roles.slice(1).map(shortTitle).filter(Boolean)};
+  for(var cursor=0;cursor<original.length;){
+    var start=original.slice(cursor).search(/[（(]/);
+    if(start<0){addRoleText(original.slice(cursor));break;}
+    start+=cursor;
+    addRoleText(original.slice(cursor,start));
+    var end=start+1,depth=1;
+    while(end<original.length&&depth){
+      if(/[（(]/.test(original[end]))depth++;
+      if(/[）)]/.test(original[end]))depth--;
+      end++;
+    }
+    if(depth){addRoleText(original.slice(start));break;}
+    var inner=original.slice(start+1,end-1).trim();
+    if(/^兼(?:任)?(?!职)/.test(inner))addRoleText(inner);
+    else if(inner)notes.push(inner);
+    cursor=end;
+  }
+  function concise(text){
+    return text.replace(/副首席执行官/g,'副 CEO').replace(/首席执行官/g,' CEO').replace(/\s+/g,' ').trim();
+  }
+  var primary=concise(roles[0])||'职位待补充';
+  if(notes.includes('CDMO')&&/首席营销官$/.test(primary)){
+    primary=primary.replace(/首席营销官$/,' CDMO').trim();
+    notes=notes.filter(function(note){return note!=='CDMO';});
+  }
+  return {primary:primary,secondary:roles.slice(1).map(concise).filter(Boolean),notes:notes};
 }
 function buildNode(p,temporary){
   var el=cloneTpl('t-node');
@@ -1245,7 +1278,7 @@ function buildNode(p,temporary){
     if(temporary)el.classList.add('temporary-position');
     else if(!p.reportsTo)el.classList.add('root');
     var status=p.employmentStatus==='departed'?'已离任':(p.status||'未建联');
-    var compact=compactRole(p.title);
+    var compact=displayOrgTitle(p.title);
     fill(el,{name:compact.primary,title:p.name,status:status});
     if(compact.secondary.length){
       var concurrent=document.createElement('div');
@@ -1258,6 +1291,12 @@ function buildNode(p,temporary){
       concurrent.title=p.title;
       el.querySelector('.tt').before(concurrent);
     }
+    if(compact.notes.length){
+      var notes=document.createElement('div');
+      notes.className='org-title-notes';
+      notes.textContent=compact.notes.join(' · ');
+      el.querySelector('.node-meta').before(notes);
+    }
     if(status==='未建联')el.querySelector('.st').hidden=true;
     el.querySelector('.dot').style.background=['var(--sub)','var(--blue)','var(--brand)','var(--amber)','var(--purple)','var(--green)','var(--red)'][statusIdx(p.status)];
     var flags=el.querySelector('.flags');
@@ -1267,6 +1306,8 @@ function buildNode(p,temporary){
   }
   var role=el.querySelector('.nm');
   role.title=(p.vacancy?p.name:p.title)||role.textContent;
+  var units=Array.from(role.textContent).reduce(function(n,char){return n+(char.codePointAt(0)>127?1:.58);},0);
+  if(units>22)role.classList.add('org-title-long');
   if(state.query&&!matchQ(p,state.query))el.classList.add('dim');
   if(state.editMode){
     var acts=document.createElement('div');acts.className='node-acts';
@@ -1288,6 +1329,20 @@ function buildNode(p,temporary){
 function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(s==='owner_unknown'?'负责人未知':'组织信息待补充');}
 var orgBranchOpen=new Map();
 var orgLocateId=null;
+var orgMeasureFrame=0;
+function alignOrgCards(){
+  cancelAnimationFrame(orgMeasureFrame);
+  orgMeasureFrame=requestAnimationFrame(function(){
+    var cards=Array.from(document.querySelectorAll('#orgTree .node[data-depth]'));
+    if(!cards.length||!cards[0].getClientRects().length)return;
+    cards.forEach(function(card){card.style.removeProperty('min-height');});
+    var heights=new Map();
+    cards.forEach(function(card){
+      heights.set(card.dataset.depth,Math.max(heights.get(card.dataset.depth)||0,Math.ceil(card.getBoundingClientRect().height)));
+    });
+    cards.forEach(function(card){card.style.minHeight=heights.get(card.dataset.depth)+'px';});
+  });
+}
 function renderOrg(){
   var co=null;DB.companies.forEach(function(c){if(c.id===state.company)co=c;});
   if(!co){co=DB.companies[0]||null;state.company=co?.id||'';}
@@ -1336,6 +1391,7 @@ function renderOrg(){
     var li=document.createElement('li');
     if(isTemporary)li.classList.add('report-proposed');
     var node=buildNode(p,isTemporary&&!p.vacancy);
+    node.dataset.depth=depth;
     if(isBranchHead)node.classList.add('org-branch-head');
     if(placementLabel&&!p.vacancy){
       var label=document.createElement('div');
@@ -1407,6 +1463,7 @@ function renderOrg(){
   companyRoot.append(companyLabel,positions);
   rootUl.appendChild(companyRoot);
   tree.appendChild(rootUl);
+  alignOrgCards();
 }
 /* SECTION: list view */
 function renderListFilters(){
@@ -2605,6 +2662,7 @@ function bind(){
   document.querySelectorAll('#updFilter .chip').forEach(function(c){
     c.addEventListener('click',function(){state.updFilter=c.dataset.f;renderUpdates();});
   });
+  window.addEventListener('resize',alignOrgCards);
   document.getElementById('reportingOpen').addEventListener('click',function(){
     document.getElementById('reportingPanel').showModal();
     refreshReporting();

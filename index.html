@@ -397,7 +397,7 @@ input[type=checkbox]{accent-color:var(--brand)}
 
 <main class="wrap">
   <section class="brand-banner" aria-labelledby="overviewTitle">
-    <h2 id="overviewTitle">消费品营销人才</h2>
+    <h2 id="overviewTitle">消费品行业</h2>
     <div class="stats" id="statsBar"></div>
     <span class="brand-org" id="brandDate"></span>
   </section>
@@ -1201,6 +1201,22 @@ function allUpdates(){
   return arr;
 }
 function updTypeLabel(t){return t==='ai'?'公开动态':(t==='manual'?'人工编辑':'待核实冲突');}
+function appendUpdateSource(target,source){
+  var cursor=0;
+  for(var match of source.matchAll(/https?:\/\/[^\s<>"“”‘’（）。，；、]+/gi)){
+    var url=match[0];
+    if(!validSource(url))continue;
+    target.append(source.slice(cursor,match.index));
+    var link=document.createElement('a');
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.textContent=url;
+    target.append(link);
+    cursor=match.index+url.length;
+  }
+  target.append(source.slice(cursor));
+}
 function buildUpdItem(p,u,showWho){
   var el=cloneTpl('t-upd');
   var who=el.querySelector('[data-f="who"]');
@@ -1209,10 +1225,15 @@ function buildUpdItem(p,u,showWho){
   var badge=el.querySelector('[data-f="type"]');badge.textContent=updTypeLabel(u.type);badge.classList.add(u.type);
   el.querySelector('.rail .dot').style.background=u.type==='ai'?'var(--blue)':(u.type==='manual'?'var(--green)':'var(--red)');
   fill(el,{date:u.date,field:(FIELD_LABEL[u.field]||u.field)+'：',before:u.before||'（空）',after:u.after});
-  var srcBits=[];
-  if(u.type==='manual'){srcBits.push('编辑人：'+(u.by||'我'));}
-  else{if(u.source)srcBits.push('来源：'+u.source);if(u.confidence)srcBits.push('置信度：'+u.confidence);}
-  el.querySelector('[data-f="src"]').textContent=srcBits.join(' · ');
+  var sourceLine=el.querySelector('[data-f="src"]');
+  if(u.type==='manual')sourceLine.textContent='编辑人：'+(u.by||'我');
+  else{
+    if(u.source){
+      sourceLine.append('来源：');
+      appendUpdateSource(sourceLine,String(u.source));
+    }
+    if(u.confidence)sourceLine.append((u.source?' · ':'')+'置信度：'+u.confidence);
+  }
   if(u.type==='conflict'){
     if(!u.resolved){
       var rz=el.querySelector('.resolve');rz.style.display='';

@@ -157,12 +157,6 @@ main{padding:18px 0 24px}
 .tree>ul{padding:0}
 .tree>ul.org-roots>li{padding-top:0}
 .tree>ul.org-roots>li::before,.tree>ul.org-roots>li::after{display:none}
-.org-unassigned{border-top:1px solid var(--line);background:var(--field);padding:12px var(--panel-inset) 16px}
-.org-unassigned-title{font-size:14px;color:var(--brand);margin-bottom:3px}
-.org-unassigned-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.org-unassigned-list .node{width:min(192px,100%);min-height:auto;border-top-width:1px}
-.org-unassigned-list .node .nm{min-height:22px}
-.org-unassigned-list .node .tt{overflow-wrap:anywhere}
 .tree li{display:flex;flex:none;flex-direction:column;align-items:center;position:relative;padding:var(--branch-gap) 9px 0}
 .tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:1px solid var(--connector);width:50%;height:var(--branch-gap);pointer-events:none}
 .tree li::after{left:50%;right:auto;border-left:1px solid var(--connector)}
@@ -437,6 +431,13 @@ input[type=checkbox]{accent-color:var(--brand)}
 .reporting-summary{border-radius:17px}
 .org-reporting-item{border-radius:15px}
 .org-reporting-item .type-badge,#reportingRun{border-radius:999px}
+
+/* Company ownership can group roles without identifying an unverified supervisor. */
+.org-company-anchor{padding:8px 15px;border:1px solid #C5D4E2;border-radius:20px;
+  background:#E8EFF6;color:var(--brand);font-size:13px;font-weight:650;text-align:center}
+.tree li.report-proposed:last-child::before{border-right-style:dashed}
+.tree .node.temporary-position{border:1px dashed #C8A96D;background:#FFFCF4;box-shadow:none}
+.tree .node.temporary-position:hover,.tree .node.temporary-position.node-selected{border-color:var(--brand)}
 </style>
 </head>
 <body>
@@ -497,12 +498,7 @@ input[type=checkbox]{accent-color:var(--brand)}
         </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
-      <section id="orgUnassigned" class="org-unassigned" hidden aria-labelledby="orgUnassignedHeading">
-        <h3 class="org-unassigned-title" id="orgUnassignedHeading">汇报关系待核实<span id="orgUnassignedCount"></span></h3>
-        <p class="hint">这些人选尚无足够依据挂到具体上级。</p>
-        <div class="org-unassigned-list" id="orgUnassignedList"></div>
-      </section>
-      <p class="org-note" id="orgNote">点击卡片可查看详情。虚线框表示待补全岗位，虚线连线表示 AI 推断的汇报关系。上级未知的人选单独列出。</p>
+      <p class="org-note" id="orgNote">公司节点表示组织归属。岗位卡片内显示对应候选人，虚线表示上级待确认或临时挂靠。</p>
     </div>
   </section>
 
@@ -1110,7 +1106,10 @@ function descendants(id){
 }
 function nodeName(id){if(!id)return '（顶层）';var p=person(id);return p?(p.name+'｜'+p.title):id;}
 function logManual(p,field,before,after){
-  if((before||'')!==(after||'')){p.updates.push(U(uid(),today(),'manual',field,before||'',after||'','','我'));}
+  if((before||'')!==(after||'')){
+    p.updates=p.updates||[];
+    p.updates.push(U(uid(),today(),'manual',field,before||'',after||'','','我'));
+  }
 }
 function reportsOptions(sel,companyId,excludeId,value){
   sel.innerHTML='';
@@ -1163,7 +1162,7 @@ function renderCompanyChips(){
     box.appendChild(b);
   });
 }
-function buildNode(p){
+function buildNode(p,temporary){
   var el=cloneTpl('t-node');
   el.dataset.personId=p.id;
   if(p.vacancy){
@@ -1181,8 +1180,10 @@ function buildNode(p){
       el.appendChild(proofLink);
     }
   }else{
-    if(!p.reportsTo)el.classList.add('root');
-    fill(el,{name:p.name,title:p.title||'职位待核实',status:p.employmentStatus==='departed'?'已离任':(p.status||'未建联')});
+    if(temporary)el.classList.add('temporary-position');
+    else if(!p.reportsTo)el.classList.add('root');
+    var status=p.employmentStatus==='departed'?'已离任':(p.status||'未建联');
+    fill(el,{name:p.title||'职位待补充',title:(temporary?'候选人 · ':'')+p.name,status:status});
     el.querySelector('.dot').style.background=['var(--sub)','var(--blue)','var(--brand)','var(--amber)','var(--purple)','var(--green)','var(--red)'][statusIdx(p.status)];
     var flags=el.querySelector('.flags');
     if(p.followUp){var f=cloneTpl('t-flag');f.classList.add('fu');f.textContent='跟';f.title='待跟进：'+p.followUp;flags.appendChild(f);}
@@ -1235,70 +1236,63 @@ function renderOrg(){
   var members=DB.people.filter(function(p){return p.company===state.company;});
   var byId=new Map(members.map(function(p){return [p.id,p];}));
   var graph=new Map();
-  members.forEach(function(p){
-    if(p.reportsTo&&byId.has(p.reportsTo))graph.set(p.id,p.reportsTo);
-  });
-  members.forEach(function(p){
-    if(p.reportsTo||!byId.has(p.reportingProposedTo))return;
-    var parent=p.reportingProposedTo;
-    var seen=new Set([p.id]);
-    while(parent){
-      if(seen.has(parent))return;
-      seen.add(parent);
-      parent=graph.get(parent);
+  function attach(child,parent){
+    if(!byId.has(parent))return;
+    var cursor=parent;
+    while(cursor){
+      if(cursor===child)return;
+      cursor=graph.get(cursor);
     }
-    graph.set(p.id,p.reportingProposedTo);
-  });
-  function buildUl(parentId){
-    var kids=members.filter(function(p){return graph.get(p.id)===parentId;});
-    if(!kids.length)return null;
-    var ul=document.createElement('ul');
-    kids.forEach(function(k){
-      var li=document.createElement('li');
-      var node=buildNode(k);
-      if(!k.reportsTo&&k.reportingProposedTo===parentId){
-        li.classList.add('report-proposed');
-        var label=document.createElement('div');label.className='report-proposed-caption';label.textContent='AI 推断汇报';
-        node.appendChild(label);
-      }
-      li.appendChild(node);
-      var sub=buildUl(k.id);
-      if(sub)li.appendChild(sub);
-      ul.appendChild(li);
-    });
-    return ul;
+    graph.set(child,parent);
   }
-  var roots=members.filter(function(p){return !graph.has(p.id);});
+  members.forEach(function(p){attach(p.id,p.reportsTo);});
+  members.forEach(function(p){if(!p.reportsTo)attach(p.id,p.reportingProposedTo);});
   var parents=new Set(graph.values());
-  var unassigned=roots.filter(function(p){
-    return !p.vacancy&&!parents.has(p.id)&&!(p.locked||[]).includes('reportsTo');
-  });
-  var separate=new Set(unassigned.map(function(p){return p.id;}));
+  function buildBranch(p,isTemporary,placementLabel){
+    var li=document.createElement('li');
+    if(isTemporary)li.classList.add('report-proposed');
+    var node=buildNode(p,isTemporary&&!p.vacancy);
+    if(placementLabel&&!p.vacancy){
+      var label=document.createElement('div');
+      label.className='report-proposed-caption';label.textContent=placementLabel;
+      node.appendChild(label);
+    }
+    li.appendChild(node);
+    var children=members.filter(function(child){return graph.get(child.id)===p.id;});
+    if(children.length){
+      var ul=document.createElement('ul');
+      children.forEach(function(child){
+        var proposed=!child.reportsTo&&child.reportingProposedTo===p.id;
+        var temporary=proposed||Boolean(p.vacancy);
+        ul.appendChild(buildBranch(child,temporary,proposed?'AI 推断汇报':temporary?'暂挂 · 上级岗位待补全':''));
+      });
+      li.appendChild(ul);
+    }
+    return li;
+  }
+
+  if(!members.length){
+    var empty=document.createElement('div');
+    empty.className='empty';
+    var title=document.createElement('b');
+    title.textContent='该公司还没有架构节点';empty.append(title,'点击「＋ 顶层节点」开始绘制');
+    tree.appendChild(empty);return;
+  }
   var rootUl=document.createElement('ul');
   rootUl.className='org-roots';
-  roots.forEach(function(r){
-    if(separate.has(r.id))return;
-    var li=document.createElement('li');
-    li.appendChild(buildNode(r));
-    var sub=buildUl(r.id);
-    if(sub)li.appendChild(sub);
-    rootUl.appendChild(li);
+  var companyRoot=document.createElement('li');
+  var companyLabel=document.createElement('div');
+  companyLabel.className='org-company-anchor';
+  companyLabel.textContent=co?[co.name,co.en].filter(Boolean).join(' ')+' · 公司架构':'公司架构';
+  var positions=document.createElement('ul');
+  positions.className='org-company-positions';
+  members.filter(function(p){return !graph.has(p.id);}).forEach(function(p){
+    var isUnplaced=!p.vacancy&&!(p.locked||[]).includes('reportsTo')&&(!parents.has(p.id)||Boolean(p.reportsTo));
+    positions.appendChild(buildBranch(p,isUnplaced,isUnplaced?'上级待确认':''));
   });
-  if(!members.length){
-    var em2=document.createElement('div');em2.className='empty';
-    var b=document.createElement('b');b.textContent='该公司还没有架构节点';em2.appendChild(b);
-    em2.appendChild(document.createTextNode('点击右上「＋顶层节点」开始绘制，或「编辑架构」中添加'));
-    tree.appendChild(em2);
-  }else if(rootUl.childElementCount){tree.appendChild(rootUl);}
-  else{
-    var waiting=document.createElement('div');waiting.className='empty';
-    waiting.textContent='暂无可绘制的汇报关系。可查看下方待核实人选。';
-    tree.appendChild(waiting);
-  }
-  var unresolved=document.getElementById('orgUnassigned');
-  unresolved.hidden=!unassigned.length;
-  document.getElementById('orgUnassignedCount').textContent=unassigned.length?' · '+unassigned.length+' 人':'';
-  document.getElementById('orgUnassignedList').replaceChildren(...unassigned.map(buildNode));
+  companyRoot.append(companyLabel,positions);
+  rootUl.appendChild(companyRoot);
+  tree.appendChild(rootUl);
 }
 /* SECTION: list view */
 function renderListFilters(){
@@ -1489,7 +1483,7 @@ function viewPersonInOrg(p){
   state.company=p.company;state.view='org';state.query='';
   document.getElementById('searchInput').value='';
   renderAll();
-  var node=Array.from(document.querySelectorAll('#orgTree [data-person-id],#orgUnassignedList [data-person-id]')).find(function(el){return el.dataset.personId===p.id;});
+  var node=Array.from(document.querySelectorAll('#orgTree [data-person-id]')).find(function(el){return el.dataset.personId===p.id;});
   if(node){node.classList.add('node-selected');node.scrollIntoView({block:'nearest',inline:'center'});}
 }
 var sourcedReview=null;
@@ -2606,7 +2600,7 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     ['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'].forEach(function(id){
       document.getElementById(id).classList.remove('on');
     });
-    ['orgTree','orgUnassignedList','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
+    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
       var panel=document.getElementById(id);if(panel)panel.replaceChildren();
     });
     ++reportingRequest;

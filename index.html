@@ -251,6 +251,19 @@ main{padding:18px 0 24px}
 .upd .resolved-note{font-size:12px}
 .org-alert-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:11px 15px;border-bottom:1px solid var(--line)}
 .org-alert-item:last-child{border-bottom:0}
+.org-alert-section{padding:0;margin:0}
+.org-alert-section+.org-alert-section{border-top:1px solid var(--line)}
+.org-alert-section-head,.org-alert-list-controls{display:flex;align-items:center;gap:8px;padding:8px var(--panel-inset)}
+.org-alert-section-head{background:var(--field);border-bottom:1px solid var(--line)}
+.org-alert-section-head h3{margin:0;font-size:13px;font-weight:680;color:var(--ink)}
+.org-alert-count{font-size:11px;color:var(--sub);padding:2px 7px;border:1px solid var(--line);border-radius:999px;line-height:1.35}
+.org-alert-count.attention{color:var(--amber);background:var(--attention-bg);border-color:var(--attention-line)}
+.org-alert-list-controls{border-top:1px solid var(--line);justify-content:flex-start;flex-wrap:wrap}
+.org-alert-disclosure::before{content:'▸';margin-inline-end:6px}
+.org-alert-disclosure[aria-expanded="true"]::before{content:'▾'}
+#orgAlertList [hidden]{display:none!important}
+#orgAlertHeading{scroll-margin-top:120px}
+
 .org-alert-meta,.org-review-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .org-alert-who{padding:0;font-size:14px;font-weight:650;text-align:left;overflow-wrap:anywhere}
 .org-alert-who:disabled{opacity:1;color:var(--ink);cursor:default}
@@ -644,8 +657,30 @@ input[type=checkbox]{accent-color:var(--brand)}
       <div class="empty" id="aiQueueEmpty" style="display:none"><b>目前没有待确认人选</b>运行一次寻访，或稍后刷新列表。</div>
     </div>
     <div class="panel" id="orgAlertPanel" style="margin-top:16px">
-      <div class="panel-hd"><h2>架构变动提醒</h2><span class="hint">查看职位、部门和汇报关系的公开变动，核实后更新资料。</span><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
-      <div id="orgAlertList"></div>
+      <div class="panel-hd"><h2 id="orgAlertHeading" tabindex="-1">架构变动提醒</h2><button class="btn ghost small" id="orgAlertRefreshBtn">一键核查在库变动</button></div>
+      <div id="orgAlertList">
+        <section class="org-alert-section" id="orgAlertPending" aria-labelledby="orgAlertPendingHeading" hidden>
+          <div class="org-alert-section-head"><h3 id="orgAlertPendingHeading">待核对</h3><span class="org-alert-count attention" id="orgAlertPendingCount"></span></div>
+          <div id="orgAlertPendingRows"></div>
+          <div class="org-alert-list-controls" id="orgAlertPendingControls" hidden>
+            <button class="btn ghost small" id="orgAlertPendingMore" type="button"></button>
+            <button class="btn ghost small" id="orgAlertPendingLess" type="button" hidden>只看最近 3 条</button>
+          </div>
+        </section>
+        <section class="org-alert-section" id="orgAlertHistory" aria-labelledby="orgAlertHistoryHeading" hidden>
+          <div class="org-alert-section-head"><h3 id="orgAlertHistoryHeading">最近记录</h3><span class="org-alert-count" id="orgAlertHistoryCount"></span></div>
+          <div id="orgAlertRecentRows"></div>
+          <div class="org-alert-list-controls" id="orgAlertHistoryControls" hidden>
+            <button class="btn ghost small org-alert-disclosure" id="orgAlertHistoryToggle" type="button" aria-controls="orgAlertOlder" aria-expanded="false"></button>
+          </div>
+          <div id="orgAlertOlder" hidden>
+            <div id="orgAlertOlderRows"></div>
+            <div class="org-alert-list-controls" id="orgAlertOlderControls" hidden>
+              <button class="btn ghost small" id="orgAlertOlderMore" type="button"></button>
+            </div>
+          </div>
+        </section>
+      </div>
       <div class="empty" id="orgAlertEmpty" hidden><b>暂无架构变动提醒</b>发现任职变化后，会显示在这里。</div>
     </div>
     <div class="panel" style="margin-top:16px">
@@ -2940,6 +2975,8 @@ var activeSharedRun='';
 var sharedRunNote='';
 var sharedRunResult='';
 var sharedRunPoll=0;
+var orgAlertPendingLimit=3;
+var orgAlertOlderLimit=0;
 async function getBoardHeaders(){
   var auth=await supabaseClient.auth.getSession();
   var token=auth.data.session&&auth.data.session.access_token;
@@ -2960,8 +2997,6 @@ function renderSharedTasks(){
   var last=sharedBoard.jobs.find(function(job){return job.kind==='discovery';});
   document.getElementById('schedLastRun').textContent=sharedDate(last?.started_at)||'尚未运行';
   document.getElementById('schedPending').textContent=(sharedBoard.pendingLeads??sharedBoard.leads.length)+' 条';
-  var box=document.getElementById('orgAlertList');
-  box.replaceChildren();
   var unreadThrough=0;
   try{unreadThrough=Number(localStorage.getItem('hdl_mapping_seen')||0);}catch(e){}
   if(state.view==='updates'||state.view==='ai'){
@@ -2973,41 +3008,74 @@ function renderSharedTasks(){
   document.getElementById('orgAlertText').textContent=unread?unread+' 条架构更新可查看':'';
   var badge=document.getElementById('orgAlertBadge');
   badge.hidden=!unread;badge.textContent=unread;
-  document.getElementById('orgAlertEmpty').hidden=Boolean(sharedBoard.alerts.length);
-  sharedBoard.alerts.slice(0,12).forEach(function(alert){
-    var row=cloneTpl('t-org-alert');
-    var isRecord=alert.kind==='record';
-    var detail=String(alert.detail||'').trim();
-    var isJoin=isRecord&&detail==='加入架构';
-    var label=isJoin?'已加入架构':isRecord?'架构记录':alert.applied_at?'已更新架构':'待核对';
-    fill(row,{who:alert.person_name,type:label,date:sharedDate(alert.created_at),detail:isJoin?'':detail});
-    row.querySelector('[data-f="type"]').classList.add(isRecord||alert.applied_at?'done':'pending');
-    row.querySelector('[data-f="detail"]').hidden=isJoin||!detail;
-    if(alert.created_at)row.querySelector('time').dateTime=alert.created_at;
-    var controls=row.querySelector('.org-review-actions');
-    var who=row.querySelector('[data-f="who"]');
-    var ref=String(alert.applied_record_id||alert.fingerprint||'').split('|')[0];
-    var matches=candidateMatches(alert.person_name,alert.company_id,ref.startsWith('person:')?ref.slice(7):'');
-    var match=matches.length===1?matches[0]:null;
-    if(match)who.onclick=function(){openDrawer(match.id,'info');};
-    else who.disabled=true;
-    if(validSource(alert.source_url)){
-      var link=document.createElement('a');
-      link.href=alert.source_url;link.target='_blank';link.rel='noopener noreferrer';
-      link.textContent='查看来源 ↗';link.className='source-link';
-      controls.append(link);
-    }
-    if(isRecord||alert.applied_at){
-      if(match){
-        addAlertAction(controls,'查看架构',function(){viewPersonInOrg(match);});
-        addAlertAction(controls,'编辑节点',function(){openNodeModal(match.id,null);});
-      }
-    }else if(validSource(alert.source_url)){
-      addAlertAction(controls,'更新架构',function(button){return acceptAlert(alert,button);},true);
-    }
-    controls.hidden=controls.childElementCount===0;
-    box.append(row);
+  renderOrgAlertList(sharedBoard.alerts);
+}
+function renderOrgAlertList(alerts){
+  var pending=[],history=[];
+  alerts.forEach(function(alert){
+    (alert.kind==='record'||alert.applied_at?history:pending).push(alert);
   });
+  var olderCount=Math.max(0,history.length-3);
+  var pendingMoreCount=Math.min(6,Math.max(0,pending.length-orgAlertPendingLimit));
+  var olderMoreCount=Math.min(6,Math.max(0,olderCount-orgAlertOlderLimit));
+  function rows(id,items){
+    document.getElementById(id).replaceChildren(...items.map(buildOrgAlertRow));
+  }
+  function hidden(id,value){document.getElementById(id).hidden=value;}
+  function label(id,value){document.getElementById(id).textContent=value;}
+  hidden('orgAlertEmpty',alerts.length>0);
+  hidden('orgAlertPending',!pending.length);
+  hidden('orgAlertHistory',!history.length);
+  label('orgAlertPendingCount',pending.length+' 条');
+  label('orgAlertHistoryCount',history.length+' 条');
+  rows('orgAlertPendingRows',pending.slice(0,orgAlertPendingLimit));
+  rows('orgAlertRecentRows',history.slice(0,3));
+  rows('orgAlertOlderRows',history.slice(3,3+orgAlertOlderLimit));
+  hidden('orgAlertPendingControls',pending.length<=3);
+  hidden('orgAlertPendingMore',!pendingMoreCount);
+  hidden('orgAlertPendingLess',orgAlertPendingLimit<=3||pending.length<=3);
+  label('orgAlertPendingMore','再看 '+pendingMoreCount+' 条待核对');
+  hidden('orgAlertHistoryControls',!olderCount);
+  hidden('orgAlertOlder',orgAlertOlderLimit===0||!olderCount);
+  hidden('orgAlertOlderControls',!olderMoreCount);
+  var disclosure=document.getElementById('orgAlertHistoryToggle');
+  disclosure.textContent=orgAlertOlderLimit?'收起较早记录':'展开较早记录 · '+olderCount+' 条';
+  disclosure.setAttribute('aria-expanded',String(orgAlertOlderLimit>0&&olderCount>0));
+  label('orgAlertOlderMore','再看 '+olderMoreCount+' 条记录');
+}
+function buildOrgAlertRow(alert){
+  var row=cloneTpl('t-org-alert');
+  var isRecord=alert.kind==='record';
+  var detail=String(alert.detail||'').trim();
+  var isJoin=isRecord&&detail==='加入架构';
+  var label=isJoin?'已加入架构':isRecord?'架构记录':alert.applied_at?'已更新架构':'待核对';
+  fill(row,{who:alert.person_name,type:label,date:sharedDate(alert.created_at),detail:isJoin?'':detail});
+  row.querySelector('[data-f="type"]').classList.add(isRecord||alert.applied_at?'done':'pending');
+  row.querySelector('[data-f="detail"]').hidden=isJoin||!detail;
+  if(alert.created_at)row.querySelector('time').dateTime=alert.created_at;
+  var controls=row.querySelector('.org-review-actions');
+  var who=row.querySelector('[data-f="who"]');
+  var ref=String(alert.applied_record_id||alert.fingerprint||'').split('|')[0];
+  var matches=candidateMatches(alert.person_name,alert.company_id,ref.startsWith('person:')?ref.slice(7):'');
+  var match=matches.length===1?matches[0]:null;
+  if(match)who.onclick=function(){openDrawer(match.id,'info');};
+  else who.disabled=true;
+  if(validSource(alert.source_url)){
+    var link=document.createElement('a');
+    link.href=alert.source_url;link.target='_blank';link.rel='noopener noreferrer';
+    link.textContent='查看来源 ↗';link.className='source-link';
+    controls.append(link);
+  }
+  if(isRecord||alert.applied_at){
+    if(match){
+      addAlertAction(controls,'查看架构',function(){viewPersonInOrg(match);});
+      addAlertAction(controls,'编辑节点',function(){openNodeModal(match.id,null);});
+    }
+  }else if(validSource(alert.source_url)){
+    addAlertAction(controls,'更新架构',function(button){return acceptAlert(alert,button);},true);
+  }
+  controls.hidden=controls.childElementCount===0;
+  return row;
 }
 async function refreshSharedBoard(){
   if(!mappingReady||sharedLoadPending)return;
@@ -3148,7 +3216,38 @@ function bind(){
     }finally{button.disabled=false;}
   };
   ['simBtn','aiDailyRunBtn','orgAlertRefreshBtn'].forEach(function(id){document.getElementById(id).onclick=runSharedRound;});
-  document.getElementById('orgAlertGo').onclick=function(){state.view='ai';renderAll();};
+  document.getElementById('orgAlertGo').onclick=function(){
+    state.view='ai';renderAll();
+    var heading=document.getElementById('orgAlertHeading');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+  };
+  document.getElementById('orgAlertPendingMore').onclick=function(){
+    orgAlertPendingLimit+=6;
+    renderOrgAlertList(sharedBoard.alerts);
+    if(this.hidden)document.getElementById('orgAlertPendingLess').focus({preventScroll:true});
+  };
+  document.getElementById('orgAlertPendingLess').onclick=function(){
+    orgAlertPendingLimit=3;
+    renderOrgAlertList(sharedBoard.alerts);
+    document.getElementById('orgAlertPendingMore').focus({preventScroll:true});
+  };
+  document.getElementById('orgAlertHistoryToggle').onclick=function(){
+    orgAlertOlderLimit=orgAlertOlderLimit?0:6;
+    renderOrgAlertList(sharedBoard.alerts);
+  };
+  document.getElementById('orgAlertOlderMore').onclick=function(){
+    var firstNew=orgAlertOlderLimit;
+    orgAlertOlderLimit+=6;
+    renderOrgAlertList(sharedBoard.alerts);
+    if(this.hidden){
+      var row=document.getElementById('orgAlertOlderRows').children[firstNew];
+      if(row){
+        row.tabIndex=-1;
+        row.focus({preventScroll:true});
+      }
+    }
+  };
   document.getElementById('aiSchedRefreshBtn').onclick=refreshSharedBoard;
   refreshSharedTasksUI('正在连接后台…',true);
   document.querySelectorAll('#navTabs button').forEach(function(b){
@@ -3283,9 +3382,11 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     ['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'].forEach(function(id){
       document.getElementById(id).classList.remove('on');
     });
-    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
+    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertPendingRows','orgAlertRecentRows','orgAlertOlderRows','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
       var panel=document.getElementById(id);if(panel)panel.replaceChildren();
     });
+    orgAlertPendingLimit=3;orgAlertOlderLimit=0;
+    renderOrgAlertList([]);
     ++reportingRequest;
     reportingCompany='';
     orgBranchOpen.clear();orgLocateId=null;orgCanvasCenter=null;orgCanvasCompany='';

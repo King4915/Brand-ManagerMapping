@@ -229,6 +229,7 @@ main{padding:18px 0 24px}
 .sched-item .v{font-size:13px;font-weight:650;overflow-wrap:anywhere}
 .sched-item .v.red{color:var(--brand)}
 .sched-item .v.gold{color:var(--amber)}
+.ai-target{margin:12px 0;padding:8px 10px;border:1px solid var(--line,#dce1e5);border-radius:8px;font-size:13px;line-height:1.55}
 .sched-note{padding:0 14px 9px;font-size:12px;color:var(--sub)}
 
 /* Activity, follow-ups and details */
@@ -608,16 +609,16 @@ input[type=checkbox]{accent-color:var(--brand)}
   </section>
 
   <section class="view" id="view-ai">
-    <div class="ai-intro">AI 从公开网页寻找人选。查看来源并确认后，线索才会加入人选库。</div>
+    <div class="ai-intro">定时寻访覆盖看板公司里的高阶营销人选。确认来源后，可补入已有岗位，也可按公开职务新增节点。</div>
     <div class="panel">
-      <div class="panel-hd"><h2>定时寻访任务</h2><span class="hint">北京时间每天 09:00 自动运行</span><button class="btn primary small" id="aiDailyRunBtn">立即执行一轮</button><button class="btn ghost small" id="aiSchedRefreshBtn">刷新状态</button></div>
+      <div class="panel-hd"><h2>营销人才 · 定时寻访</h2><span class="hint">北京时间每天 09:00 自动运行</span><button class="btn primary small" id="aiDailyRunBtn">立即寻访</button><button class="btn ghost small" id="aiSchedRefreshBtn">刷新状态</button></div>
       <div class="sched-grid">
         <div class="sched-item"><div class="k">运行频率</div><div class="v gold">每 1 天 · 09:00（北京时间）</div></div>
         <div class="sched-item"><div class="k">上次自动运行</div><div class="v" id="schedLastRun">尚未运行</div></div>
-        <div class="sched-item"><div class="k">任务内容</div><div class="v">外部寻访 + 在库变动核查</div></div>
+        <div class="sched-item"><div class="k">任务内容</div><div class="v">高阶营销寻访 + 岗位补人</div></div>
         <div class="sched-item"><div class="k">待确认新线索</div><div class="v red" id="schedPending">—</div></div>
       </div>
-      <p class="sched-note">每轮会寻找新候选人，并核查在库人选的公开任职变化。</p>
+      <p class="sched-note">按公司轮换查找营销、品牌、品类、增长、消费者洞察和电商方向，同时补查架构里的待确认岗位。新增节点会进入汇报关系校准。</p>
       <div class="ai-actions"><span class="ai-status" id="aiDailyStatus" role="status" aria-live="polite"></span></div>
     </div>
     <div class="panel" style="margin-top:16px">
@@ -1451,7 +1452,7 @@ function renderOrg(){
   positions.className='org-company-positions';
   var topRoles=members.filter(function(p){return !graph.has(p.id);});
   function isUnplaced(p){
-    return !p.vacancy&&!(p.locked||[]).includes('reportsTo')&&(!parents.has(p.id)||Boolean(p.reportsTo));
+    return !p.vacancy&&!(p.locked||[]).includes('reportsTo')&&(p.reportingNeedsPlacement||!parents.has(p.id)||Boolean(p.reportsTo));
   }
   function isBranchHead(p){return parents.has(p.id)&&!p.vacancy&&!isUnplaced(p);}
   function rootPriority(p){return isBranchHead(p)?0:isUnplaced(p)||p.vacancy?2:1;}
@@ -1764,13 +1765,17 @@ async function renderAiQueue(){
       var card=document.createElement('article');card.className='ai-card';card.dataset.id=item.id;card.dataset.automated=String(!!item.automated);
       var draft=reviewDraftForLead(item,item.automated);
       var existing=candidateMatches(draft.name,draft.company).length>0;
+      var position=item.automated&&item.target_position_id?item.target_position_title:'';
+      var positionLabel=coName(draft.company)+' · '+(position||draft.title||'职位待核实');
+      var approveLabel=position?'确认填入岗位':(existing?'核对并更新':'确认加入架构');
       card.innerHTML='<h3>'+htmlEscape(item.candidate_name||'待识别人选')+'</h3>'+ 
         '<div class="ai-role">'+htmlEscape(item.current_company||item.target_company||'')+' · '+htmlEscape(item.current_title||'职位待核实')+'</div>'+ 
+        (!existing||position?'<p class="ai-target"><b>'+(position?'补入岗位':'新增职位节点')+'</b> '+htmlEscape(positionLabel)+'</p>':'')+
         '<div class="ai-meta"><span class="ai-confidence">线索可信度 '+htmlEscape(pct)+'</span><span class="mini">'+htmlEscape(item.department||'部门待核实')+'</span></div>'+ 
         '<p class="ai-summary">'+htmlEscape(item.summary||'暂无履历摘要')+'</p>'+ 
         (item.fit_reason?'<p class="mini">匹配理由：'+htmlEscape(item.fit_reason)+'</p>':'')+ 
         '<div class="ai-source"><b>公开来源</b>'+ (links||'<span>未提供可用来源链接，暂不建议采纳</span>')+'</div>'+ 
-        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approved" '+(links?'':'disabled')+'>'+(existing?'核对并更新':'确认并加入人选')+'</button><button class="btn ghost small" data-ai-action="rejected">忽略</button></div>';
+        '<div class="ai-actions"><button class="btn primary small" data-ai-action="approved" '+(links?'':'disabled')+'>'+approveLabel+'</button><button class="btn ghost small" data-ai-action="rejected">忽略</button></div>';
       box.appendChild(card);
     });
   }catch(e){
@@ -1803,7 +1808,12 @@ async function reviewAiSuggestion(id,decision,automated){
     if(lookup.error||!lookup.data){toast('线索已更新，请刷新后重试。');return;}
     var draft=reviewDraftForLead(lookup.data,automated);
     var matches=candidateMatches(draft.name,draft.company);
-    if(matches.length){openSourcedReview(draft,matches);return;}
+    if(automated&&lookup.data.target_position_id){
+      var position=coName(draft.company)+' · '+lookup.data.target_position_title;
+      if(!confirm('将「'+draft.name+'」填入「'+position+'」？现有汇报关系会保留。'))return;
+      clearTimeout(remoteSaveTimer);
+      if(!await syncChangedRecords()){toast('请先保存当前修改，再补入岗位。');return;}
+    }else if(matches.length){openSourcedReview(draft,matches);return;}
   }
   if(automated){
     var reviewed=await supabaseClient.rpc('hdl_mapping_review',{lead_id:id,decision:decision});
@@ -1816,10 +1826,11 @@ async function reviewAiSuggestion(id,decision,automated){
     if(reviewed.data==='duplicate'){
       await refreshFromRemote(false);
       var freshMatches=candidateMatches(draft.name,draft.company);
-      if(freshMatches.length){openSourcedReview(draft,freshMatches);return;}
+      if(!lookup.data.target_position_id&&freshMatches.length){openSourcedReview(draft,freshMatches);return;}
     }
-    var messages={approved:'线索已加入 Mapping',rejected:'线索已忽略',duplicate:'库中已有同名人选，请先核对',reviewed:'这条线索已被处理',missing_source:'缺少有效公开来源',missing_company:'对应公司已移除'};
-    if(reviewed.data==='approved')await refreshFromRemote(false);
+    var messages={approved:'已加入架构，汇报关系待校准',rejected:'线索已忽略',duplicate:'库中已有同名人选，请先核对',reviewed:'这条线索已被处理',missing_source:'缺少有效公开来源',missing_company:'对应公司已移除'};
+    Object.assign(messages,{placed:'已填入原岗位，可在组织架构中查看',position_unavailable:'岗位已有人、已确认空缺或已移除，请核对后处理线索。',position_changed:'岗位名称已变更，请忽略这条线索后重新寻访。',missing_title:'缺少可核对的职位，暂时无法新增岗位。'});
+    if(['approved','placed'].includes(reviewed.data))await refreshFromRemote(false);
     else await renderAiQueue();
     toast(messages[reviewed.data]||'线索状态已更新');
     return;
@@ -1838,12 +1849,13 @@ async function reviewAiSuggestion(id,decision,automated){
   if(duplicate){var current=reviewDraftForLead(item,false);openSourcedReview(current,candidateMatches(current.name,current.company));return;}
   var proposed=item.proposed_data||{},evidence=Array.isArray(item.evidence)?item.evidence:[],source=evidence.find(function(ev){return validSource(ev.url);});
   if(!source){toast('缺少可核实的来源链接，不能加入正式人选');return;}
-  var title=proposed.current_title||item.current_title||'职位待核实';
+  var title=String(proposed.current_title||item.current_title||'').trim();
+  if(!title){toast('缺少可核对的职位，暂时无法新增岗位。');return;}
   var personId='ai'+Date.now()+Math.floor(Math.random()*1000);
   var summary=proposed.summary||item.summary||'';
   var exp=[item.current_company||item.target_company,title,summary].filter(Boolean).join('；');
   var p=P(personId,item.candidate_name,companyId,proposed.department||item.department||'待核实',title,null,{
-    exp:exp,sourceUrl:source.url,sourceDate:source.published_at||'',verifiedAt:'',confidence:'AI线索，HR待核实',unverified:true,
+    reportingNeedsPlacement:true,exp:exp,sourceUrl:source.url,sourceDate:source.published_at||'',verifiedAt:'',confidence:'AI线索，HR待核实',unverified:true,
     tags:[],updates:[U(uid(),today(),'ai','公开线索补充','',title,source.url,'待核实','AI建议 / HR已确认入库')],
     priv:{phone:'',wechat:'',salary:'',intent:'未知',source:'公开网页AI寻访',targetRole:(document.getElementById('aiTitles').value||''),priority:'',fit:item.fit_reason||'',fitReason:item.fit_reason||'',risk:'职位与任职状态请建联前复核',owner:'',nextStep:'核实公开来源并评估是否建联',note:''}
   });
@@ -1854,7 +1866,7 @@ async function reviewAiSuggestion(id,decision,automated){
   var marked=await supabaseClient.schema('mapping').from('ai_suggestions').update({status:'approved',reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString(),review_note:'HR确认并加入Mapping'}).eq('id',id).eq('status','pending');
   renderAll();
   if(marked.error){toast('人选已加入 Mapping，但建议状态更新失败；刷新后核对待确认列表');return;}
-  toast('已确认并加入人选：'+p.name);await renderAiQueue();
+  toast('已加入架构：'+p.name+'，汇报关系待校准');await renderAiQueue();
 }
 function bindAiQueue(){
   var box=document.getElementById('aiQueue');if(!box||box.dataset.bound)return;box.dataset.bound='1';

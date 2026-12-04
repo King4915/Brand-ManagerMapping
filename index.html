@@ -1887,16 +1887,25 @@ async function refreshReporting(enqueue){
   var status=document.getElementById('reportingStatus');
   var results=document.getElementById('reportingResults');
   button.disabled=true;
-  status.textContent=enqueue?'正在安排校准…':'正在读取校准结果…';
+  if(enqueue||!status.textContent)status.textContent=enqueue?'正在安排校准…':'正在读取校准结果…';
   try{
     var response=await supabaseClient.rpc('hdl_reporting_company',{company_key:company,enqueue:Boolean(enqueue)});
     if(request!==reportingRequest||state.company!==company||!mappingReady)return;
     if(response.error)throw response.error;
     var items=response.data.items||[];
-    var waiting=items.filter(function(i){return i.queued||i.phase!=='idle';}).length;
-    status.textContent=items.length?(enqueue?'已提交校准 · ':'')+
-      (items.length-waiting)+' / '+items.length+' 人已出结果'+(waiting?' · '+waiting+' 人待跑':''):
-      '暂无可校准的人选。';
+    var processing=items.filter(function(i){return i.phase!=='idle';}).length;
+    var queued=items.filter(function(i){return i.phase==='idle'&&i.queued&&!i.last_error;}).length;
+    var retries=items.filter(function(i){return i.phase==='idle'&&i.last_error;}).length;
+    var done=items.length-processing-queued-retries;
+    var worker=response.data.worker;
+    var workerNote=worker?.state==='missing_key'?'后台缺少 DeepSeek 密钥':
+      worker?.state==='authorization'?'DeepSeek 密钥授权失败，后台稍后重试':
+      worker?.state==='rate_limit'?'DeepSeek 暂时限流，后台稍后继续':
+      worker?.last_tick&&Date.now()-Date.parse(worker.last_tick)>90000?'后台调度已超过 90 秒未更新':'';
+    status.textContent=items.length?[
+      enqueue?'已提交校准':'',done+' / '+items.length+' 人已完成',
+      processing?processing+' 人处理中':'',queued?queued+' 人排队':'',retries?retries+' 人等待重试':'',workerNote
+    ].filter(Boolean).join(' · '):'暂无可校准的人选。';
     var labels={updated:'AI 已更新',confirmed:'与现有关系一致',future:'待生效',suggested:'AI 推断',
       review:'待核对',unknown:'暂无证据',retry:'等待重试'};
     results.replaceChildren(...items.map(function(item){
@@ -1907,7 +1916,9 @@ async function refreshReporting(enqueue){
       name.onclick=function(){openDrawer(item.id,'info');};
       var label=document.createElement('span');label.className='type-badge';
       var evidence=item.result;
-      label.textContent=evidence?(labels[evidence.status]||'待核对'):(item.phase==='idle'?'待校准':'校准中');
+      var failureLabels={rate_limit:'接口限流',authorization:'密钥授权失败',timeout:'接口超时',upstream:'接口暂不可用',response:'响应暂不可用'};
+      label.textContent=item.phase==='search'?'搜索公开资料':item.phase==='extract'?'提取汇报关系':
+        item.last_error?'等待重试':item.queued?'排队中':evidence?(labels[evidence.status]||'待核对'):'待校准';
       row.append(name,label);
       var detail=document.createElement('p');detail.className='hint';
       detail.textContent='当前上级 '+(item.current_id?nodeName(item.current_id):'未录入');
@@ -1915,7 +1926,9 @@ async function refreshReporting(enqueue){
       if(evidence?.division)detail.textContent+=' · '+evidence.division;
       if(evidence?.effective_date)detail.textContent+=' · 生效日 '+evidence.effective_date;
       row.append(detail);
-      if(evidence?.reason){var note=document.createElement('p');note.className='hint';note.textContent=evidence.reason;row.append(note);}
+      var message=item.last_error?(failureLabels[item.last_error]||'暂未完成')+
+        (item.retry_at?' · 预计 '+sharedDate(item.retry_at)+' 后重试':''):evidence?.reason;
+      if(message){var note=document.createElement('p');note.className='hint';note.textContent=message;row.append(note);}
       if(validSource(evidence?.url)){
         var link=document.createElement('a');link.href=evidence.url;link.target='_blank';link.rel='noopener noreferrer';
         link.className='hint source-link';link.textContent='查看公开来源 ↗';row.append(link);

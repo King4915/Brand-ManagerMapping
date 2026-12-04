@@ -102,7 +102,6 @@ main{padding:18px 0 24px}
 .company-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-width:0;padding-inline-end:var(--panel-inset)}
 .company-chips{flex:1;min-width:0;flex-wrap:nowrap;overflow:auto;margin:0;padding:1px 0;scrollbar-width:thin}
 .company-actions{display:flex;flex:none;gap:6px}
-.company-actions>.btn{min-height:35px;padding-inline:14px;white-space:nowrap;background:var(--card);color:var(--brand)}
 .company-chips .chip{flex:none;min-height:35px;padding-inline:14px}
 .company-chips .chip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .company-chips .chip.on:hover{background:var(--brand-hover)}
@@ -113,20 +112,57 @@ main{padding:18px 0 24px}
 .org-company-en{padding-inline-start:3px;color:var(--sub);font-size:.89em;font-weight:550}
 .org-actions,.org-review-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .org-actions{grid-column:3;justify-content:flex-end}
-.org-actions .btn{white-space:nowrap;padding-inline:14px;min-height:35px}
-.org-actions .btn.ghost{background:var(--card)}
-.org-reporting{border-top:1px solid var(--line);padding:10px var(--panel-inset)}
-.org-reporting summary{color:var(--brand);cursor:pointer;font-size:13px;font-weight:650}
-.org-reporting-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
-.org-reporting-item{border-top:1px solid var(--line);padding:9px 0}
+.org-calibration-trigger{grid-column:1;grid-row:1;justify-self:start}
+:is(.company-actions,.org-actions)>.btn,.org-calibration-trigger.btn{
+  min-height:35px;padding-inline:14px;border:1px solid #D5DCE4;border-radius:8px;
+  background:#FFFDF9;color:var(--brand);font-size:12px;font-weight:650;white-space:nowrap
+}
+:is(.company-actions,.org-actions)>.btn:hover,.org-calibration-trigger.btn:hover,
+.org-actions>.btn.editmode-on{background:var(--surface);border-color:#9DAFC2;color:var(--brand-hover)}
+.org-panel-hd h2,.org-actions{grid-row:1}
+.reporting-sheet{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100%);height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:-18px 0 40px rgb(36 58 87 / .14)}
+.reporting-sheet[open]{display:flex;flex-direction:column}
+.reporting-sheet::backdrop{background:rgb(36 58 87 / .23)}
+.reporting-sheet-head{padding:22px 23px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.reporting-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.reporting-heading h2{font-size:21px;line-height:1.35}
+.reporting-heading p{margin-top:4px;color:var(--sub);font-size:13px}
+.reporting-sheet-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:17px 23px 24px}
+.org-reporting-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.org-reporting-tools .hint{flex:1;min-width:135px}
+.reporting-summary{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:16px}
+.reporting-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.reporting-metrics div{display:grid;gap:1px;padding-left:9px;border-left:1px solid var(--line)}
+.reporting-metrics div:first-child{padding-left:0;border:0}
+.reporting-metrics b{font-size:19px;color:var(--brand);line-height:1.12}
+.reporting-metrics span{color:var(--sub);font-size:11px}
+.reporting-summary progress{display:block;width:100%;height:6px;border:0;border-radius:20px;overflow:hidden;background:var(--surface);color:var(--brand)}
+.reporting-summary progress::-webkit-progress-bar{background:var(--surface)}
+.reporting-summary progress::-webkit-progress-value{background:var(--brand)}
+.reporting-summary progress::-moz-progress-bar{background:var(--brand)}
+.reporting-results-title{font-size:14px;margin:0 0 9px}
+#reportingResults{display:grid;gap:8px}
+.org-reporting-item{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px}
 .org-reporting-item p{overflow-wrap:anywhere}
-.org-reporting-item .report-proof{max-width:80ch;margin:4px 0;color:var(--sub);font-size:12px}
+.org-reporting-item .report-proof{margin:4px 0;color:var(--sub);font-size:12px}
 .org-reporting-item .type-badge{margin-left:8px}
+.reporting-proof{margin-top:4px;font-size:12px}
+.reporting-proof summary{cursor:pointer;color:var(--sub)}
+.reporting-source-links{display:flex;gap:12px;align-items:start;flex-wrap:wrap;margin-top:5px}
+
 .org-note{color:var(--sub);font-size:12px;margin:0;padding:10px var(--panel-inset);border-top:1px solid var(--line)}
 .tree-scroll{--branch-gap:26px;padding:30px 15px 34px;overflow-x:auto;background:var(--field);scrollbar-color:var(--line) var(--bg)}
 .tree{display:inline-block;min-width:100%;width:max-content}
 .tree ul{margin:0;padding:var(--branch-gap) 0 0;display:flex;justify-content:center;position:relative;list-style:none}
 .tree>ul{padding:0}
+.tree>ul.org-roots>li{padding-top:0}
+.tree>ul.org-roots>li::before,.tree>ul.org-roots>li::after{display:none}
+.org-unassigned{border-top:1px solid var(--line);background:var(--field);padding:12px var(--panel-inset) 16px}
+.org-unassigned-title{font-size:14px;color:var(--brand);margin-bottom:3px}
+.org-unassigned-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.org-unassigned-list .node{width:min(192px,100%);min-height:auto;border-top-width:1px}
+.org-unassigned-list .node .nm{min-height:22px}
+.org-unassigned-list .node .tt{overflow-wrap:anywhere}
 .tree li{display:flex;flex:none;flex-direction:column;align-items:center;position:relative;padding:var(--branch-gap) 9px 0}
 .tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;border-top:1px solid var(--connector);width:50%;height:var(--branch-gap);pointer-events:none}
 .tree li::after{left:50%;right:auto;border-left:1px solid var(--connector)}
@@ -159,7 +195,6 @@ main{padding:18px 0 24px}
 .node-acts{display:flex;gap:5px;margin-top:7px}
 .node-acts button{flex:1;border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--sub);font-size:11px;padding:3px 4px}
 .node-acts button:hover{color:var(--brand-hover)}
-.editmode-on{background:var(--surface)!important;color:var(--brand-hover)!important;border-color:var(--brand)!important}
 
 /* Lists, statuses and discovery */
 .filters{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
@@ -349,7 +384,7 @@ input[type=checkbox]{accent-color:var(--brand)}
   .brand-banner{gap:7px 10px;margin-bottom:11px;padding:10px var(--panel-inset)}
   .brand-banner h2{font-size:16px}
   .brand-banner .brand-org{margin-left:0}
-  .company-chips .chip,.company-actions>.btn,.org-actions .btn{padding-inline:9px}
+  .company-chips .chip,:is(.company-actions,.org-actions)>.btn,.org-calibration-trigger.btn{padding-inline:9px}
   .brand-org{font-size:11px}
   .brand-banner .stats{flex-basis:100%}
   .stats{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:5px 0}
@@ -358,10 +393,11 @@ input[type=checkbox]{accent-color:var(--brand)}
   .stats .stat b{font-size:16px}
   .panel-hd{padding:9px 10px}
   .panel-hd h2{font-size:15px}
-  .org-panel-hd{grid-template-columns:minmax(0,1fr)}
-  .org-panel-hd h2,.org-actions{grid-column:1}
-  .org-panel-hd h2{font-size:17px}
-  .org-actions{justify-content:center}
+  .org-panel-hd{grid-template-columns:auto minmax(0,1fr)}
+  .org-panel-hd h2{grid-column:1/-1;grid-row:1;font-size:17px}
+  .org-calibration-trigger{grid-column:1;grid-row:2}
+  .org-actions{grid-column:2;grid-row:2;justify-content:flex-end}
+  .reporting-sheet-head,.reporting-sheet-body{padding-left:16px;padding-right:16px}
   .org-note,.ai-list,.ai-form,.sched-grid,.upd,.todo{padding-left:10px;padding-right:10px}
   .org-alert-item{grid-template-columns:minmax(0,1fr);padding:10px 12px}
   .org-review-actions{justify-content:flex-start}
@@ -375,6 +411,32 @@ input[type=checkbox]{accent-color:var(--brand)}
   html{scroll-behavior:auto}
   .drawer,.overlay,.toast{transition:none}
 }
+/* Rounded outlines establish a visual hierarchy across the architecture view. */
+.brand-banner{border-radius:21px;background:#FFFDF9}
+.org-alert-banner{border-radius:18px;border-inline-start:1px solid var(--attention-line);padding-block:8px}
+.org-alert-banner span{display:inline-flex;align-items:center;gap:8px}
+.org-alert-banner span::before{content:"";width:6px;height:6px;border-radius:50%;background:#BD771E}
+.org-alert-banner button{border-radius:999px;background:#FFFCF6}
+.company-chips .chip{border-radius:999px;background:#FFFDF9}
+.company-chips .chip.on{background:#E8EFF6;color:var(--brand);border-color:#C5D4E2}
+.company-chips .chip.on:hover{background:#DFE8F2;color:var(--brand)}
+:is(.company-actions,.org-actions)>.btn,.org-calibration-trigger.btn{
+  border-radius:999px;border-color:#D3DAE3;background:#FFFDF9
+}
+.org-calibration-trigger.btn{background:#E8EFF6;border-color:#C5D4E2}
+:is(.company-actions,.org-actions)>.btn:hover,.org-calibration-trigger.btn:hover{background:#DFE8F2;border-color:#9DAFC2}
+#view-org>.panel{border-radius:23px;background:#FFFDF9}
+.org-panel-hd{padding-block:14px}
+.tree-scroll{background:#FAF8F2}
+.node{border-radius:16px;border-color:#E7E0D5;box-shadow:0 2px 6px rgb(36 58 87 / .07)}
+.node.root{border-top:2px solid #71879C}
+.report-proposed>.node.root{border-top-color:#E7E0D5}
+.node:hover,.node-selected{border-color:var(--brand-hover)}
+.node.vacancy{border-color:var(--connector)}
+.node.reporting-placeholder{background:#FFF9EB;border-color:#D9BE8B}
+.reporting-summary{border-radius:17px}
+.org-reporting-item{border-radius:15px}
+.org-reporting-item .type-badge,#reportingRun{border-radius:999px}
 </style>
 </head>
 <body>
@@ -428,21 +490,19 @@ input[type=checkbox]{accent-color:var(--brand)}
     <div class="panel">
       <div class="panel-hd org-panel-hd">
         <h2 id="orgTitle"><span id="orgCompanyName">组织架构</span><span id="orgCompanyEn" class="org-company-en" hidden></span></h2>
+        <button class="btn ghost small org-calibration-trigger" id="reportingOpen" type="button" aria-haspopup="dialog">AI 校准</button>
         <div class="org-actions">
-          <button class="btn primary small" id="editModeBtn" type="button">编辑架构</button>
+          <button class="btn ghost small" id="editModeBtn" type="button">编辑架构</button>
           <button class="btn ghost small" id="addTopBtn" type="button">＋ 顶层节点</button>
         </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
-      <p class="org-note" id="orgNote">点击卡片可查看详情。虚线框表示待补全岗位，虚线连线表示 AI 推测的汇报关系。</p>
-      <details class="org-reporting" id="reportingPanel">
-        <summary>AI 汇报关系校准</summary>
-        <div class="org-reporting-tools">
-          <span class="hint" id="reportingStatus" role="status"></span>
-          <button class="btn ghost small" id="reportingRun" type="button">校准本公司</button>
-        </div>
-        <div id="reportingResults"></div>
-      </details>
+      <section id="orgUnassigned" class="org-unassigned" hidden aria-labelledby="orgUnassignedHeading">
+        <h3 class="org-unassigned-title" id="orgUnassignedHeading">汇报关系待核实<span id="orgUnassignedCount"></span></h3>
+        <p class="hint">这些人选尚无足够依据挂到具体上级。</p>
+        <div class="org-unassigned-list" id="orgUnassignedList"></div>
+      </section>
+      <p class="org-note" id="orgNote">点击卡片可查看详情。虚线框表示待补全岗位，虚线连线表示 AI 推断的汇报关系。上级未知的人选单独列出。</p>
     </div>
   </section>
 
@@ -526,6 +586,32 @@ input[type=checkbox]{accent-color:var(--brand)}
     </div>
   </section>
 </main>
+
+<dialog class="reporting-sheet" id="reportingPanel" aria-labelledby="reportingHeading">
+  <div class="reporting-sheet-head">
+    <div class="reporting-heading">
+      <div><h2 id="reportingHeading">AI 汇报关系校准</h2><p id="reportingCompanyLabel"></p></div>
+      <button class="dw-close" id="reportingClose" type="button" aria-label="关闭校准面板">✕</button>
+    </div>
+  </div>
+  <div class="reporting-sheet-body">
+    <div class="org-reporting-tools">
+      <span class="hint" id="reportingStatus" role="status"></span>
+      <button class="btn primary small" id="reportingRun" type="button">校准本公司</button>
+    </div>
+    <div class="reporting-summary" id="reportingSummary" hidden>
+      <div class="reporting-metrics">
+        <div><b id="reportingDone"></b><span>已完成</span></div>
+        <div><b id="reportingActive"></b><span>处理中</span></div>
+        <div><b id="reportingQueued"></b><span>排队中</span></div>
+        <div><b id="reportingRetries"></b><span>待重试</span></div>
+      </div>
+      <progress id="reportingProgress" aria-label="校准进度"></progress>
+    </div>
+    <h3 class="reporting-results-title" id="reportingResultsTitle" hidden>校准结果</h3>
+    <div id="reportingResults"></div>
+  </div>
+</dialog>
 
 <!-- SECTION: drawer -->
 <div class="overlay" id="overlay"></div>
@@ -1127,10 +1213,13 @@ function renderOrg(){
   if(!co){co=DB.companies[0]||null;state.company=co?.id||'';}
   document.getElementById('editCoBtn').hidden=!co;
   document.getElementById('addTopBtn').disabled=!co;
-  document.getElementById('reportingPanel').hidden=!co;
+  document.getElementById('reportingOpen').hidden=!co;
+  document.getElementById('reportingCompanyLabel').textContent=co?[co.name,co.en].filter(Boolean).join(' · '):'';
   if(reportingCompany!==state.company){
     reportingCompany=state.company;
     document.getElementById('reportingStatus').textContent='';
+    document.getElementById('reportingSummary').hidden=true;
+    document.getElementById('reportingResultsTitle').hidden=true;
     document.getElementById('reportingResults').replaceChildren();
     if(document.getElementById('reportingPanel').open&&co)refreshReporting();
   }
@@ -1180,8 +1269,15 @@ function renderOrg(){
     return ul;
   }
   var roots=members.filter(function(p){return !graph.has(p.id);});
+  var parents=new Set(graph.values());
+  var unassigned=roots.filter(function(p){
+    return !p.vacancy&&!parents.has(p.id)&&!(p.locked||[]).includes('reportsTo');
+  });
+  var separate=new Set(unassigned.map(function(p){return p.id;}));
   var rootUl=document.createElement('ul');
+  rootUl.className='org-roots';
   roots.forEach(function(r){
+    if(separate.has(r.id))return;
     var li=document.createElement('li');
     li.appendChild(buildNode(r));
     var sub=buildUl(r.id);
@@ -1193,7 +1289,16 @@ function renderOrg(){
     var b=document.createElement('b');b.textContent='该公司还没有架构节点';em2.appendChild(b);
     em2.appendChild(document.createTextNode('点击右上「＋顶层节点」开始绘制，或「编辑架构」中添加'));
     tree.appendChild(em2);
-  }else{tree.appendChild(rootUl);}
+  }else if(rootUl.childElementCount){tree.appendChild(rootUl);}
+  else{
+    var waiting=document.createElement('div');waiting.className='empty';
+    waiting.textContent='暂无可绘制的汇报关系。可查看下方待核实人选。';
+    tree.appendChild(waiting);
+  }
+  var unresolved=document.getElementById('orgUnassigned');
+  unresolved.hidden=!unassigned.length;
+  document.getElementById('orgUnassignedCount').textContent=unassigned.length?' · '+unassigned.length+' 人':'';
+  document.getElementById('orgUnassignedList').replaceChildren(...unassigned.map(buildNode));
 }
 /* SECTION: list view */
 function renderListFilters(){
@@ -1384,7 +1489,7 @@ function viewPersonInOrg(p){
   state.company=p.company;state.view='org';state.query='';
   document.getElementById('searchInput').value='';
   renderAll();
-  var node=Array.from(document.querySelectorAll('#orgTree [data-person-id]')).find(function(el){return el.dataset.personId===p.id;});
+  var node=Array.from(document.querySelectorAll('#orgTree [data-person-id],#orgUnassignedList [data-person-id]')).find(function(el){return el.dataset.personId===p.id;});
   if(node){node.classList.add('node-selected');node.scrollIntoView({block:'nearest',inline:'center'});}
 }
 var sourcedReview=null;
@@ -1944,23 +2049,33 @@ async function refreshReporting(enqueue){
     var queued=items.filter(function(i){return i.phase==='idle'&&i.queued&&!i.last_error;}).length;
     var retries=items.filter(function(i){return i.phase==='idle'&&i.last_error;}).length;
     var done=items.length-processing-queued-retries;
+    var linked=items.filter(function(i){return ['placeholder','proposed_edge','updated'].includes(i.result?.status);}).length;
     var worker=response.data.worker;
     var workerNote=worker?.state==='missing_key'?'后台缺少 DeepSeek 密钥':
       worker?.state==='authorization'?'DeepSeek 密钥授权失败，后台稍后重试':
       worker?.state==='rate_limit'?'DeepSeek 暂时限流，后台稍后继续':
       worker?.last_tick&&Date.now()-Date.parse(worker.last_tick)>90000?'后台调度已超过 90 秒未更新':'';
     status.textContent=items.length?[
-      enqueue?'已提交校准':'',done+' / '+items.length+' 人已完成',
-      processing?processing+' 人处理中':'',queued?queued+' 人排队':'',retries?retries+' 人等待重试':'',workerNote
+      enqueue?'已提交校准':'','共 '+items.length+' 位人选','已补线 '+linked+' 条',workerNote
     ].filter(Boolean).join(' · '):'暂无可校准的人选。';
+    document.getElementById('reportingSummary').hidden=!items.length;
+    document.getElementById('reportingResultsTitle').hidden=!items.length;
+    document.getElementById('reportingDone').textContent=done;
+    document.getElementById('reportingActive').textContent=processing;
+    document.getElementById('reportingQueued').textContent=queued;
+    document.getElementById('reportingRetries').textContent=retries;
+    var progress=document.getElementById('reportingProgress');
+    progress.max=items.length||1;
+    progress.value=done;
     var labels={updated:'AI 已更新',confirmed:'与现有关系一致',future:'待生效',suggested:'AI 推断',
-      review:'待核对',placeholder:'已补待完善节点',unknown:'暂无证据',retry:'等待重试'};
+      review:'待核对',placeholder:'已补待完善节点',proposed_edge:'已补推断连线',unknown:'暂无证据',retry:'等待重试'};
+    var openProofs=new Set(Array.from(results.querySelectorAll('details[open]')).map(function(proof){return proof.closest('article').dataset.id;}));
     results.replaceChildren(...items.map(function(item){
-      var row=document.createElement('article');row.className='org-reporting-item';
+      var row=document.createElement('article');row.className='org-reporting-item';row.dataset.id=item.id;
       var name=document.createElement('button');
       name.className='edit-link';name.type='button';name.textContent=item.name;
       name.style.cssText='font-weight:650;padding:0;text-align:left;color:var(--brand)';
-      name.onclick=function(){openDrawer(item.id,'info');};
+      name.onclick=function(){document.getElementById('reportingPanel').close();openDrawer(item.id,'info');};
       var label=document.createElement('span');label.className='type-badge';
       var evidence=item.result;
       var failureLabels={rate_limit:'接口限流',authorization:'密钥授权失败',timeout:'接口超时',upstream:'接口暂不可用',response:'响应暂不可用'};
@@ -1979,8 +2094,15 @@ async function refreshReporting(enqueue){
       if(message){var note=document.createElement('p');note.className='hint';note.textContent=message;row.append(note);}
       if(validSource(evidence?.url)){
         var link=document.createElement('a');link.href=evidence.url;link.target='_blank';link.rel='noopener noreferrer';
-        link.className='hint source-link';link.textContent='查看公开来源 ↗';row.append(link);
-        if(evidence.quote){var quote=document.createElement('p');quote.className='report-proof';quote.textContent=evidence.quote;row.append(quote);}
+        var links=document.createElement('div');links.className='reporting-source-links';
+        link.className='hint source-link';link.textContent='查看公开来源 ↗';links.append(link);
+        row.append(links);
+        if(evidence.quote){
+          var proof=document.createElement('details');proof.className='reporting-proof';proof.open=openProofs.has(item.id);
+          var caption=document.createElement('summary');caption.textContent='展开证据摘录';
+          var quote=document.createElement('p');quote.className='report-proof';quote.textContent=evidence.quote;
+          proof.append(caption,quote);row.append(proof);
+        }
       }
       return row;
     }));
@@ -2374,8 +2496,12 @@ function bind(){
   document.querySelectorAll('#updFilter .chip').forEach(function(c){
     c.addEventListener('click',function(){state.updFilter=c.dataset.f;renderUpdates();});
   });
-  document.getElementById('reportingPanel').addEventListener('toggle',function(e){
-    if(e.target.open)refreshReporting();
+  document.getElementById('reportingOpen').addEventListener('click',function(){
+    document.getElementById('reportingPanel').showModal();
+    refreshReporting();
+  });
+  document.getElementById('reportingClose').addEventListener('click',function(){
+    document.getElementById('reportingPanel').close();
   });
   document.getElementById('reportingRun').addEventListener('click',function(){refreshReporting(true);});
   document.getElementById('editModeBtn').addEventListener('click',function(){
@@ -2480,12 +2606,12 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     ['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'].forEach(function(id){
       document.getElementById(id).classList.remove('on');
     });
-    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
+    ['orgTree','orgUnassignedList','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
       var panel=document.getElementById(id);if(panel)panel.replaceChildren();
     });
     ++reportingRequest;
     reportingCompany='';
-    document.getElementById('reportingPanel').open=false;
+    if(document.getElementById('reportingPanel').open)document.getElementById('reportingPanel').close();
     document.getElementById('reportingStatus').textContent='';
     document.getElementById('reportingResults').replaceChildren();
     document.getElementById('reportingRun').disabled=false;

@@ -132,6 +132,11 @@ main{padding:18px 0 24px}
 .tree li::after{left:50%;right:auto;border-left:1px solid var(--connector)}
 .tree li:only-child::before,.tree li:only-child::after{display:none}
 .tree li:only-child{padding-top:0}
+.tree li.report-proposed::after{border-left-style:dashed}
+.tree li.report-proposed:last-child::before{border-right-style:dashed}
+.tree ul:has(> li.report-proposed:only-child)::before{border-left-style:dashed}
+.report-proposed-caption{color:var(--amber);font-size:11px;margin-top:3px}
+.node.reporting-placeholder{background:var(--attention-bg);border-color:var(--attention-line)}
 .tree li:first-child::before,.tree li:last-child::after{border-top:0}
 .tree li:last-child::before{border-right:1px solid var(--connector);border-radius:0 5px 0 0}
 .tree li:first-child::after{border-radius:5px 0 0 0}
@@ -429,7 +434,7 @@ input[type=checkbox]{accent-color:var(--brand)}
         </div>
       </div>
       <div class="tree-scroll" tabindex="0" role="region" aria-label="组织架构，可横向滚动"><div class="tree" id="orgTree"><div class="empty">正在加载组织架构…</div></div></div>
-      <p class="org-note" id="orgNote">点击卡片可查看详情。虚线表示岗位空缺或信息待补充，汇报关系仍需结合资料确认。</p>
+      <p class="org-note" id="orgNote">点击卡片可查看详情。虚线框表示待补全岗位，虚线连线表示 AI 推测的汇报关系。</p>
       <details class="org-reporting" id="reportingPanel">
         <summary>AI 汇报关系校准</summary>
         <div class="org-reporting-tools">
@@ -1014,7 +1019,7 @@ function unresolvedConflicts(p){var r=[];(p.updates||[]).forEach(function(u){if(
 function latestUpd(p){var d='';(p.updates||[]).forEach(function(u){if(u.type!=='conflict'&&u.date>d)d=u.date;});return d;}
 function descendants(id){
   var out={},changed=true;out[id]=true;
-  while(changed){changed=false;DB.people.forEach(function(p){if(p.reportsTo&&out[p.reportsTo]&&!out[p.id]){out[p.id]=true;changed=true;}});}
+  while(changed){changed=false;DB.people.forEach(function(p){var parent=p.reportsTo||p.reportingProposedTo;if(parent&&out[parent]&&!out[p.id]){out[p.id]=true;changed=true;}});}
   delete out[id];return out;
 }
 function nodeName(id){if(!id)return '（顶层）';var p=person(id);return p?(p.name+'｜'+p.title):id;}
@@ -1077,9 +1082,18 @@ function buildNode(p){
   el.dataset.personId=p.id;
   if(p.vacancy){
     el.classList.add('vacancy');
-    fill(el,{name:p.name,title:p.title,status:vacancyStatusLabel(p.roleStatus)});
+    if(p.reportingPlaceholder)el.classList.add('reporting-placeholder');
+    fill(el,{name:p.name,title:p.title,status:p.reportingPlaceholder?'待补全上级':vacancyStatusLabel(p.roleStatus)});
     el.querySelector('.dot').style.background=p.roleStatus==='confirmed_vacant'?'var(--brand)':'var(--amber)';
     el.title=p.note||'';
+    if(p.reportingPlaceholder&&validSource(p.sourceUrl)){
+      var proofLink=document.createElement('a');
+      proofLink.className='hint source-link';
+      proofLink.textContent='查看来源 ↗';
+      proofLink.href=p.sourceUrl;proofLink.target='_blank';proofLink.rel='noopener noreferrer';
+      proofLink.onclick=function(event){event.stopPropagation();};
+      el.appendChild(proofLink);
+    }
   }else{
     if(!p.reportsTo)el.classList.add('root');
     fill(el,{name:p.name,title:p.title||'职位待核实',status:p.employmentStatus==='departed'?'已离任':(p.status||'未建联')});
@@ -1130,20 +1144,42 @@ function renderOrg(){
   em.classList.toggle('editmode-on',state.editMode);
   var tree=document.getElementById('orgTree');tree.innerHTML='';
   var members=DB.people.filter(function(p){return p.company===state.company;});
+  var byId=new Map(members.map(function(p){return [p.id,p];}));
+  var graph=new Map();
+  members.forEach(function(p){
+    if(p.reportsTo&&byId.has(p.reportsTo))graph.set(p.id,p.reportsTo);
+  });
+  members.forEach(function(p){
+    if(p.reportsTo||!byId.has(p.reportingProposedTo))return;
+    var parent=p.reportingProposedTo;
+    var seen=new Set([p.id]);
+    while(parent){
+      if(seen.has(parent))return;
+      seen.add(parent);
+      parent=graph.get(parent);
+    }
+    graph.set(p.id,p.reportingProposedTo);
+  });
   function buildUl(parentId){
-    var kids=members.filter(function(p){return p.reportsTo===parentId;});
+    var kids=members.filter(function(p){return graph.get(p.id)===parentId;});
     if(!kids.length)return null;
     var ul=document.createElement('ul');
     kids.forEach(function(k){
       var li=document.createElement('li');
-      li.appendChild(buildNode(k));
+      var node=buildNode(k);
+      if(!k.reportsTo&&k.reportingProposedTo===parentId){
+        li.classList.add('report-proposed');
+        var label=document.createElement('div');label.className='report-proposed-caption';label.textContent='AI 推断汇报';
+        node.appendChild(label);
+      }
+      li.appendChild(node);
       var sub=buildUl(k.id);
       if(sub)li.appendChild(sub);
       ul.appendChild(li);
     });
     return ul;
   }
-  var roots=members.filter(function(p){return !p.reportsTo;});
+  var roots=members.filter(function(p){return !graph.has(p.id);});
   var rootUl=document.createElement('ul');
   roots.forEach(function(r){
     var li=document.createElement('li');
@@ -1619,7 +1655,8 @@ function renderInfoTab(p){
   pub.replaceChildren(
     kvRow('公司',coName(p.company),false),
     kvRow('部门',p.dept,locked.includes('dept')),
-    kvRow('汇报对象',nodeName(p.reportsTo),false)
+    kvRow('汇报对象',!p.reportsTo&&person(p.reportingProposedTo)?
+      nodeName(p.reportingProposedTo)+'（AI 推断）':nodeName(p.reportsTo),locked.includes('reportsTo'))
   );
   if(locked.includes('title'))pub.appendChild(kvRow('现任职位',p.title,true));
   if(p.tags?.length)pub.appendChild(kvRow('技能标签',p.tags.join('、'),false));
@@ -1787,9 +1824,14 @@ function deleteNode(id){
   var kids=DB.people.filter(function(x){return x.reportsTo===id;});
   var msg='确定删除「'+p.name+'」？';
   if(kids.length)msg+='其 '+kids.length+' 个下属节点将自动挂到上级节点下。';
-  if(!p.vacancy&&(p.contacts.length||p.priv.phone||p.priv.note))msg+='该人选的建联记录与私有信息将一并删除。';
+  if(!p.vacancy&&((p.contacts||[]).length||p.priv?.phone||p.priv?.note))msg+='该人选的建联记录与私有信息将一并删除。';
   if(!confirm(msg))return;
   kids.forEach(function(k){k.reportsTo=p.reportsTo;});
+  DB.people.filter(function(k){return k.reportingProposedTo===id;}).forEach(function(k){
+    k.reportingProposalDismissed=id;
+    delete k.reportingProposedTo;
+    delete k.reportingProposal;
+  });
   DB.people=DB.people.filter(function(x){return x.id!==id;});
   if(state.drawerId===id)closeDrawer();
   save();renderAll();
@@ -1852,8 +1894,11 @@ function saveNodeModal(){
       if(!wasTbd)logManual(p,pair[0],p[pair[0]],pair[1]);p[pair[0]]=pair[1];
     });
     p.roleStatus=type==='tbd'?roleStatus:'filled';
+    if(p.reportingPlaceholder&&type==='tbd')p.reportingPlaceholderRetained=true;
     if(wasTbd&&type==='person'){
       delete p.vacancy;
+      delete p.reportingPlaceholder;
+      delete p.reportingPlaceholderRetained;
       p.tags=[];p.school='';p.exp='';p.status='未建联';
       p.priv={phone:'',wechat:'',salary:'',intent:'未知',note:note,source:'',targetRole:'',priority:'',fit:'',fitReason:'',risk:'',owner:'',nextStep:''};
       p.locked=[];p.cv=null;p.cvFile=null;p.unverified=false;p.updates=[];p.contacts=[];p.followUp=null;
@@ -1875,6 +1920,8 @@ function markManualReporting(p){
   p.locked=p.locked||[];
   if(!p.locked.includes('reportsTo'))p.locked.push('reportsTo');
   delete p.reportingAI;
+  delete p.reportingProposedTo;
+  delete p.reportingProposal;
 }
 
 var reportingCompany='';
@@ -1907,7 +1954,7 @@ async function refreshReporting(enqueue){
       processing?processing+' 人处理中':'',queued?queued+' 人排队':'',retries?retries+' 人等待重试':'',workerNote
     ].filter(Boolean).join(' · '):'暂无可校准的人选。';
     var labels={updated:'AI 已更新',confirmed:'与现有关系一致',future:'待生效',suggested:'AI 推断',
-      review:'待核对',unknown:'暂无证据',retry:'等待重试'};
+      review:'待核对',placeholder:'已补待完善节点',unknown:'暂无证据',retry:'等待重试'};
     results.replaceChildren(...items.map(function(item){
       var row=document.createElement('article');row.className='org-reporting-item';
       var name=document.createElement('button');
@@ -1923,6 +1970,7 @@ async function refreshReporting(enqueue){
       var detail=document.createElement('p');detail.className='hint';
       detail.textContent='当前上级 '+(item.current_id?nodeName(item.current_id):'未录入');
       if(evidence?.manager)detail.textContent+=' · '+(evidence.relation==='functional'?'职能线 ':'证据指向 ')+evidence.manager;
+      if(evidence?.manager_role)detail.textContent+=' · 上级岗位 '+evidence.manager_role;
       if(evidence?.division)detail.textContent+=' · '+evidence.division;
       if(evidence?.effective_date)detail.textContent+=' · 生效日 '+evidence.effective_date;
       row.append(detail);

@@ -221,24 +221,54 @@ main{padding:18px 0 24px}
 .todo .due.over{color:var(--red)}
 .overlay{position:fixed;inset:0;background:rgba(37,52,72,.38);z-index:90;opacity:0;pointer-events:none;transition:opacity .16s}
 .overlay.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);z-index:100;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column;background:var(--card);border-left:1px solid var(--line)}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(690px,100%);z-index:100;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column;background:var(--card);border-left:1px solid var(--line)}
 .drawer.on{transform:translateX(0)}
-.dw-hd{padding:14px 16px;background:var(--field);border-bottom:1px solid var(--line)}
-.dw-hd .r1,.dw-hd .r2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-.dw-hd .r2{justify-content:flex-start;margin-top:8px}
-.dw-hd .nm,.cv-nm{font-size:18px;font-weight:620}
-.dw-hd .tt,.cv-tt,.cv-exp .pd,.cv-exp .ds{color:var(--sub);font-size:12px}
-.dw-close{border:1px solid var(--line);padding:5px 8px;border-radius:6px;color:var(--sub);align-self:flex-start}
+.dw-hd{padding:26px 28px 18px;background:var(--field);border-bottom:1px solid var(--line)}
+.dw-hd .r1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:15px}
+.dw-avatar{display:grid;place-items:center;width:54px;height:54px;border:1px solid #D3DDE7;border-radius:14px;background:var(--surface);color:var(--brand);font-size:23px;font-weight:650}
+.dw-hd .nm{font-size:25px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+.dw-hd .tt{margin-top:4px;line-height:1.55;font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.cv-nm{font-size:18px;font-weight:620}
+.cv-tt,.cv-exp .pd,.cv-exp .ds{color:var(--sub);font-size:12px}
+.dw-hd .r2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:15px}
+.dw-status{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:12px}
+.dw-hd #editBtn{margin-left:auto}
+.dw-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--sub)}
 .dw-close:hover{color:var(--ink)}
-.dw-banner{display:none;margin:8px 14px 0;padding:7px 9px;background:var(--surface);border:1px solid var(--line);border-radius:7px;font-size:12px}
+.dw-banner{display:none;margin:0 0 13px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:1.6}
 .dw-banner.warn,.dw-banner.conflict,.dw-banner.verify{display:block}
 .dw-banner.warn{color:var(--brand-hover)}
 .dw-banner.conflict{color:var(--red)}
-.dw-banner.verify{color:var(--sub)}
-.dw-tabs{display:flex;gap:11px;padding:0 14px;border-bottom:1px solid var(--line);overflow:auto}
-.dw-tabs button{padding:9px 1px;border-bottom:2px solid transparent;color:var(--sub);font-size:12px;white-space:nowrap}
-.dw-tabs button.on{color:var(--brand-hover);border-color:var(--brand)}
-.dw-body{flex:1;overflow:auto;padding:12px 14px 22px}
+.dw-banner.verify{color:var(--amber);background:var(--attention-bg);border-color:var(--attention-line)}
+.dw-tabs{display:flex;gap:22px;padding:0 28px;border-bottom:1px solid var(--line);overflow:auto;flex:none}
+.dw-tabs button{padding:11px 0;border-bottom:2px solid transparent;color:var(--sub);font-size:13px;white-space:nowrap}
+.dw-tabs button.on{color:var(--brand);border-color:var(--brand);font-weight:650}
+.dw-body{flex:1;min-height:0;overflow:auto;padding:18px 28px 26px;background:var(--bg)}
+.dw-profile{display:grid;gap:13px}
+.dw-card{min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dw-card h3,.dw-card summary{font-size:14px;font-weight:680}
+.dw-card h3{margin-bottom:10px}
+.dw-card summary{cursor:pointer;color:var(--brand)}
+.dw-card summary + div{margin-top:8px}
+.dw-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.dw-facts .kv{display:block;min-width:0;padding:0;border:0}
+.dw-facts .kv .k{display:block;width:auto;margin-bottom:3px;font-size:12px}
+.dw-facts .kv .v{display:block}
+.dw-summary{color:var(--ink);font-size:14px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere}
+.dw-source-heading{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px}
+.dw-source-heading h3{margin:0}
+.dw-source-heading a{font-size:12px}
+.dw-empty-field{font-size:12px;color:var(--sub)}
+@media(max-width:520px){
+  .dw-hd{padding:18px 17px 13px}
+  .dw-hd .r1{gap:9px}
+  .dw-avatar{width:42px;height:42px;font-size:18px;border-radius:10px}
+  .dw-hd .nm{font-size:20px}
+  .dw-tabs{padding:0 17px;gap:15px}
+  .dw-body{padding:14px 14px 22px}
+  .dw-card{padding:12px}
+  .dw-facts{gap:10px}
+}
 .dw-sec{display:none}
 .dw-sec.on{display:block}
 .kv{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
@@ -482,21 +512,19 @@ input[type=checkbox]{accent-color:var(--brand)}
 <aside class="drawer" id="drawer">
   <div class="dw-hd">
     <div class="r1">
-      <div style="flex:1;min-width:0">
-        <div class="nm" id="dwName"></div>
-        <div class="tt" id="dwTitle"></div>
+      <span class="dw-avatar" id="dwInitial" aria-hidden="true"></span>
+      <div>
+        <h2 class="nm" id="dwName"></h2>
+        <p class="tt" id="dwTitle"></p>
       </div>
-      <button class="dw-close" id="dwClose">✕</button>
+      <button class="dw-close" id="dwClose" type="button" aria-label="关闭档案">✕</button>
     </div>
     <div class="r2">
-      <span id="dwStatusPill"></span>
-      <select id="dwStatusSel" title="修改建联状态"></select>
+      <label class="dw-status">建联状态<select id="dwStatusSel"></select></label>
       <span class="mini fu" id="dwFollow" style="display:none"></span>
+      <button class="btn primary small" id="editBtn" type="button">编辑资料</button>
     </div>
   </div>
-  <div class="dw-banner" id="dwDupBanner"></div>
-  <div class="dw-banner" id="dwConflictBanner"></div>
-  <div class="dw-banner" id="dwVerifyBanner"></div>
   <div class="dw-tabs" id="dwTabs">
     <button data-tab="info" class="on">基本信息</button>
     <button data-tab="cv">CV / 公开履历</button>
@@ -504,12 +532,33 @@ input[type=checkbox]{accent-color:var(--brand)}
     <button data-tab="contacts">建联记录</button>
   </div>
   <div class="dw-body">
+    <div class="dw-banner" id="dwDupBanner"></div>
+    <div class="dw-banner" id="dwConflictBanner"></div>
+    <div class="dw-banner" id="dwVerifyBanner"></div>
     <div class="dw-sec on" id="sec-info">
-      <div class="blk-title">公开信息（AI 采集 + 人工核实）<button class="edit-link" id="editBtn">编辑资料</button></div>
-      <div id="pubFields"></div>
-      <div class="blk-title">私有信息（HR 人工维护）</div>
-      <div id="privFields"></div>
-      <div class="privacy-note">已授权的团队成员可以查看私有信息。人工核实后锁定的字段有出入时，AI 会提示复核。</div>
+      <div class="dw-profile">
+        <section class="dw-card">
+          <h3>任职概况</h3>
+          <div class="dw-facts" id="pubFields"></div>
+        </section>
+        <section class="dw-card">
+          <h3>履历摘要</h3>
+          <p class="dw-summary" id="dwSummary"></p>
+        </section>
+        <section class="dw-card">
+          <div class="dw-source-heading">
+            <h3>公开来源与核实</h3>
+            <a id="dwSource" target="_blank" rel="noopener noreferrer" hidden>打开来源页面 ↗</a>
+            <span class="dw-empty-field" id="dwSourceEmpty">暂未填写来源</span>
+          </div>
+          <div class="dw-facts" id="dwEvidence"></div>
+        </section>
+        <details class="dw-card" id="dwPrivate">
+          <summary>团队内部信息</summary>
+          <div id="privFields"></div>
+          <div class="privacy-note">仅已授权的团队成员可查看。</div>
+        </details>
+      </div>
       <div class="dw-danger"><button class="btn danger small" id="deletePersonBtn">删除该人选</button></div>
     </div>
     <div class="dw-sec" id="sec-cv">
@@ -1483,6 +1532,8 @@ function openDrawer(id,tab){
   document.getElementById('overlay').classList.add('on');
   document.getElementById('drawer').classList.add('on');
   document.body.style.overflow='hidden';
+  document.getElementById('dwPrivate').open=false;
+  document.querySelector('.dw-body').scrollTop=0;
   renderDrawer();
 }
 function closeDrawer(){
@@ -1499,8 +1550,8 @@ function kvRow(k,v,locked){
 function renderDrawer(){
   var p=person(state.drawerId);if(!p||p.vacancy){closeDrawer();return;}
   document.getElementById('dwName').textContent=p.name;
-  document.getElementById('dwTitle').textContent=p.title+' · '+coName(p.company)+' · '+p.dept;
-  var pillSlot=document.getElementById('dwStatusPill');pillSlot.innerHTML='';pillSlot.appendChild(makePill(p.status));
+  document.getElementById('dwInitial').textContent=Array.from((p.name||'').trim())[0]||'—';
+  document.getElementById('dwTitle').textContent=p.title||'职位待补充';
   var sel=document.getElementById('dwStatusSel');sel.innerHTML='';
   STATUS.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;sel.appendChild(o);});
   sel.value=p.status;
@@ -1514,28 +1565,33 @@ function renderDrawer(){
   var cfs=unresolvedConflicts(p);
   if(cfs.length){cf.classList.add('conflict');cf.textContent='有 '+cfs.length+' 条公开信息与人工记录冲突待核实，请到「更新记录」处理。AI 不会覆盖你锁定的信息。';}
   var vb=document.getElementById('dwVerifyBanner');vb.className='dw-banner';
-  if(p.unverified){vb.classList.add('verify');vb.textContent='待核实：该人选部分信息来自单一公开来源，已在履历摘要中注明，建联前请先核实。';}
+  if(p.unverified){vb.classList.add('verify');vb.textContent='待核实 · 部分任职信息来自单一公开来源，建议在建联前进一步确认。';}
   document.querySelectorAll('#dwTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===state.tab);});
   document.querySelectorAll('.dw-sec').forEach(function(s){s.classList.toggle('on',s.id==='sec-'+state.tab);});
   renderInfoTab(p);renderCvTab(p);renderUpdTab(p);renderCtTab(p);
 }
 function renderInfoTab(p){
-  var pub=document.getElementById('pubFields');pub.innerHTML='';
-  pub.appendChild(kvRow('现任职位',p.title,p.locked.indexOf('title')>=0));
-  pub.appendChild(kvRow('公司',coName(p.company),false));
-  pub.appendChild(kvRow('部门',p.dept,p.locked.indexOf('dept')>=0));
-  pub.appendChild(kvRow('汇报对象',nodeName(p.reportsTo),false));
-  pub.appendChild(kvRow('技能标签',(p.tags||[]).join('、'),false));
-  pub.appendChild(kvRow('教育背景',p.school,false));
-  pub.appendChild(kvRow('履历摘要',p.exp,false));
-  var src=kvRow('公开来源链接','',false),srcValue=src.querySelector('[data-f="v"]');
-  if(/^https?:\/\//i.test(p.sourceUrl||'')){
-    var link=document.createElement('a');link.href=p.sourceUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='打开来源页面';srcValue.appendChild(link);
-  }else{srcValue.textContent='未填写';}
-  pub.appendChild(src);
-  pub.appendChild(kvRow('来源发布日期',p.sourceDate,false));
-  pub.appendChild(kvRow('最近核实日期',p.verifiedAt,false));
-  pub.appendChild(kvRow('公开信息置信度',p.confidence||'未核实',false));
+  var pub=document.getElementById('pubFields');
+  var locked=p.locked||[];
+  pub.replaceChildren(
+    kvRow('公司',coName(p.company),false),
+    kvRow('部门',p.dept,locked.includes('dept')),
+    kvRow('汇报对象',nodeName(p.reportsTo),false)
+  );
+  if(locked.includes('title'))pub.appendChild(kvRow('现任职位',p.title,true));
+  if(p.tags?.length)pub.appendChild(kvRow('技能标签',p.tags.join('、'),false));
+  if(p.school)pub.appendChild(kvRow('教育背景',p.school,false));
+  document.getElementById('dwSummary').textContent=p.exp||'暂无履历摘要。';
+  var source=document.getElementById('dwSource');
+  source.hidden=!validSource(p.sourceUrl);
+  if(source.hidden)source.removeAttribute('href');
+  else source.href=p.sourceUrl;
+  document.getElementById('dwSourceEmpty').hidden=!source.hidden;
+  document.getElementById('dwEvidence').replaceChildren(
+    kvRow('来源发布',p.sourceDate,false),
+    kvRow('最近核实',p.verifiedAt,false),
+    kvRow('信息可信度',p.confidence||'未核实',false)
+  );
   var priv=document.getElementById('privFields');priv.innerHTML='';
   var v=p.priv||{};
   priv.appendChild(kvRow('目标岗位',v.targetRole,false));
@@ -1618,19 +1674,20 @@ function openPersonModal(id){
   document.getElementById('pmSourceDate').value=p?(p.sourceDate||''):'';
   document.getElementById('pmVerifiedAt').value=p?(p.verifiedAt||''):'';
   document.getElementById('pmConfidence').value=p?(p.confidence||'未核实'):'未核实';
-  document.getElementById('pmPhone').value=p?(p.priv.phone||''):'';
-  document.getElementById('pmWechat').value=p?(p.priv.wechat||''):'';
-  document.getElementById('pmSalary').value=p?(p.priv.salary||''):'';
-  document.getElementById('pmIntent').value=p?(p.priv.intent||'未知'):'未知';
-  document.getElementById('pmTargetRole').value=p?(p.priv.targetRole||''):'';
-  document.getElementById('pmPriority').value=p?(p.priv.priority||''):'';
-  document.getElementById('pmFit').value=p?(p.priv.fit||''):'';
-  document.getElementById('pmOwner').value=p?(p.priv.owner||''):'';
-  document.getElementById('pmFitReason').value=p?(p.priv.fitReason||''):'';
-  document.getElementById('pmRisk').value=p?(p.priv.risk||''):'';
-  document.getElementById('pmNextStep').value=p?(p.priv.nextStep||''):'';
-  document.getElementById('pmSource').value=p?(p.priv.source||''):'';
-  document.getElementById('pmNote').value=p?(p.priv.note||''):'';
+  var privateFields=p?.priv||{};
+  document.getElementById('pmPhone').value=privateFields.phone||'';
+  document.getElementById('pmWechat').value=privateFields.wechat||'';
+  document.getElementById('pmSalary').value=privateFields.salary||'';
+  document.getElementById('pmIntent').value=privateFields.intent||'未知';
+  document.getElementById('pmTargetRole').value=privateFields.targetRole||'';
+  document.getElementById('pmPriority').value=privateFields.priority||'';
+  document.getElementById('pmFit').value=privateFields.fit||'';
+  document.getElementById('pmOwner').value=privateFields.owner||'';
+  document.getElementById('pmFitReason').value=privateFields.fitReason||'';
+  document.getElementById('pmRisk').value=privateFields.risk||'';
+  document.getElementById('pmNextStep').value=privateFields.nextStep||'';
+  document.getElementById('pmSource').value=privateFields.source||'';
+  document.getElementById('pmNote').value=privateFields.note||'';
   document.getElementById('personModal').classList.add('on');
 }
 function savePersonModal(){
@@ -1659,6 +1716,7 @@ function savePersonModal(){
     DB.people.push(p);
     toast('已新增人选 '+name+'，可在架构图中调整位置');
   }else{
+    p.updates=p.updates||[];
     logManual(p,'name',p.name,vals.name);
     logManual(p,'title',p.title,vals.title);
     logManual(p,'dept',p.dept,vals.dept);
@@ -1668,6 +1726,7 @@ function savePersonModal(){
     ['sourceUrl','sourceDate','verifiedAt','confidence'].forEach(function(k){logManual(p,k,p[k],pubMeta[k]);p[k]=pubMeta[k];});
     if(p.company!==companyId){logManual(p,'company',coName(p.company),coName(companyId));p.company=companyId;p.reportsTo=null;}
     if((p.reportsTo||'')!==(reportsTo||'')){logManual(p,'reportsTo',nodeName(p.reportsTo),nodeName(reportsTo));p.reportsTo=reportsTo||null;}
+    p.locked=p.locked||[];
     ['title','dept'].forEach(function(f){if(p[f]!==vals[f]&&p.locked.indexOf(f)<0)p.locked.push(f);});
     p.name=vals.name;p.title=vals.title;p.dept=vals.dept;p.tags=vals.tags;p.school=vals.school;p.exp=vals.exp;
     p.priv=p.priv||{};
@@ -2165,7 +2224,7 @@ function bind(){
   document.getElementById('dwClose').addEventListener('click',closeDrawer);
   document.getElementById('overlay').addEventListener('click',closeDrawer);
   document.querySelectorAll('#dwTabs button').forEach(function(b){
-    b.addEventListener('click',function(){state.tab=b.dataset.tab;renderDrawer();});
+    b.addEventListener('click',function(){state.tab=b.dataset.tab;document.querySelector('.dw-body').scrollTop=0;renderDrawer();});
   });
   document.getElementById('dwStatusSel').addEventListener('change',function(e){
     var p=person(state.drawerId);if(!p)return;
@@ -2248,7 +2307,7 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     ['personModal','nodeModal','companyModal','contactModal','sourceChangeModal'].forEach(function(id){
       document.getElementById(id).classList.remove('on');
     });
-    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
+    ['orgTree','peopleGrid','updList','todoList','aiQueue','orgAlertList','pubFields','dwSummary','dwEvidence','privFields','cvBox','cvFileBox','ctList'].forEach(function(id){
       var panel=document.getElementById(id);if(panel)panel.replaceChildren();
     });
     DB=null;

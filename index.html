@@ -1267,19 +1267,31 @@ const ORG_MARKETS=[
   ['global','全球',/全球|集团层面|\bglobal\b|worldwide/],
   ['apac','亚太区',/亚太|asia[ -]?pacific|\bapac\b/],
   ['northasia','北亚区',/北亚|north asia/],
+  ['northeastasia','东北亚区',/东北亚|north[ -]?east asia/],
   ['emea','欧洲、中东及非洲',/欧洲[、和及]中东|\bemea\b/],
   ['europe','欧洲',/欧洲|\beurope\b/],
   ['latam','拉美',/拉美|latin america|\blatam\b/],
   ['northamerica','北美',/北美|north america/],
+  ['india','印度',/印度|\bindia\b/],
+  ['southwestasia','西南亚',/西南亚|south[ -]?west asia/],
   ['greaterchina','大中华区',/大中华|greater china/],
   ['china','中国区',/中国|\bchina\b/]
 ];
+// Broader visual branches from the layout reference. Stored reporting lines do not use this table.
+const ORG_DISPLAY_PARENTS={
+  china:['greaterchina','northasia','northeastasia','apac','global'],
+  greaterchina:['northasia','northeastasia','apac','global'],
+  europe:['emea','global']
+};
 const ORG_DIVISIONS=[
   ['美妆与健康',/美妆与健康|美容与健康|美丽与健康|beauty\s*(?:&|and)\s*wellbeing/],
   ['皮肤科学美容',/皮肤科学美容|dermatological beauty/],
   ['高档化妆品',/高档化妆品|luxe division/],
   ['大众化妆品',/大众化妆品|consumer products division/],
   ['专业美发产品',/专业美发产品|professional products/],
+  ['美尚',/美尚/],
+  ['营养品',/营养品|婴幼儿营养|infant nutrition/],
+  ['咖啡与饮品',/咖啡|饮品|coffee|beverages?/],
   ['个人护理',/个人护理|personal care/],
   ['家庭护理',/家庭护理|家居护理|home care/],
   ['食品',/食品|调味品|\bfoods?\b|nutrition/]
@@ -1366,11 +1378,29 @@ function addIndustryPlacement(members,graph,byId,attach){
     if(parent)place(id,parent,'组织分组');
     return id;
   }
-  function scopeBranch(profile){
+  function broadBranchLeader(profile){
+    if(profile.coverage.length!==1)return null;
+    var scope=profile.coverage[0];
+    var broader=ORG_DISPLAY_PARENTS[scope]||[];
+    var ranked=options.filter(function(leader){
+      return leader.stream==='business'&&leader.rank>=3&&!leader.category
+        &&(!leader.division||leader.division===profile.division)&&canBeAbove(profile.id,leader.id)
+        &&leader.coverage.some(function(area){return broader.includes(area);});
+    }).map(function(leader){
+      var distance=Math.min(...leader.coverage.map(function(area){
+        return broader.includes(area)?broader.indexOf(area):broader.length;
+      }));
+      return {leader,score:-distance*20+leader.rank+(leader.division?6:0)};
+    }).sort(function(a,b){return b.score-a.score;});
+    var best=ranked[0];
+    if(!best||ranked.some(function(r){return r.score===best.score&&r.leader.id!==best.leader.id;}))return null;
+    return best.leader;
+  }
+  function scopeBranch(profile,parent=null){
     if(!profile)return section(['other'],'归属待核实',null,'岗位范围待补充');
-    var market=section(['market',profile.coverage],profile.marketLabel||'地区范围待核实',null,'管辖范围');
+    var market=section(['market',parent,profile.coverage],profile.marketLabel||'地区范围待核实',parent,'管辖范围');
     if(!profile.division)return market;
-    return section(['division',profile.coverage,profile.division],profile.division,market,'事业部');
+    return section(['division',market,profile.division],profile.division,market,'事业部');
   }
   function marketingSeat(profile,parent){
     var name=[profile.category,'营销负责人 / CMO'].filter(Boolean).join(' · ');
@@ -1429,8 +1459,13 @@ function addIndustryPlacement(members,graph,byId,attach){
       .filter(function(option){return option.score>=0;}).sort(function(a,b){return b.score-a.score;});
     var best=ranked[0];
     if(best&&!ranked.some(function(r){return r.score===best.score&&r.parent.id!==best.parent.id;})){
-      var parentId=asLeader(best.parent);
-      if(best.parent.stream==='business'&&main.stream==='marketing'&&main.rank<3){
+      var visualLeader=best.parent;
+      // A broad visual grouping can close a gap when the only match is a generic global role.
+      if(isGlobalLeadership(visualLeader)){
+        visualLeader=broadBranchLeader(main)||visualLeader;
+      }
+      var parentId=asLeader(visualLeader);
+      if(visualLeader.stream==='business'&&main.stream==='marketing'&&main.rank<3){
         parentId=marketingSeat(main,parentId);
       }
       place(p.id,parentId,'行业参考归属');
@@ -1442,7 +1477,8 @@ function addIndustryPlacement(members,graph,byId,attach){
     if(graph.has(p.id))return;
     var profile=profiles.get(p.id)[0];
     if(isGlobalLeadership(profile))return;
-    var branch=scopeBranch(profile);
+    var visualLeader=profile&&broadBranchLeader(profile);
+    var branch=scopeBranch(profile,visualLeader?asLeader(visualLeader):null);
     if(profile?.stream==='marketing'&&profile.rank<3&&!maintainedParents.has(p.id)
       &&!(p.locked||[]).includes('reportsTo')){
       place(p.id,marketingSeat(profile,branch),'行业参考归属');
@@ -1543,7 +1579,7 @@ var orgMeasureFrame=0;
 function alignOrgCards(){
   cancelAnimationFrame(orgMeasureFrame);
   orgMeasureFrame=requestAnimationFrame(function(){
-    var cards=Array.from(document.querySelectorAll('#orgTree .node[data-depth]:not(.industry-reference)'));
+    var cards=Array.from(document.querySelectorAll('#orgTree .node[data-depth]'));
     if(!cards.length||!cards[0].getClientRects().length)return;
     cards.forEach(function(card){card.style.removeProperty('min-height');});
     var heights=new Map();

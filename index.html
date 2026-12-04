@@ -503,6 +503,19 @@ input[type=checkbox]{accent-color:var(--brand)}
 .tree .node .org-concurrent-role{font-size:12px;line-height:1.45}
 .org-title-notes{margin:2px 0 6px;color:var(--sub);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:720px){.tree .node{width:158px;padding:9px}.tree .node .nm{font-size:14px}.tree .node .nm.org-title-long{font-size:13px}}
+
+.tree-scroll{overflow-anchor:none}
+.tree.org-positioned{position:relative;display:block;min-width:0}
+.tree.org-positioned ul,.tree.org-positioned li{display:contents}
+.tree.org-positioned ul::before,.tree.org-positioned li::before,.tree.org-positioned li::after{display:none}
+.tree.org-positioned .node,.tree.org-positioned .org-company-anchor{position:absolute;transform:translateX(-50%)}
+.tree .org-company-anchor{white-space:nowrap;width:max-content}
+.org-connectors{position:absolute;inset:0;pointer-events:none}
+.org-connector{position:absolute}
+.org-connector.horizontal{border-top:1px solid var(--connector)}
+.org-connector.vertical{border-left:1px solid var(--connector)}
+.org-connector.horizontal.dashed{border-top-style:dashed}
+.org-connector.vertical.dashed{border-left-style:dashed}
 </style>
 </head>
 <body>
@@ -1604,17 +1617,137 @@ function vacancyStatusLabel(s){return s==='confirmed_vacant'?'已确认空缺':(
 var orgBranchOpen=new Map();
 var orgLocateId=null;
 var orgMeasureFrame=0;
+var orgCanvasCenter=null;
+var orgCanvasCompany='';
+var orgViewportWidth=0;
 function alignOrgCards(){
   cancelAnimationFrame(orgMeasureFrame);
+  var locateId=orgLocateId;
   orgMeasureFrame=requestAnimationFrame(function(){
-    var cards=Array.from(document.querySelectorAll('#orgTree .node[data-depth]'));
-    if(!cards.length||!cards[0].getClientRects().length)return;
-    cards.forEach(function(card){card.style.removeProperty('min-height');});
-    var heights=new Map();
-    cards.forEach(function(card){
-      heights.set(card.dataset.depth,Math.max(heights.get(card.dataset.depth)||0,Math.ceil(card.getBoundingClientRect().height)));
+    var tree=document.getElementById('orgTree');
+    var viewport=tree.parentElement;
+    var root=tree.querySelector('.org-roots > li');
+    if(!root||!tree.getClientRects().length)return;
+
+    var sameCompany=orgCanvasCompany===state.company&&orgCanvasCenter!==null;
+    var pan=sameCompany&&orgViewportWidth===viewport.clientWidth
+      ?orgCanvasCenter-viewport.scrollLeft-orgViewportWidth/2:0;
+    var layers=[];
+    var nodes=[];
+    function collect(branch,depth){
+      var card=branch.firstElementChild;
+      var list=branch.querySelector(':scope > ul');
+      var node={card,depth,dashed:branch.classList.contains('report-proposed'),
+        children:list?Array.from(list.children).map(function(child){return collect(child,depth+1);}):[]};
+      nodes.push(node);
+      card.style.removeProperty('min-height');
+      return node;
+    }
+    var company=collect(root,0);
+    nodes.forEach(function(node){
+      var box=node.card.getBoundingClientRect();
+      node.left=node.right=box.width/2;
+      layers[node.depth]=Math.max(layers[node.depth]||0,Math.ceil(box.height));
     });
-    cards.forEach(function(card){card.style.minHeight=heights.get(card.dataset.depth)+'px';});
+    var cardGap=viewport.clientWidth<720?18:28;
+    var levelGap=viewport.clientWidth<720?36:48;
+    var rowY=[0];
+    layers.forEach(function(height,index){rowY[index+1]=rowY[index]+height+levelGap;});
+
+    // Reserve each branch's full width, then center the parent over its visible child cards.
+    function measure(node){
+      node.children.forEach(measure);
+      var middle=null;
+      if(node.children.length>=3){
+        var main=node.children.reduce(function(widest,branch){
+          return branch.left+branch.right>widest.left+widest.right?branch:widest;
+        });
+        if(main.children.length&&node.children.every(function(branch){
+          return branch===main||branch.left+branch.right<main.left+main.right;
+        })){
+          node.children.splice(node.children.indexOf(main),1);
+          node.children.splice(Math.floor(node.children.length/2),0,main);
+          middle=main;
+        }
+      }
+      var end=0;
+      node.children.forEach(function(child,index){
+        child.x=(index?end+cardGap:0)+child.left;
+        end=child.x+child.right;
+      });
+      if(!node.children.length)return;
+      var first=node.children[0];
+      var last=node.children[node.children.length-1];
+      var center=middle?middle.x:(first.x+last.x)/2;
+      if(middle){
+        var leftSpan=center-first.x;
+        var rightSpan=last.x-center;
+        node.children.forEach(function(child){
+          if(child.x<center&&rightSpan>leftSpan)child.x-=rightSpan-leftSpan;
+          if(child.x>center&&leftSpan>rightSpan)child.x+=leftSpan-rightSpan;
+        });
+      }
+      node.left=Math.max(node.left,center-first.x+first.left);
+      node.right=Math.max(node.right,last.x+last.right-center);
+      node.children.forEach(function(child){child.x-=center;});
+    }
+    measure(company);
+
+    // Give the axis enough room to remain centered even when only one side overflows.
+    var style=getComputedStyle(viewport);
+    var available=viewport.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    var center=Math.max(company.left,available/2);
+    tree.style.width=Math.ceil(center+Math.max(company.right,available/2))+'px';
+    tree.style.height=(rowY[layers.length]-levelGap)+'px';
+    tree.classList.add('org-positioned');
+
+    tree.querySelector('.org-connectors')?.remove();
+    var connectors=document.createElement('div');
+    connectors.className='org-connectors';
+    connectors.setAttribute('aria-hidden','true');
+    function line(x,y,length,horizontal,dashed){
+      if(length<=0)return;
+      var edge=document.createElement('span');
+      edge.className='org-connector'+(horizontal?' horizontal':' vertical')+(dashed?' dashed':'');
+      edge.style.left=x+'px';
+      edge.style.top=y+'px';
+      edge.style[horizontal?'width':'height']=length+'px';
+      connectors.appendChild(edge);
+    }
+    function draw(node,x){
+      var y=rowY[node.depth];
+      node.card.style.left=x+'px';
+      node.card.style.top=y+'px';
+      node.card.style.minHeight=layers[node.depth]+'px';
+      if(!node.children.length)return;
+      var bottom=y+layers[node.depth];
+      var joint=bottom+levelGap/2;
+      var nextY=rowY[node.depth+1];
+      var first=node.children[0];
+      var last=node.children[node.children.length-1];
+      var dashed=node.children.every(function(child){return child.dashed;});
+      line(x,bottom,joint-bottom,false,dashed);
+      line(x+first.x,joint,last.x-first.x,true,dashed);
+      node.children.forEach(function(child){
+        line(x+child.x,joint,nextY-joint,false,child.dashed);
+        draw(child,x+child.x);
+      });
+    }
+    draw(company,center);
+    tree.prepend(connectors);
+    var edgePadding=parseFloat(style.paddingLeft);
+    var scrollCenter=center+edgePadding;
+    orgCanvasCenter=scrollCenter;
+    orgCanvasCompany=state.company;
+    orgViewportWidth=viewport.clientWidth;
+    viewport.scrollLeft=scrollCenter-orgViewportWidth/2-pan;
+    if(locateId){
+      var selected=nodes.find(function(node){return node.card.dataset.personId===locateId;});
+      if(selected){
+        selected.card.classList.add('node-selected');
+        selected.card.scrollIntoView({block:'nearest',inline:'center'});
+      }
+    }
   });
 }
 function renderOrg(){
@@ -1714,6 +1847,8 @@ function renderOrg(){
   }
 
   if(!members.length){
+    tree.classList.remove('org-positioned');tree.style.removeProperty('width');tree.style.removeProperty('height');
+    orgCanvasCenter=null;
     var empty=document.createElement('div');
     empty.className='empty';
     var title=document.createElement('b');
@@ -1935,8 +2070,6 @@ function viewPersonInOrg(p){
   document.getElementById('searchInput').value='';
   renderAll();
   orgLocateId=null;
-  var node=Array.from(document.querySelectorAll('#orgTree [data-person-id]')).find(function(el){return el.dataset.personId===p.id;});
-  if(node){node.classList.add('node-selected');node.scrollIntoView({block:'nearest',inline:'center'});}
 }
 var sourcedReview=null;
 function updateReviewFields(reset){
@@ -3069,7 +3202,7 @@ supabaseClient.auth.onAuthStateChange(function(event,session){
     });
     ++reportingRequest;
     reportingCompany='';
-    orgBranchOpen.clear();orgLocateId=null;
+    orgBranchOpen.clear();orgLocateId=null;orgCanvasCenter=null;orgCanvasCompany='';
     if(document.getElementById('reportingPanel').open)document.getElementById('reportingPanel').close();
     document.getElementById('reportingStatus').textContent='';
     document.getElementById('reportingResults').replaceChildren();
